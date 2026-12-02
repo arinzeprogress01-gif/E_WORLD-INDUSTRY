@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import "./App.css";
 
 const districts = [
@@ -197,7 +197,227 @@ function Onboarding({ onComplete }) {
       </section>
     </div>
   );
+};
+
+
+const livingSpaceItems = [
+  {
+    id: "learning",
+    title: "Learning Orbit",
+    category: "YOUR GROWTH",
+    description: "Explore skills, ideas and knowledge.",
+    icon: "✳",
+    className: "space-learning",
+    x: 4,
+    y: 7,
+  },
+  {
+    id: "opportunities",
+    title: "Open Opportunities",
+    category: "YOUR NEXT MOVE",
+    description: "Discover projects, gigs and possibilities.",
+    icon: "↗",
+    className: "space-opportunities",
+    x: 54,
+    y: 8,
+  },
+  {
+    id: "entertainment",
+    title: "Entertainment",
+    category: "YOUR DOWNTIME",
+    description: "Find something worth experiencing.",
+    icon: "◉",
+    className: "space-entertainment",
+    x: 4,
+    y: 53,
+  },
+  {
+    id: "community",
+    title: "Community",
+    category: "YOUR CONNECTIONS",
+    description: "Discover people and shared interests.",
+    icon: "⌘",
+    className: "space-community",
+    x: 54,
+    y: 54,
+  },
+];
+
+function LivingSpace() {
+  const canvasRef = useRef(null);
+  const dragRef = useRef(null);
+
+  const [positions, setPositions] = useState(() => {
+    try {
+      const saved = localStorage.getItem("eworld-living-space");
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [activeItem, setActiveItem] = useState(null);
+
+  const savePositions = (nextPositions) => {
+    setPositions(nextPositions);
+    localStorage.setItem(
+      "eworld-living-space",
+      JSON.stringify(nextPositions)
+    );
+  };
+
+  const startDrag = (event, item) => {
+    if (event.button !== 0) return;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const itemRect = event.currentTarget.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+
+    dragRef.current = {
+      id: item.id,
+      offsetX: event.clientX - itemRect.left,
+      offsetY: event.clientY - itemRect.top,
+      canvasRect,
+    };
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setActiveItem(item.id);
+  };
+
+  const moveItem = (event) => {
+    if (!dragRef.current || !canvasRef.current) return;
+
+    const { id, offsetX, offsetY } = dragRef.current;
+    const canvasRect = canvasRef.current.getBoundingClientRect();
+    const itemRect = event.currentTarget.getBoundingClientRect();
+
+    const maxX = Math.max(0, canvasRect.width - itemRect.width);
+    const maxY = Math.max(0, canvasRect.height - itemRect.height);
+
+    const left = Math.min(
+      maxX,
+      Math.max(0, event.clientX - canvasRect.left - offsetX)
+    );
+
+    const top = Math.min(
+      maxY,
+      Math.max(0, event.clientY - canvasRect.top - offsetY)
+    );
+
+    const next = {
+      ...positions,
+      [id]: {
+        x: (left / canvasRect.width) * 100,
+        y: (top / canvasRect.height) * 100,
+      },
+    };
+
+    setPositions(next);
+  };
+
+  const stopDrag = () => {
+    if (!dragRef.current) return;
+
+    dragRef.current = null;
+    setActiveItem(null);
+
+    setPositions((current) => {
+      localStorage.setItem(
+        "eworld-living-space",
+        JSON.stringify(current)
+      );
+      return current;
+    });
+  };
+
+  const resetSpace = () => {
+    localStorage.removeItem("eworld-living-space");
+    setPositions({});
+    setActiveItem(null);
+  };
+
+  return (
+    <section className="living-space-section">
+      <div className="living-space-heading">
+        <div>
+          <span className="eyebrow">YOUR PERSONAL ENVIRONMENT</span>
+          <h2>Your Living Space</h2>
+          <p>Move things around. Make this space yours.</p>
+        </div>
+
+        <button
+          className="space-reset-button"
+          onClick={resetSpace}
+          type="button"
+        >
+          Reset layout ↺
+        </button>
+      </div>
+
+      <div className="living-space-canvas" ref={canvasRef}>
+        <div className="space-grid-glow" />
+
+        <div className="space-center-orb">
+          <span>EW</span>
+        </div>
+
+        {livingSpaceItems.map((item) => {
+          const position = positions[item.id] || {
+            x: item.x,
+            y: item.y,
+          };
+
+          return (
+            <article
+              key={item.id}
+              className={`living-space-object ${item.className} ${activeItem === item.id ? "is-dragging" : ""
+                }`}
+              style={{
+                left: `${position.x}%`,
+                top: `${position.y}%`,
+              }}
+              onPointerDown={(event) => startDrag(event, item)}
+              onPointerMove={moveItem}
+              onPointerUp={stopDrag}
+              onPointerCancel={stopDrag}
+              onClick={() => {
+                if (!dragRef.current) setActiveItem(item.id);
+              }}
+            >
+              <div className="space-object-top">
+                <span className="space-object-icon">{item.icon}</span>
+                <span className="space-object-category">
+                  {item.category}
+                </span>
+                <span className="space-drag-indicator">⠿</span>
+              </div>
+
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+
+              <div className="space-object-footer">
+                <span>ENTER SPACE</span>
+                <span>↗</span>
+              </div>
+            </article>
+          );
+        })}
+
+        <span className="space-coordinate-label">
+          PERSONAL SPACE / 001
+        </span>
+      </div>
+
+      <div className="living-space-hint">
+        <span>✳</span>
+        <p>Press and drag any space to rearrange your environment.</p>
+      </div>
+    </section>
+  );
 }
+
 
 function App() {
   const [activeDistrict, setActiveDistrict] = useState("discover");
@@ -323,7 +543,7 @@ const completeOnboarding = (newProfile) => {
           <div className="art-label label-bottom">INFINITE POSSIBILITIES <span>↗</span></div>
         </div>
       </section>
-
+      <LivingSpace />
       <section className="district-section">
         <div className="section-heading">
           <div>
