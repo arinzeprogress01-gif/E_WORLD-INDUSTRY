@@ -194,23 +194,23 @@ export default function WorldNavigation({
     };
   }, [onDistrictChange]);
 
-  /* Synchronize navigation when the parent changes the active district. */
-  useEffect(() => {
-    if (!controlledDistrict || !routeOrder.includes(controlledDistrict)) {
-      return;
-    }
 
-    setLocalDistrict(controlledDistrict);
+    /* Synchronize the URL when the parent changes the active district. */
+    useEffect(() => {
+        if (!controlledDistrict || !routeOrder.includes(controlledDistrict)) {
+            return;
+        }
 
-    const expectedHash =
-      controlledDistrict === "home"
-        ? "#home"
-        : `#district/${controlledDistrict}`;
+        const expectedHash =
+            controlledDistrict === "home"
+                ? "#home"
+                : `#district/${controlledDistrict}`;
 
-    if (window.location.hash !== expectedHash) {
-      writeRoute(controlledDistrict, true);
-    }
-  }, [controlledDistrict]);
+        if (window.location.hash !== expectedHash) {
+            writeRoute(controlledDistrict, true);
+        }
+    }, [controlledDistrict]);
+
 
   /* Mobile swipe navigation. */
   const handleSwipeStart = (event) => {
