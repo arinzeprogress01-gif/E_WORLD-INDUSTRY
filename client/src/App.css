@@ -1932,3 +1932,25 @@ body {
     max-height: 230px;
   }
 }
+
+/* E-WORLD — REMOVE EXCESS SPACE ABOVE HOMEPAGE CONTENT */
+
+.world-navigation-body {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.world-district-view.world-home-navigation-view {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.world-home-content {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.world-home-content > .welcome-section {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}

@@ -33,18 +33,27 @@
 
 /* TOP HEADER */
 
+/* TOP HEADER — STAYS AT THE TOP WHILE PAGE SCROLLS */
+
 .world-navigation-top {
-  position: relative;
-  z-index: 50;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
+
   width: 100%;
   min-width: 0;
   min-height: var(--wn-header-height);
+
   padding: 10px clamp(14px, 2.2vw, 34px);
   gap: clamp(12px, 1.5vw, 22px);
+
   border-bottom: 1px solid var(--wn-border);
-  background: rgba(5, 8, 15, 0.91);
+  background: rgba(5, 8, 15, 0.94);
+
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
 }
