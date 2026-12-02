@@ -1,5 +1,7 @@
 
-/* E-WORLD — FULL-PAGE EARTH ENVIRONMENT */
+/* =========================================================
+   E-WORLD — IMMERSIVE EARTH & DEEP-SPACE ENVIRONMENT
+   ========================================================= */
 
 .world {
   position: relative;
@@ -7,79 +9,130 @@
   min-height: 100vh;
   overflow: clip;
   color: #f2f5fb;
+  background-color: #02040d;
 
-  /* TEMPORARY EARTH IMAGE — replace this URL with the final asset later */
-  background-color: #030711;
+  /* Temporary Earth image — final asset will replace this */
   background-image:
     linear-gradient(
       180deg,
-      rgba(2, 7, 18, 0.48) 0%,
-      rgba(2, 7, 18, 0.58) 45%,
-      rgba(2, 7, 18, 0.78) 100%
+      rgba(2, 5, 17, 0.25) 0%,
+      rgba(2, 5, 17, 0.38) 45%,
+      rgba(2, 5, 17, 0.72) 100%
     ),
     url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2400&q=90");
+
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
 }
 
-/* Ambient light across the world */
+/* =========================================================
+   LAYER 1 — GALACTIC NEBULAE AND COSMIC LIGHT
+   ========================================================= */
+
 .world::before {
   content: "";
   position: absolute;
-  inset: -20%;
-  z-index: -1;
+  inset: -15%;
+  z-index: 0;
   pointer-events: none;
+
   background:
     radial-gradient(
-      ellipse at 15% 20%,
-      rgba(20, 184, 166, 0.13),
-      transparent 38%
+      ellipse at 12% 18%,
+      rgba(48, 75, 190, 0.34) 0%,
+      rgba(35, 48, 130, 0.16) 20%,
+      transparent 43%
     ),
     radial-gradient(
-      ellipse at 85% 35%,
-      rgba(99, 102, 241, 0.12),
-      transparent 35%
+      ellipse at 85% 17%,
+      rgba(111, 46, 177, 0.30) 0%,
+      rgba(65, 35, 125, 0.14) 23%,
+      transparent 46%
     ),
     radial-gradient(
-      ellipse at 50% 100%,
-      rgba(14, 165, 233, 0.12),
-      transparent 45%
+      ellipse at 72% 62%,
+      rgba(10, 125, 170, 0.24) 0%,
+      rgba(13, 76, 125, 0.12) 25%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 22% 78%,
+      rgba(107, 40, 139, 0.23) 0%,
+      rgba(55, 30, 105, 0.10) 25%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(20, 50, 105, 0.12),
+      transparent 55%
     );
-  filter: blur(35px);
-  animation: worldAtmosphere 38s ease-in-out infinite alternate;
+
+  filter: blur(32px);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  animation: galacticAtmosphere 45s ease-in-out infinite alternate;
 }
 
-/* Subtle stars — not an oversized empty starfield */
+/* =========================================================
+   LAYER 2 — STARS, DISTANT GALAXIES AND COSMIC DUST
+   ========================================================= */
+
 .world::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.2;
+
   background-image:
-    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
-    radial-gradient(1px 1px at 90px 110px, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 170px 60px, #fff, transparent),
-    radial-gradient(1px 1px at 240px 170px, #fff, transparent),
-    radial-gradient(1px 1px at 310px 40px, #fff, transparent);
-  background-size: 360px 220px;
-  animation: starDrift 100s linear infinite;
+    /* Fine distant stars */
+    radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,.95), transparent 100%),
+    radial-gradient(1px 1px at 19% 32%, rgba(210,225,255,.85), transparent 100%),
+    radial-gradient(1px 1px at 34% 15%, rgba(255,255,255,.9), transparent 100%),
+    radial-gradient(1px 1px at 48% 28%, rgba(190,215,255,.8), transparent 100%),
+    radial-gradient(1px 1px at 64% 11%, rgba(255,255,255,.9), transparent 100%),
+    radial-gradient(1px 1px at 79% 34%, rgba(220,225,255,.85), transparent 100%),
+    radial-gradient(1px 1px at 91% 18%, rgba(255,255,255,.9), transparent 100%),
+
+    /* Medium stars */
+    radial-gradient(1.5px 1.5px at 14% 55%, rgba(255,255,255,.9), transparent 100%),
+    radial-gradient(1.5px 1.5px at 39% 67%, rgba(210,230,255,.8), transparent 100%),
+    radial-gradient(1.5px 1.5px at 57% 49%, rgba(255,255,255,.95), transparent 100%),
+    radial-gradient(1.5px 1.5px at 73% 78%, rgba(220,230,255,.85), transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 61%, rgba(255,255,255,.9), transparent 100%),
+
+    /* Bright distant stars */
+    radial-gradient(2px 2px at 25% 22%, rgba(255,255,255,.95), transparent 100%),
+    radial-gradient(2px 2px at 68% 23%, rgba(225,240,255,.9), transparent 100%),
+    radial-gradient(2px 2px at 94% 83%, rgba(255,255,255,.9), transparent 100%),
+
+    /* Distant cosmic haze */
+    radial-gradient(ellipse at 7% 43%, rgba(85,105,205,.16), transparent 23%),
+    radial-gradient(ellipse at 93% 45%, rgba(115,65,180,.15), transparent 25%);
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.72;
+  animation: cosmicTwinkle 8s ease-in-out infinite alternate;
 }
 
+/* Keep actual homepage content above the cosmic layers */
 .world > * {
   position: relative;
+  z-index: 1;
 }
 
-/* Remove the old artificial planet artwork.
-   The real Earth background now carries the visual focus. */
+/* Remove old artificial planet artwork */
 .world-art {
   display: none !important;
 }
 
-/* Homepage sections */
+/* =========================================================
+   HOMEPAGE SECTIONS
+   ========================================================= */
+
 .welcome-section,
 .living-space-section,
 .district-section,
@@ -87,14 +140,17 @@
   animation: sectionReveal 0.8s ease both;
 }
 
-/* Keep cards readable over the Earth */
 .living-space-section,
 .district-section,
 .possibility-grid {
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-/* Smooth interactions */
+/* =========================================================
+   INTERACTIONS
+   ========================================================= */
+
 .world button,
 .world a {
   transition:
@@ -114,22 +170,33 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* Animations */
-@keyframes worldAtmosphere {
-  from {
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes galacticAtmosphere {
+  0% {
     transform: translate3d(-1%, 0, 0) scale(1);
+    opacity: 0.72;
   }
-  to {
-    transform: translate3d(1%, -1%, 0) scale(1.06);
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate3d(1%, -1%, 0) scale(1.07);
+    opacity: 0.82;
   }
 }
 
-@keyframes starDrift {
+@keyframes cosmicTwinkle {
   from {
-    background-position: 0 0;
+    opacity: 0.48;
   }
+
   to {
-    background-position: 360px 220px;
+    opacity: 0.82;
   }
 }
 
@@ -138,25 +205,37 @@
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Mobile devices */
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 768px) {
   .world {
     background-attachment: scroll;
     background-position: center top;
   }
 
+  .world::before {
+    filter: blur(24px);
+    opacity: 0.72;
+  }
+
   .world::after {
-    opacity: 0.14;
+    opacity: 0.55;
   }
 }
 
-/* Accessibility */
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .world::before,
   .world::after,
