@@ -938,3 +938,180 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================================
+   E-WORLD — CINEMATIC APP SHELL POLISH
+   Add this block at the VERY BOTTOM of WorldNavigation.css
+========================================================= */
+
+.world-navigation {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(34, 126, 165, 0.12), transparent 42%),
+    linear-gradient(145deg, #080f1b, #050a13);
+  box-shadow: none;
+}
+
+.world-navigation-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 72px;
+  border-bottom: 1px solid rgba(111, 190, 221, 0.16);
+  background: rgba(5, 12, 23, 0.94);
+  backdrop-filter: blur(22px);
+}
+
+.world-brand {
+  color: #f4fbff;
+}
+
+.world-brand strong {
+  color: #f4fbff;
+  font-size: 13px;
+}
+
+.world-brand small {
+  color: #7e9caf;
+}
+
+.world-brand-symbol {
+  border-color: rgba(92, 216, 205, 0.5);
+  background: linear-gradient(145deg, #35c9c0, #176c91);
+  box-shadow: 0 0 25px rgba(42, 192, 194, 0.24);
+}
+
+.world-navigation-body {
+  grid-template-columns: 225px minmax(0, 1fr);
+}
+
+.world-district-sidebar {
+  position: sticky;
+  top: 72px;
+  height: calc(100vh - 72px);
+  min-height: 540px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(111, 190, 221, 0.13);
+  background: rgba(5, 13, 25, 0.96);
+  backdrop-filter: blur(18px);
+}
+
+.world-nav-link {
+  transition: background 180ms ease, border-color 180ms ease,
+    color 180ms ease, transform 180ms ease;
+}
+
+.world-nav-link:hover {
+  border-color: rgba(67, 204, 195, 0.2);
+  background: rgba(45, 180, 180, 0.09);
+  color: #e7ffff;
+  transform: translateX(3px);
+}
+
+.world-nav-link.active {
+  border-color: rgba(64, 207, 196, 0.25);
+  background: linear-gradient(
+    100deg,
+    rgba(35, 174, 173, 0.17),
+    rgba(38, 113, 153, 0.08)
+  );
+  color: #bffff5;
+}
+
+.world-district-view {
+  min-height: calc(100vh - 72px);
+  background:
+    radial-gradient(ellipse at 80% 5%, rgba(34, 126, 165, 0.09), transparent 40%),
+    transparent;
+}
+
+.world-home-view > h1 span {
+  background: linear-gradient(95deg, #75eee0, #79bfff, #b6a7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.world-destination-card {
+  border-color: rgba(112, 190, 213, 0.16);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 35, 53, 0.92),
+    rgba(7, 17, 31, 0.98)
+  );
+}
+
+.world-destination-card:hover {
+  border-color: rgba(76, 219, 205, 0.48);
+  box-shadow: 0 15px 45px rgba(15, 154, 163, 0.1);
+}
+
+.world-mobile-bottom-nav {
+  border-top-color: rgba(111, 190, 221, 0.2);
+  background: rgba(4, 11, 21, 0.97);
+  box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.world-mobile-bottom-nav button.active {
+  border-color: rgba(70, 211, 198, 0.2);
+  background: rgba(39, 175, 169, 0.13);
+  color: #bafff2;
+}
+
+.world-mobile-bottom-nav button span {
+  color: #6fe0d2;
+}
+
+@media (max-width: 760px) {
+  .world-navigation {
+    margin: 0;
+  }
+
+  .world-navigation-top {
+    position: sticky;
+    top: 0;
+    min-height: 64px;
+  }
+
+  .world-navigation-body {
+    display: block;
+  }
+
+  .world-district-sidebar {
+    position: absolute;
+    top: 64px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .world-district-view {
+    min-height: calc(100vh - 128px);
+    padding-bottom: 90px;
+  }
+
+  .world-mobile-bottom-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 999;
+    display: grid;
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 761px) {
+  .world-navigation-top {
+    position: sticky;
+  }
+
+  .world-mobile-bottom-nav {
+    display: none;
+  }
+}
