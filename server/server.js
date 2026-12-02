@@ -1,6 +1,9 @@
+
 import app from "./src/app.js";
 import { config } from "./src/config/app.config.js";
 
-app.listen(config.port, () => {
-  console.log(`E-World API running on port ${config.port}`);
+const PORT = Number(config.port);
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`E-World API running on 0.0.0.0:${PORT}`);
 });
