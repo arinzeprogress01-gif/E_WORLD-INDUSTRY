@@ -708,7 +708,6 @@ function App() {
         onDistrictChange={setActiveDistrict}
         headerActions={headerActions}
       >
-        {activeDistrict === "home" && (
           <>
             {/* MAIN INTRODUCTION */}
 
@@ -901,7 +900,6 @@ function App() {
               </span>
             </footer>
           </>
-        )}
       </WorldNavigation>
 
       {/* INFORMATION MODAL */}
