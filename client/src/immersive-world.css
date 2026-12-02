@@ -1,75 +1,110 @@
+
 /* ============================================================
-   E-WORLD — EARTH + DEEP SPACE ENVIRONMENT
-   Separate Earth, galaxy atmosphere and foreground star layers
-   ============================================================ */
+   E-WORLD — UNIFIED EARTH + DEEP SPACE ENVIRONMENT
+   Earth, galaxy, stars and cosmic atmosphere exist together.
+============================================================ */
 
 .world {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: clip;
   color: #f2f5fb;
-
-  /* Earth is the permanent base layer. */
   background-color: #02040b;
+
+  /*
+   * One continuous background:
+   * Deep space is the foundation.
+   * Earth is blended into the same environment.
+   */
   background-image:
     linear-gradient(
       180deg,
-      rgba(2, 4, 14, 0.12) 0%,
-      rgba(2, 4, 14, 0.08) 36%,
-      rgba(2, 4, 14, 0.34) 72%,
-      rgba(1, 3, 10, 0.72) 100%
+      rgba(2, 4, 14, 0.08) 0%,
+      rgba(2, 4, 14, 0.02) 30%,
+      rgba(2, 4, 14, 0.18) 62%,
+      rgba(1, 3, 10, 0.58) 100%
     ),
-    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2400&q=90");
+    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2400&q=90"),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90");
 
-  background-position: center, center;
-  background-size: cover, cover;
+  background-position:
+    center,
+    center 58%,
+    center 38%;
+
+  background-size:
+    cover,
+    cover,
+    cover;
+
   background-repeat: no-repeat;
   background-attachment: scroll;
 }
 
-/* Real astronomical image, concentrated in the upper atmosphere. */
+/* ============================================================
+   UNIFIED COSMIC ATMOSPHERE
+   The galaxy is not confined to a separate upper section.
+   It surrounds the Earth across the whole world.
+============================================================ */
+
 .world::before {
   content: "";
   position: absolute;
   z-index: 0;
+  inset: 0;
   pointer-events: none;
-  inset: 0 0 auto;
-  height: min(78vh, 900px);
 
   background-image:
+    /* Deep violet nebula */
+    radial-gradient(
+      ellipse at 16% 17%,
+      rgba(105, 75, 177, 0.23) 0%,
+      rgba(76, 64, 145, 0.12) 25%,
+      transparent 52%
+    ),
+
+    /* Blue cosmic cloud */
+    radial-gradient(
+      ellipse at 84% 22%,
+      rgba(54, 113, 190, 0.22) 0%,
+      rgba(43, 77, 150, 0.12) 29%,
+      transparent 55%
+    ),
+
+    /* Distant galactic light */
+    radial-gradient(
+      ellipse at 48% 8%,
+      rgba(170, 153, 221, 0.12) 0%,
+      transparent 42%
+    ),
+
+    /* Earth atmospheric light */
+    radial-gradient(
+      ellipse at 50% 70%,
+      rgba(44, 113, 170, 0.13) 0%,
+      transparent 42%
+    ),
+
+    /* Cosmic depth and natural blending */
     linear-gradient(
       180deg,
-      rgba(2, 3, 12, 0.12) 0%,
-      rgba(2, 3, 12, 0.04) 45%,
-      rgba(2, 3, 12, 0.34) 78%,
-      rgba(2, 3, 12, 0.92) 100%
-    ),
-    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90");
+      rgba(2, 3, 12, 0.08) 0%,
+      rgba(2, 3, 12, 0.02) 35%,
+      rgba(2, 3, 12, 0.16) 70%,
+      rgba(2, 3, 12, 0.54) 100%
+    );
 
-  background-position: center, center 38%;
-  background-size: cover, cover;
   background-repeat: no-repeat;
-  opacity: 0.82;
+  opacity: 1;
   mix-blend-mode: screen;
-  filter: saturate(1.18) contrast(1.08);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 56%,
-    rgba(0, 0, 0, 0.75) 76%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 56%,
-    rgba(0, 0, 0, 0.75) 76%,
-    transparent 100%
-  );
 }
 
-/* Foreground stars and restrained cosmic light. */
+/* ============================================================
+   STARS — ONE CONTINUOUS FIELD
+============================================================ */
+
 .world::after {
   content: "";
   position: absolute;
@@ -78,81 +113,92 @@
   pointer-events: none;
 
   background-image:
-    radial-gradient(1px 1px at 4% 9%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 9% 31%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 15% 16%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 22% 7%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 30% 39%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 37% 14%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 44% 8%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 52% 25%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 60% 6%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 67% 35%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 75% 12%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 83% 29%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 91% 8%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 97% 26%, #fff 98%, transparent),
+    /* Fine distant stars */
+    radial-gradient(1px 1px at 3% 8%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 8% 27%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 13% 14%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 19% 39%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 25% 6%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 31% 23%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 37% 12%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 43% 34%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 49% 7%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 55% 19%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 62% 9%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 68% 32%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 74% 13%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 80% 37%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 87% 8%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 93% 25%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 98% 12%, #fff 98%, transparent),
 
-    radial-gradient(1.5px 1.5px at 7% 61%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 18% 77%, #dce7ff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 27% 58%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 35% 88%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 45% 69%, #dce7ff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 54% 82%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 63% 59%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 73% 91%, #dce7ff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 82% 67%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 93% 84%, #fff 98%, transparent),
+    /* Mid-distance stars */
+    radial-gradient(1.5px 1.5px at 5% 51%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 14% 68%, #dce7ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 23% 57%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 34% 79%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 44% 61%, #dce7ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 54% 86%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 64% 57%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 75% 76%, #dce7ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 84% 63%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 95% 88%, #fff 98%, transparent),
 
-    radial-gradient(2px 2px at 12% 45%, #fff 98%, transparent),
-    radial-gradient(2px 2px at 32% 11%, #e8edff 98%, transparent),
-    radial-gradient(2px 2px at 56% 45%, #fff 98%, transparent),
-    radial-gradient(2px 2px at 77% 51%, #e8edff 98%, transparent),
-    radial-gradient(2px 2px at 94% 59%, #fff 98%, transparent),
+    /* Brighter stars */
+    radial-gradient(2px 2px at 11% 45%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 29% 17%, #e8edff 98%, transparent),
+    radial-gradient(2px 2px at 51% 47%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 72% 49%, #e8edff 98%, transparent),
+    radial-gradient(2px 2px at 91% 57%, #fff 98%, transparent);
 
-    radial-gradient(
-      ellipse at 25% 24%,
-      rgba(139, 119, 214, 0.12),
-      transparent 24%
-    ),
-    radial-gradient(
-      ellipse at 72% 18%,
-      rgba(81, 125, 214, 0.12),
-      transparent 25%
-    );
-
-  background-repeat: no-repeat;
-  opacity: 0.82;
-  animation: starFieldPulse 12s ease-in-out infinite alternate;
+  background-repeat: repeat;
+  background-size: 100% 100%;
+  opacity: 0.76;
+  animation: starFieldPulse 14s ease-in-out infinite alternate;
 }
 
-/* Keep the actual application above the atmosphere. */
+/* ============================================================
+   APPLICATION CONTENT
+   Navigation and homepage remain above the universe.
+============================================================ */
+
 .world > * {
   position: relative;
   z-index: 1;
 }
 
-/* The old artificial CSS planet must not replace the Earth image. */
+/* Remove artificial CSS planet if the real Earth is used. */
 .world-art {
   display: none !important;
 }
 
-/* Homepage section entrance. */
-.welcome-section,
+/* ============================================================
+   HOMEPAGE ATMOSPHERE
+============================================================ */
+
+.welcome-section {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/*
+ * Avoid giving homepage sections opaque backgrounds that
+ * visually separate them from the surrounding universe.
+ */
 .living-space-section,
 .district-section,
 .possibility-grid {
-  animation: sectionReveal 0.75s ease both;
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
-.living-space-section,
-.district-section,
-.possibility-grid {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
+/* ============================================================
+   INTERACTIONS
+============================================================ */
 
-/* Consistent interactions. */
 .world button,
 .world a {
   transition:
@@ -172,14 +218,17 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* Animations. */
+/* ============================================================
+   ANIMATION
+============================================================ */
+
 @keyframes starFieldPulse {
   from {
-    opacity: 0.68;
+    opacity: 0.64;
   }
 
   to {
-    opacity: 0.9;
+    opacity: 0.86;
   }
 }
 
@@ -195,25 +244,33 @@
   }
 }
 
-/* Mobile. */
+/* ============================================================
+   MOBILE
+============================================================ */
+
 @media (max-width: 768px) {
   .world {
-    background-position: center, center top;
+    background-position:
+      center,
+      center 58%,
+      center 38%;
+
     background-attachment: scroll;
   }
 
   .world::before {
-    height: 68vh;
-    opacity: 0.76;
-    background-position: center, center top;
+    opacity: 0.9;
   }
 
   .world::after {
-    opacity: 0.72;
+    opacity: 0.7;
   }
 }
 
-/* Accessibility. */
+/* ============================================================
+   ACCESSIBILITY
+============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
   .world::after,
   .welcome-section,
