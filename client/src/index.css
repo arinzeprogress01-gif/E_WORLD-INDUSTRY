@@ -1,13 +1,15 @@
+
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
   font-family: "DM Sans", sans-serif;
   color: #f4f4f6;
-  background: #08090b;
+  background: #070910;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
 }
 
 * {
@@ -15,19 +17,38 @@
 }
 
 html {
+  width: 100%;
   min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
   scroll-behavior: smooth;
-  background: #08090b;
+  background: #070910 !important;
 }
 
 body {
-  margin: 0;
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #070910 !important;
+  color: #f4f4f6;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #070910;
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -47,7 +68,30 @@ a {
   text-decoration: none;
 }
 
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
 ::selection {
   color: white;
   background: #7653c7;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070910;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263847;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34758a;
 }
