@@ -1,0 +1,212 @@
+
+/* =========================================
+   E-WORLD — IMMERSIVE WORLD LAYER
+   Phase 2: Atmosphere, depth and motion
+========================================= */
+
+.world {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(20, 184, 166, 0.13), transparent 38%),
+    radial-gradient(ellipse at 85% 35%, rgba(99, 102, 241, 0.12), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(14, 165, 233, 0.09), transparent 45%);
+}
+
+/* Ambient light moving through the world */
+.world::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(16, 185, 129, 0.07) 70deg,
+      transparent 145deg,
+      rgba(59, 130, 246, 0.06) 230deg,
+      transparent 310deg
+    );
+  filter: blur(65px);
+  animation: worldAtmosphere 38s linear infinite;
+}
+
+/* Fine star field */
+.world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 27% 68%, rgba(255,255,255,.7) 50%, transparent 100%),
+    radial-gradient(2px 2px at 74% 18%, rgba(255,255,255,.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 73%, rgba(255,255,255,.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 52% 42%, rgba(255,255,255,.65) 50%, transparent 100%),
+    radial-gradient(2px 2px at 43% 87%, rgba(255,255,255,.55) 50%, transparent 100%);
+  background-size: 390px 330px;
+  animation: starDrift 55s linear infinite;
+}
+
+/* Keep actual interface above the atmosphere */
+.world > * {
+  position: relative;
+}
+
+/* Hero visual atmosphere */
+.world-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.world-art::before,
+.world-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.world-art::before {
+  width: 240px;
+  height: 240px;
+  top: 12%;
+  right: 12%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.2), transparent 70%);
+  filter: blur(12px);
+  animation: orbFloat 9s ease-in-out infinite;
+}
+
+.world-art::after {
+  width: 170px;
+  height: 170px;
+  bottom: 5%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%);
+  filter: blur(15px);
+  animation: orbFloat 12s ease-in-out infinite reverse;
+}
+
+/* Gentle entrance for the main sections */
+.welcome-section,
+.living-space-section,
+.district-section,
+.possibility-grid {
+  animation: sectionReveal 800ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.living-space-section {
+  animation-delay: 100ms;
+}
+
+.district-section {
+  animation-delay: 180ms;
+}
+
+.possibility-grid {
+  animation-delay: 240ms;
+}
+
+/* Living Space objects */
+.living-space-section article {
+  transform: translateY(0);
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+  will-change: transform;
+}
+
+.living-space-section article:hover {
+  transform: translateY(-7px) scale(1.015);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.24);
+}
+
+/* District cards */
+.district-section article {
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.district-section article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Interactive controls */
+.world button,
+.world a {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+
+.world button:active,
+.world a:active {
+  transform: scale(0.97);
+}
+
+/* Top navigation */
+.topbar {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Animations */
+@keyframes worldAtmosphere {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.08); }
+}
+
+@keyframes starDrift {
+  from { background-position: 0 0; }
+  to { background-position: 390px 330px; }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-18px, -24px, 0) scale(1.12); }
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .world::before,
+  .world::after,
+  .world-art::before,
+  .world-art::after,
+  .welcome-section,
+  .living-space-section,
+  .district-section,
+  .possibility-grid {
+    animation: none !important;
+  }
+
+  .living-space-section article,
+  .district-section article,
+  .world button,
+  .world a {
+    transition: none !important;
+  }
+}

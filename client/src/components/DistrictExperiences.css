@@ -1,0 +1,574 @@
+
+.district-experiences {
+  width: 100%;
+  min-width: 0;
+  margin-top: 35px;
+  color: #f2f5fb;
+}
+
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 19px;
+}
+
+.experience-eyebrow {
+  color: #75e5b9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.experience-heading h3 {
+  margin: 9px 0 7px;
+  font-size: clamp(22px, 3vw, 31px);
+  letter-spacing: -0.04em;
+}
+
+.experience-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: #98a5b8;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.experience-progress {
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 11px 13px;
+  border: 1px solid rgba(112, 231, 185, 0.17);
+  border-radius: 12px;
+  background: rgba(67, 193, 146, 0.07);
+}
+
+.experience-progress strong {
+  color: #8aebc3;
+  font-size: 19px;
+}
+
+.experience-progress span {
+  color: #8795a8;
+  font-size: 9px;
+}
+
+.experience-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.experience-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(23, 34, 49, 0.88), rgba(12, 18, 29, 0.94));
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(112, 231, 185, 0.32);
+}
+
+.experience-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.experience-card-index {
+  color: #7de8bd;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.experience-card-type {
+  padding: 5px 8px;
+  color: #a6b3c6;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 9px;
+}
+
+.experience-card h4 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.experience-card p {
+  min-height: 43px;
+  margin: 0 0 13px;
+  color: #9aa7ba;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.experience-duration {
+  margin-bottom: 13px;
+  color: #7f91a8;
+  font-size: 10px;
+}
+
+.experience-card button,
+.community-composer-footer button,
+.challenge-result button,
+.challenge-next {
+  min-height: 38px;
+  margin-top: auto;
+  padding: 9px 11px;
+  color: #a1f1d0;
+  border: 1px solid rgba(109, 229, 182, 0.22);
+  border-radius: 9px;
+  background: rgba(61, 184, 137, 0.09);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.experience-card button:hover,
+.community-composer-footer button:hover,
+.challenge-result button:hover,
+.challenge-next:hover {
+  background: rgba(61, 184, 137, 0.2);
+}
+
+.experience-card button:disabled {
+  color: #7ce2b4;
+  cursor: default;
+  opacity: 0.75;
+}
+
+.experience-card button.experience-completed {
+  border-color: rgba(109, 229, 182, 0.14);
+  background: rgba(61, 184, 137, 0.05);
+}
+
+.experience-notice {
+  margin: 16px 0 0;
+  color: #8fe9c4;
+  font-size: 11px;
+}
+
+.experience-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 15px 0;
+  color: #78869b;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 10px;
+}
+
+.experience-footer span {
+  color: #78e5b9;
+  font-size: 17px;
+}
+
+.community-workspace {
+  display: grid;
+  gap: 22px;
+}
+
+.community-composer {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(18, 28, 42, 0.8);
+}
+
+.community-composer-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #8cebc4;
+  border-radius: 12px;
+  background: rgba(73, 194, 150, 0.12);
+  font-size: 21px;
+}
+
+.community-composer form {
+  width: 100%;
+  min-width: 0;
+}
+
+.community-composer label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.community-composer textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 13px;
+  color: #f1f5fa;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  outline: none;
+  background: #0b121e;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.community-composer textarea:focus {
+  border-color: rgba(109, 229, 182, 0.5);
+}
+
+.community-composer textarea::placeholder {
+  color: #748198;
+}
+
+.community-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.community-composer-footer > span {
+  color: #748198;
+  font-size: 10px;
+}
+
+.community-composer-footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.community-feed-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.community-feed-heading h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.community-feed-heading > span {
+  color: #7e8ba0;
+  font-size: 9px;
+}
+
+.experience-empty {
+  padding: 35px 15px;
+  border: 1px dashed rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.experience-empty > span {
+  color: #7de8bd;
+  font-size: 28px;
+}
+
+.experience-empty h4 {
+  margin: 10px 0 5px;
+  font-size: 13px;
+}
+
+.experience-empty p {
+  margin: 0;
+  color: #8996aa;
+  font-size: 11px;
+}
+
+.community-post-list {
+  display: grid;
+  gap: 10px;
+}
+
+.community-post {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  background: rgba(18, 28, 42, 0.7);
+}
+
+.community-post-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #07130f;
+  border-radius: 10px;
+  background: #7de8bd;
+  font-weight: 900;
+}
+
+.community-post > div:last-child {
+  min-width: 0;
+}
+
+.community-post strong {
+  display: inline-block;
+  margin-right: 9px;
+  font-size: 11px;
+}
+
+.community-post time {
+  color: #78869b;
+  font-size: 9px;
+}
+
+.community-post p {
+  margin: 9px 0 0;
+  color: #b6c0d0;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.brain-challenge {
+  padding: clamp(17px, 3vw, 27px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(139, 110, 255, 0.12), transparent 35%),
+    #111927;
+}
+
+.challenge-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #9babc0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.challenge-progress-track {
+  height: 5px;
+  margin-top: 17px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.challenge-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8c78ff, #71e7b9);
+  transition: width 250ms ease;
+}
+
+.brain-challenge > h4 {
+  max-width: 650px;
+  margin: 24px 0 18px;
+  font-size: clamp(17px, 3vw, 22px);
+  line-height: 1.5;
+}
+
+.challenge-options {
+  display: grid;
+  gap: 9px;
+}
+
+.challenge-options button {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  color: #c5cede;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  text-align: left;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.challenge-options button > span {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.challenge-options button.selected {
+  border-color: rgba(143, 123, 255, 0.7);
+  background: rgba(143, 123, 255, 0.12);
+}
+
+.challenge-options button.correct {
+  border-color: rgba(110, 229, 182, 0.55);
+  background: rgba(66, 183, 137, 0.1);
+}
+
+.challenge-options button b {
+  margin-left: auto;
+  color: #82e9bd;
+}
+
+.challenge-next {
+  margin-top: 17px;
+}
+
+.challenge-result {
+  padding: 25px 10px;
+  text-align: center;
+}
+
+.challenge-trophy {
+  color: #83e8bd;
+  font-size: 35px;
+}
+
+.challenge-result h4 {
+  margin: 12px 0;
+  font-size: 20px;
+}
+
+.challenge-result > strong {
+  display: block;
+  color: #85e9bf;
+  font-size: 38px;
+}
+
+.challenge-result p {
+  color: #9ba8bb;
+  font-size: 11px;
+}
+
+.challenge-result button {
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .district-experiences {
+    margin-top: 27px;
+  }
+
+  .experience-heading {
+    align-items: flex-start;
+  }
+
+  .experience-heading h3 {
+    font-size: 22px;
+  }
+
+  .experience-heading p {
+    font-size: 11px;
+  }
+
+  .experience-progress {
+    min-width: 70px;
+    padding: 9px;
+  }
+
+  .experience-progress strong {
+    font-size: 16px;
+  }
+
+  .experience-card-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .experience-card {
+    padding: 16px;
+  }
+
+  .experience-card h4 {
+    margin-top: 17px;
+  }
+
+  .experience-card p {
+    min-height: 0;
+  }
+
+  .experience-card button {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 15px;
+  }
+
+  .community-composer {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .community-composer-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .community-feed-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .community-post {
+    padding: 12px;
+  }
+
+  .community-post time {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .challenge-options button {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 360px) {
+  .experience-heading {
+    flex-direction: column;
+  }
+
+  .experience-progress {
+    align-items: flex-start;
+  }
+
+  .community-composer {
+    flex-direction: column;
+  }
+
+  .community-composer form {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .district-experiences *,
+  .district-experiences *::before,
+  .district-experiences *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
