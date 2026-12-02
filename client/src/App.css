@@ -1868,3 +1868,67 @@ body {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* =========================================
+   COMPACT CINEMATIC PLANET ENTRANCE
+========================================= */
+
+.welcome-section {
+  position: relative;
+  min-height: clamp(350px, 58vh, 470px);
+  padding-top: 35px;
+  padding-bottom: 25px;
+  overflow: hidden;
+}
+
+.world-art {
+  position: relative;
+  max-height: 390px;
+  min-height: 250px;
+  margin-top: 5px;
+}
+
+.planet {
+  width: clamp(190px, 27vw, 330px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+/* Keep the hero content balanced */
+.welcome-section h1 {
+  line-height: 1.08;
+}
+
+.welcome-section p {
+  max-width: 650px;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .welcome-section {
+    min-height: 390px;
+    padding-top: 25px;
+    padding-bottom: 15px;
+  }
+
+  .world-art {
+    min-height: 220px;
+    max-height: 280px;
+  }
+
+  .planet {
+    width: clamp(175px, 58vw, 250px);
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-section {
+    min-height: 350px;
+  }
+
+  .world-art {
+    min-height: 190px;
+    max-height: 230px;
+  }
+}

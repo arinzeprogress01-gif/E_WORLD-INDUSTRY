@@ -1115,3 +1115,71 @@
     display: none;
   }
 }
+
+/* =========================================
+   E-WORLD DESKTOP NAVIGATION FIX
+========================================= */
+
+@media (min-width: 769px) {
+  .world-navigation {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .world-navigation-top {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+  }
+
+  .world-navigation-body {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .world-district-sidebar {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    min-height: 400px;
+    align-self: start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100;
+  }
+
+  .world-district-view {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .world-district-sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* =========================================
+   E-WORLD MOBILE NAVIGATION PRESERVATION
+========================================= */
+
+@media (max-width: 768px) {
+  .world-navigation-body {
+    display: block;
+    width: 100%;
+  }
+
+  .world-district-sidebar {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  .world-district-view {
+    width: 100%;
+    min-width: 0;
+  }
+}

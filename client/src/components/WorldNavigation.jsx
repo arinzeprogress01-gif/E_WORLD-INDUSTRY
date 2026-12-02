@@ -62,17 +62,23 @@ const destinations = [
 
 const routeOrder = ["home", ...destinations.map((item) => item.id)];
 
+const mobileDestinations = [
+    { id: "home", label: "Home", icon: "⌂" },
+    { id: "discover", label: "Discover", icon: "✦" },
+    { id: "learning", label: "Learn", icon: "◈" },
+    { id: "social", label: "Social", icon: "◎" },
+    { id: "opportunities", label: "Explore", icon: "↗" },
+];
+
 function readRoute() {
     if (typeof window === "undefined") return "home";
 
     const match = window.location.hash.match(/^#district\/([a-z-]+)$/);
     const id = match?.[1];
 
-    if (id && destinations.some((item) => item.id === id)) {
-        return id;
-    }
-
-    return "home";
+    return id && destinations.some((item) => item.id === id)
+        ? id
+        : "home";
 }
 
 function writeRoute(id, replace = false) {
@@ -93,11 +99,11 @@ export default function WorldNavigation({
     const [historyStack, setHistoryStack] = useState(() => [readRoute()]);
     const [historyIndex, setHistoryIndex] = useState(0);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
     const swipeStart = useRef(null);
     const activeDistrict = controlledDistrict ?? localDistrict;
 
-    const currentIndex = routeOrder.indexOf(activeDistrict);
     const activeDestination = destinations.find(
         (item) => item.id === activeDistrict
     );
@@ -143,6 +149,8 @@ export default function WorldNavigation({
         updateDistrict(id);
         writeRoute(id);
         setMobileMenuOpen(false);
+
+        window.scrollTo?.({ top: 0, behavior: "smooth" });
     }
 
     function goBack() {
@@ -194,11 +202,7 @@ export default function WorldNavigation({
         };
     }, [onDistrictChange]);
 
-    useEffect(() => {
-        if (controlledDistrict && routeOrder.includes(controlledDistrict)) {
-            setLocalDistrict(controlledDistrict);
-        }
-    }, [controlledDistrict]);
+
 
     function handleSwipeStart(event) {
         if (event.pointerType !== "touch") return;
@@ -206,7 +210,6 @@ export default function WorldNavigation({
         const rect = event.currentTarget.getBoundingClientRect();
         const x = event.clientX - rect.left;
 
-        // Leave the outer screen edges available for Android system gestures.
         if (x < 30 || x > rect.width - 30) return;
 
         if (
@@ -232,7 +235,6 @@ export default function WorldNavigation({
         const deltaX = event.clientX - start.x;
         const deltaY = event.clientY - start.y;
 
-        // Require a deliberate horizontal movement, not a vertical scroll.
         if (Math.abs(deltaX) < 100) return;
         if (Math.abs(deltaX) < Math.abs(deltaY) * 1.4) return;
 
@@ -251,7 +253,11 @@ export default function WorldNavigation({
     }
 
     return (
-        <section className="world-navigation" id="world-navigation">
+        <section
+            className={`world-navigation ${sidebarCollapsed ? "sidebar-collapsed" : ""
+                }`}
+            id="world-navigation"
+        >
             <header className="world-navigation-top">
                 <button
                     type="button"
@@ -260,7 +266,7 @@ export default function WorldNavigation({
                     aria-label="Go to E-World home"
                 >
                     <span className="world-brand-symbol">E</span>
-                    <span>
+                    <span className="world-brand-copy">
                         <strong>E-WORLD</strong>
                         <small>EXPLORE YOUR POSSIBILITIES</small>
                     </span>
@@ -324,22 +330,35 @@ export default function WorldNavigation({
             </header>
 
             <div
-                className={`world-navigation-body ${
-                    mobileMenuOpen ? "menu-open" : ""
-                }`}
+                className={`world-navigation-body ${mobileMenuOpen ? "menu-open" : ""
+                    }`}
             >
                 <aside className="world-district-sidebar">
-                    <p className="world-sidebar-heading">YOUR WORLD</p>
+                    <div className="world-sidebar-top">
+                        <p className="world-sidebar-heading">YOUR WORLD</p>
+
+                        <button
+                            type="button"
+                            className="world-sidebar-toggle"
+                            onClick={() => setSidebarCollapsed((previous) => !previous)}
+                            aria-label={
+                                sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
+                            }
+                            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                        >
+                            {sidebarCollapsed ? "»" : "«"}
+                        </button>
+                    </div>
 
                     <button
                         type="button"
-                        className={`world-nav-link ${
-                            activeDistrict === "home" ? "active" : ""
-                        }`}
+                        className={`world-nav-link ${activeDistrict === "home" ? "active" : ""
+                            }`}
                         onClick={() => navigate("home")}
+                        title="Home"
                     >
                         <span>⌂</span>
-                        Home
+                        <span className="world-nav-label">Home</span>
                         {activeDistrict === "home" && <i />}
                     </button>
 
@@ -351,13 +370,13 @@ export default function WorldNavigation({
                         <button
                             type="button"
                             key={item.id}
-                            className={`world-nav-link ${
-                                activeDistrict === item.id ? "active" : ""
-                            }`}
+                            className={`world-nav-link ${activeDistrict === item.id ? "active" : ""
+                                }`}
                             onClick={() => navigate(item.id)}
+                            title={item.name}
                         >
                             <span>{item.icon}</span>
-                            {item.name}
+                            <span className="world-nav-label">{item.name}</span>
                             {activeDistrict === item.id && <i />}
                         </button>
                     ))}
@@ -370,7 +389,9 @@ export default function WorldNavigation({
 
                     <div className="world-sidebar-footer">
                         <span className="world-status-dot" />
-                        Your world is ready to explore
+                        <span className="world-sidebar-footer-label">
+                            Your world is ready to explore
+                        </span>
                     </div>
                 </aside>
 
@@ -383,52 +404,95 @@ export default function WorldNavigation({
                 >
                     {activeDistrict === "home" ? (
                         <div className="world-home-view" key="home">
-                            <div className="world-home-glow" />
+                            <section className="earth-entrance">
+                                <div className="earth-star-field" />
+                                <div className="earth-nebula earth-nebula-one" />
+                                <div className="earth-nebula earth-nebula-two" />
 
-                            <span className="world-eyebrow">
-                                YOUR WORLD. YOUR POSSIBILITIES.
-                            </span>
+                                <div className="earth-intro">
+                                    <span className="world-eyebrow">
+                                        YOUR WORLD. YOUR POSSIBILITIES.
+                                    </span>
 
-                            <h1>
-                                A new world
-                                <br />
-                                <span>is waiting.</span>
-                            </h1>
+                                    <h1>
+                                        Discover.
+                                        <br />
+                                        <span>Explore. Endure.</span>
+                                    </h1>
 
-                            <p>
-                                Explore experiences, people and ideas.
-                                Choose a direction and make this world yours.
-                            </p>
+                                    <p>
+                                        One world. Infinite directions.
+                                        <br />
+                                        Find what inspires you and shape what comes next.
+                                    </p>
 
-                            <div className="world-home-heading">
-                                <h3>Choose your destination</h3>
-                                <span>Six districts to explore</span>
-                            </div>
-
-                            <div className="world-destination-grid">
-                                {destinations.map((item) => (
                                     <button
                                         type="button"
-                                        className="world-destination-card"
-                                        key={item.id}
-                                        onClick={() => navigate(item.id)}
+                                        className="earth-explore-button"
+                                        onClick={() => navigate("discover")}
                                     >
-                                        <span className="world-destination-icon">
-                                            {item.icon}
-                                        </span>
-                                        <span className="world-destination-category">
-                                            {item.category}
-                                        </span>
-                                        <strong>{item.name}</strong>
-                                        <span className="world-destination-description">
-                                            {item.description}
-                                        </span>
-                                        <span className="world-destination-enter">
-                                            Enter district ↗
-                                        </span>
+                                        Enter your world <span>↗</span>
                                     </button>
-                                ))}
-                            </div>
+                                </div>
+
+                                <div className="earth-visual" aria-hidden="true">
+                                    <div className="earth-orbit earth-orbit-one" />
+                                    <div className="earth-orbit earth-orbit-two" />
+                                    <div className="earth-orbit earth-orbit-three" />
+
+                                    <div className="earth-planet">
+                                        <div className="earth-planet-surface" />
+                                        <div className="earth-clouds" />
+                                        <div className="earth-atmosphere" />
+                                        <div className="earth-planet-shade" />
+                                    </div>
+
+                                    <div className="earth-light earth-light-one" />
+                                    <div className="earth-light earth-light-two" />
+                                    <div className="earth-light earth-light-three" />
+                                </div>
+
+                                <div className="earth-bottom-caption">
+                                    <span className="earth-caption-line" />
+                                    <span>THE WORLD IS YOURS TO EXPLORE</span>
+                                    <span className="earth-caption-line" />
+                                </div>
+                            </section>
+
+                            <section className="world-destinations-section">
+                                <div className="world-home-heading">
+                                    <div>
+                                        <span className="world-eyebrow">CHOOSE YOUR DIRECTION</span>
+                                        <h2>Where will you go?</h2>
+                                    </div>
+                                    <span>Six districts. Endless possibilities.</span>
+                                </div>
+
+                                <div className="world-destination-grid">
+                                    {destinations.map((item) => (
+                                        <button
+                                            type="button"
+                                            className="world-destination-card"
+                                            key={item.id}
+                                            onClick={() => navigate(item.id)}
+                                        >
+                                            <span className="world-destination-icon">
+                                                {item.icon}
+                                            </span>
+                                            <span className="world-destination-category">
+                                                {item.category}
+                                            </span>
+                                            <strong>{item.name}</strong>
+                                            <span className="world-destination-description">
+                                                {item.description}
+                                            </span>
+                                            <span className="world-destination-enter">
+                                                Enter district ↗
+                                            </span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
                         </div>
                     ) : activeDestination ? (
                         <div
@@ -436,10 +500,7 @@ export default function WorldNavigation({
                             key={activeDestination.id}
                         >
                             <div className="world-breadcrumb">
-                                <button
-                                    type="button"
-                                    onClick={() => navigate("home")}
-                                >
+                                <button type="button" onClick={() => navigate("home")}>
                                     Home
                                 </button>
                                 <span>›</span>
@@ -479,21 +540,13 @@ export default function WorldNavigation({
             </div>
 
             <nav className="world-mobile-bottom-nav" aria-label="Main navigation">
-                {[
-                    { id: "home", label: "Home", icon: "⌂" },
-                    { id: "discover", label: "Discover", icon: "✦" },
-                    { id: "learning", label: "Learn", icon: "◈" },
-                    { id: "social", label: "Social", icon: "◎" },
-                    { id: "opportunities", label: "Explore", icon: "↗" },
-                ].map((item) => (
+                {mobileDestinations.map((item) => (
                     <button
                         type="button"
                         key={item.id}
                         className={activeDistrict === item.id ? "active" : ""}
                         onClick={() => navigate(item.id)}
-                        aria-current={
-                            activeDistrict === item.id ? "page" : undefined
-                        }
+                        aria-current={activeDistrict === item.id ? "page" : undefined}
                     >
                         <span>{item.icon}</span>
                         {item.label}
