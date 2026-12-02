@@ -37,14 +37,14 @@ const districts = [
     color: "orange",
   },
   {
-    id: "careers",
+    id: "opportunities",
     icon: "↗",
     name: "Careers & Gigs",
     detail: "Find your next opportunity",
     color: "green",
   },
   {
-    id: "market",
+    id: "marketplace",
     icon: "◇",
     name: "Marketplace",
     detail: "Explore things worth having",
@@ -84,7 +84,7 @@ const initialCards = [
     action: "Find opportunities",
     icon: "↗",
     className: "opportunity-card",
-    district: "careers",
+    district: "opportunities",
   },
 ];
 
@@ -115,7 +115,7 @@ function asArray(value) {
 const interestDistricts = {
   Technology: ["learning"],
   Science: ["learning"],
-  Business: ["careers", "market"],
+  Business: ["opportunities", "marketplace"],
   "Art & Design": ["entertainment"],
   Music: ["entertainment"],
   Gaming: ["entertainment"],
@@ -123,7 +123,7 @@ const interestDistricts = {
   Learning: ["learning"],
   Entertainment: ["entertainment"],
   Community: ["social"],
-  Fashion: ["market"],
+  Fashion: ["marketplace"],
   Travel: ["discover"],
 };
 
@@ -131,7 +131,7 @@ const goalDistricts = {
   "Learn new skills": ["learning"],
   "Meet people": ["social"],
   "Find opportunities": ["careers"],
-  "Build a business": ["careers", "market"],
+  "Build a business": ["opportunities", "marketplace"],
   "Create things": ["entertainment"],
   "Stay informed": ["discover"],
   "Relax and explore": ["entertainment", "discover"],
@@ -420,7 +420,7 @@ const livingSpaceItems = [
     className: "space-opportunities",
     x: 54,
     y: 8,
-    district: "careers",
+    district: "opportunities",
   },
   {
     id: "entertainment",
