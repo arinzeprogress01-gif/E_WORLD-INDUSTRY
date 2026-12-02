@@ -1,7 +1,6 @@
-
 /* ============================================================
-   E-WORLD — DEEP SPACE / MILKY WAY ENVIRONMENT
-   Full-page cinematic cosmic atmosphere surrounding Earth
+   E-WORLD — EARTH + DEEP SPACE ENVIRONMENT
+   Separate Earth, galaxy atmosphere and foreground star layers
    ============================================================ */
 
 .world {
@@ -10,259 +9,140 @@
   min-height: 100vh;
   overflow: clip;
   color: #f2f5fb;
-  background-color: #02030a;
 
+  /* Earth is the permanent base layer. */
+  background-color: #02040b;
   background-image:
-    /* Dark atmospheric veil for readable foreground content */
     linear-gradient(
       180deg,
-      rgba(1, 3, 12, 0.12) 0%,
-      rgba(2, 4, 15, 0.16) 35%,
-      rgba(2, 4, 14, 0.38) 70%,
-      rgba(1, 3, 10, 0.68) 100%
+      rgba(2, 4, 14, 0.12) 0%,
+      rgba(2, 4, 14, 0.08) 36%,
+      rgba(2, 4, 14, 0.34) 72%,
+      rgba(1, 3, 10, 0.72) 100%
     ),
-
-    /* Milky Way luminous core */
-    radial-gradient(
-      ellipse 75% 28% at 48% 32%,
-      rgba(223, 204, 255, 0.22) 0%,
-      rgba(157, 139, 220, 0.17) 13%,
-      rgba(107, 111, 194, 0.12) 30%,
-      transparent 72%
-    ),
-
-    /* Milky Way blue-violet dust lanes */
-    radial-gradient(
-      ellipse 85% 20% at 45% 35%,
-      rgba(73, 94, 190, 0.22) 0%,
-      rgba(99, 65, 159, 0.17) 32%,
-      transparent 72%
-    ),
-
-    /* Violet nebula */
-    radial-gradient(
-      ellipse 42% 34% at 16% 22%,
-      rgba(116, 57, 184, 0.34) 0%,
-      rgba(76, 47, 145, 0.19) 38%,
-      transparent 75%
-    ),
-
-    /* Blue nebula */
-    radial-gradient(
-      ellipse 42% 36% at 85% 17%,
-      rgba(34, 91, 202, 0.35) 0%,
-      rgba(32, 68, 148, 0.19) 42%,
-      transparent 75%
-    ),
-
-    /* Magenta interstellar cloud */
-    radial-gradient(
-      ellipse 40% 30% at 78% 62%,
-      rgba(153, 55, 158, 0.24) 0%,
-      rgba(88, 41, 129, 0.12) 42%,
-      transparent 76%
-    ),
-
-    /* Cyan cosmic cloud */
-    radial-gradient(
-      ellipse 40% 34% at 12% 72%,
-      rgba(28, 111, 171, 0.24) 0%,
-      rgba(30, 72, 135, 0.12) 43%,
-      transparent 76%
-    ),
-
-    /* Distant galaxy glow */
-    radial-gradient(
-      ellipse 18% 12% at 65% 44%,
-      rgba(198, 187, 255, 0.15),
-      rgba(103, 102, 185, 0.08) 45%,
-      transparent 80%
-    ),
-
-    /* Deep-space base */
-    linear-gradient(
-      135deg,
-      #030611 0%,
-      #08091c 35%,
-      #050817 65%,
-      #02040d 100%
-    ),
-
-    /* Temporary Earth image */
     url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2400&q=90");
 
-  background-position:
-    center,
-    center,
-    center,
-    center,
-    center,
-    center,
-    center,
-    center,
-    center,
-    center;
-
-  background-size:
-    cover,
-    cover,
-    cover,
-    cover,
-    cover,
-    cover,
-    cover,
-    cover,
-    cover,
-    cover;
-
+  background-position: center, center;
+  background-size: cover, cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
-/* ============================================================
-   COSMIC DUST — LARGE, IRREGULAR NEBULA STRUCTURES
-   ============================================================ */
-
+/* Real astronomical image, concentrated in the upper atmosphere. */
 .world::before {
   content: "";
   position: absolute;
-  inset: -12%;
   z-index: 0;
   pointer-events: none;
+  inset: 0 0 auto;
+  height: min(78vh, 900px);
 
-  background:
-    /* Milky Way central luminous band */
+  background-image:
     linear-gradient(
-      155deg,
-      transparent 12%,
-      rgba(99, 91, 174, 0.02) 25%,
-      rgba(170, 153, 218, 0.17) 38%,
-      rgba(205, 190, 240, 0.20) 43%,
-      rgba(110, 117, 194, 0.13) 49%,
-      rgba(57, 81, 160, 0.09) 56%,
-      transparent 72%
+      180deg,
+      rgba(2, 3, 12, 0.12) 0%,
+      rgba(2, 3, 12, 0.04) 45%,
+      rgba(2, 3, 12, 0.34) 78%,
+      rgba(2, 3, 12, 0.92) 100%
     ),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90");
 
-    /* Bright stellar nursery */
-    radial-gradient(
-      ellipse 26% 16% at 30% 27%,
-      rgba(207, 176, 255, 0.30),
-      rgba(131, 89, 205, 0.18) 34%,
-      transparent 76%
-    ),
-
-    /* Deep purple nebula filaments */
-    radial-gradient(
-      ellipse 35% 18% at 70% 29%,
-      rgba(128, 57, 174, 0.26),
-      transparent 75%
-    ),
-
-    /* Electric blue nebula filaments */
-    radial-gradient(
-      ellipse 32% 20% at 18% 55%,
-      rgba(45, 105, 207, 0.24),
-      transparent 75%
-    ),
-
-    /* Warm distant stellar region */
-    radial-gradient(
-      ellipse 18% 13% at 88% 77%,
-      rgba(177, 106, 165, 0.17),
-      transparent 75%
-    ),
-
-    /* Cosmic haze */
-    radial-gradient(
-      ellipse 60% 36% at 50% 50%,
-      rgba(67, 76, 145, 0.13),
-      transparent 80%
-    );
-
-  filter: blur(24px);
+  background-position: center, center 38%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+  opacity: 0.82;
   mix-blend-mode: screen;
-  opacity: 0.95;
-  animation: nebulaDrift 65s ease-in-out infinite alternate;
+  filter: saturate(1.18) contrast(1.08);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.75) 76%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.75) 76%,
+    transparent 100%
+  );
 }
 
-/* ============================================================
-   STAR FIELD — MULTIPLE DEPTHS
-   ============================================================ */
-
+/* Foreground stars and restrained cosmic light. */
 .world::after {
   content: "";
   position: absolute;
-  inset: 0;
   z-index: 0;
+  inset: 0;
   pointer-events: none;
 
   background-image:
-    /* Distant tiny stars */
-    radial-gradient(1px 1px at 3% 8%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 8% 34%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 14% 19%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 21% 6%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 29% 43%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 36% 17%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 43% 9%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 51% 27%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 58% 7%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 65% 37%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 73% 13%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 80% 31%, #fff 98%, transparent),
-    radial-gradient(1px 1px at 88% 9%, #dce7ff 98%, transparent),
-    radial-gradient(1px 1px at 96% 28%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 4% 9%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 9% 31%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 15% 16%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 22% 7%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 30% 39%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 37% 14%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 44% 8%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 52% 25%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 60% 6%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 67% 35%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 75% 12%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 83% 29%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 91% 8%, #dce7ff 98%, transparent),
+    radial-gradient(1px 1px at 97% 26%, #fff 98%, transparent),
 
-    /* Medium stars */
-    radial-gradient(1.5px 1.5px at 6% 62%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 17% 76%, #dce7ff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 25% 58%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 33% 89%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 42% 69%, #dce7ff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 50% 83%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 61% 59%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 70% 92%, #dce7ff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 79% 67%, #fff 98%, transparent),
-    radial-gradient(1.5px 1.5px at 91% 84%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 7% 61%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 18% 77%, #dce7ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 27% 58%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 35% 88%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 45% 69%, #dce7ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 54% 82%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 63% 59%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 73% 91%, #dce7ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 67%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 93% 84%, #fff 98%, transparent),
 
-    /* Bright stars */
-    radial-gradient(2px 2px at 11% 45%, #fff 98%, transparent),
-    radial-gradient(2px 2px at 31% 11%, #e8edff 98%, transparent),
-    radial-gradient(2px 2px at 55% 45%, #fff 98%, transparent),
-    radial-gradient(2px 2px at 75% 51%, #e8edff 98%, transparent),
-    radial-gradient(2px 2px at 93% 59%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 12% 45%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 32% 11%, #e8edff 98%, transparent),
+    radial-gradient(2px 2px at 56% 45%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 77% 51%, #e8edff 98%, transparent),
+    radial-gradient(2px 2px at 94% 59%, #fff 98%, transparent),
 
-    /* Subtle star clusters */
-    radial-gradient(ellipse at 24% 28%, rgba(203, 213, 255, 0.18), transparent 12%),
-    radial-gradient(ellipse at 67% 18%, rgba(221, 210, 255, 0.15), transparent 14%),
-    radial-gradient(ellipse at 84% 72%, rgba(187, 203, 255, 0.13), transparent 13%);
+    radial-gradient(
+      ellipse at 25% 24%,
+      rgba(139, 119, 214, 0.12),
+      transparent 24%
+    ),
+    radial-gradient(
+      ellipse at 72% 18%,
+      rgba(81, 125, 214, 0.12),
+      transparent 25%
+    );
 
-  background-size: 100% 100%;
   background-repeat: no-repeat;
-  opacity: 0.94;
-  animation: starFieldPulse 9s ease-in-out infinite alternate;
+  opacity: 0.82;
+  animation: starFieldPulse 12s ease-in-out infinite alternate;
 }
 
-/* Foreground content stays above the cosmic environment */
+/* Keep the actual application above the atmosphere. */
 .world > * {
   position: relative;
   z-index: 1;
 }
 
-/* Remove previous artificial planet artwork */
+/* The old artificial CSS planet must not replace the Earth image. */
 .world-art {
   display: none !important;
 }
 
-/* ============================================================
-   HOMEPAGE SECTIONS
-   ============================================================ */
-
+/* Homepage section entrance. */
 .welcome-section,
 .living-space-section,
 .district-section,
 .possibility-grid {
-  animation: sectionReveal 0.8s ease both;
+  animation: sectionReveal 0.75s ease both;
 }
 
 .living-space-section,
@@ -272,22 +152,19 @@
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* ============================================================
-   INTERACTIONS
-   ============================================================ */
-
+/* Consistent interactions. */
 .world button,
 .world a {
   transition:
-    transform 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    opacity 0.25s ease;
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    opacity 0.22s ease;
 }
 
 .world button:active,
 .world a:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .topbar {
@@ -295,38 +172,21 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* ============================================================
-   ANIMATION
-   ============================================================ */
-
-@keyframes nebulaDrift {
-  0% {
-    transform: translate3d(-1%, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(0.5%, -1%, 0) scale(1.035);
-  }
-
-  100% {
-    transform: translate3d(1%, 0.5%, 0) scale(1.06);
-  }
-}
-
+/* Animations. */
 @keyframes starFieldPulse {
   from {
-    opacity: 0.72;
+    opacity: 0.68;
   }
 
   to {
-    opacity: 1;
+    opacity: 0.9;
   }
 }
 
 @keyframes sectionReveal {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
 
   to {
@@ -335,31 +195,26 @@
   }
 }
 
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
+/* Mobile. */
 @media (max-width: 768px) {
   .world {
+    background-position: center, center top;
     background-attachment: scroll;
-    background-position: center top;
   }
 
   .world::before {
-    filter: blur(20px);
+    height: 68vh;
+    opacity: 0.76;
+    background-position: center, center top;
   }
 
   .world::after {
-    opacity: 0.82;
+    opacity: 0.72;
   }
 }
 
-/* ============================================================
-   ACCESSIBILITY
-   ============================================================ */
-
+/* Accessibility. */
 @media (prefers-reduced-motion: reduce) {
-  .world::before,
   .world::after,
   .welcome-section,
   .living-space-section,
