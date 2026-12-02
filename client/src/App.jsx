@@ -1,3 +1,4 @@
+
 import { useMemo, useRef, useState } from "react";
 import "./App.css";
 import "./immersive-world.css";
@@ -51,6 +52,13 @@ const quickLinks = [
   { icon: "◷", label: "Continue exploring" },
   { icon: "✧", label: "Ideas for you" },
   { icon: "⌖", label: "Your saved spaces" },
+];
+
+const perspectives = [
+  "A world of experiences, ideas and possibilities — shaped around what matters to you.",
+  "Discover new directions, meet new people and find experiences beyond your routine.",
+  "Your next idea, skill, connection or opportunity could begin right here.",
+  "Explore freely. Learn continuously. Find your place in a bigger world.",
 ];
 
 /* =========================================================
@@ -552,18 +560,12 @@ function LivingSpace({ onOpenSpace }) {
 
 function App() {
   const [profile, setProfile] = useState(loadSavedProfile);
-
-  // "home" is now the main screen. District screens are controlled
-  // by this same state and passed into WorldNavigation below.
   const [activeDistrict, setActiveDistrict] = useState("home");
 
   const [search, setSearch] = useState("");
   const [selectedCard, setSelectedCard] = useState(null);
   const [showAllDistricts, setShowAllDistricts] = useState(false);
-
-  const [greeting, setGreeting] = useState(() =>
-    profile ? "Welcome back to your world." : "Good to have you here."
-  );
+  const [perspectiveIndex, setPerspectiveIndex] = useState(0);
 
   const [showOnboarding, setShowOnboarding] = useState(
     () => localStorage.getItem("eworld-onboarding-complete") !== "true"
@@ -572,7 +574,6 @@ function App() {
   const completeOnboarding = (newProfile) => {
     setProfile(newProfile);
     setShowOnboarding(false);
-    setGreeting("Welcome to your world.");
   };
 
   /* PERSONALIZED DISTRICT ORDER */
@@ -627,14 +628,7 @@ function App() {
   };
 
   const refreshPerspective = () => {
-    const messages = [
-      "Ready for something new?",
-      "There is more to discover.",
-      "Your next idea could start here.",
-      "A different direction awaits.",
-    ];
-
-    setGreeting(messages[Math.floor(Math.random() * messages.length)]);
+    setPerspectiveIndex((current) => (current + 1) % perspectives.length);
   };
 
   return (
@@ -733,9 +727,9 @@ function App() {
 
       {activeDistrict === "home" && (
         <>
-          {/* WELCOME / HERO */}
+          {/* MAIN INTRODUCTION */}
 
-          <section className="welcome-section" id="home">
+          <section className="welcome-section welcome-section-full" id="home">
             <div className="welcome-copy">
               <div className="eyebrow">
                 <span className="status-dot" />
@@ -743,14 +737,13 @@ function App() {
               </div>
 
               <h1>
-                {greeting}
+                Your world, without limits.
                 <br />
                 <span>Where do you want to go?</span>
               </h1>
 
-              <p>
-                A world of experiences, ideas and possibilities —
-                shaped around what matters to you.
+              <p className="welcome-description">
+                {perspectives[perspectiveIndex]}
               </p>
 
               <div className="search-wrap">
@@ -771,34 +764,6 @@ function App() {
                 </span>
                 <span className="meta-divider" />
                 <span>Take your time. Explore freely.</span>
-              </div>
-            </div>
-
-            {/* WORLD ART */}
-
-            <div
-              className="world-art"
-              aria-label="Abstract illustration of a digital world"
-            >
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="orbit orbit-three" />
-
-              <div className="planet planet-main">
-                <div className="planet-shine" />
-                <div className="line-one planet-line" />
-                <div className="line-two planet-line" />
-                <div className="planet-glow" />
-              </div>
-
-              <div className="planet planet-small" />
-              <div className="floating-point point-one">✦</div>
-              <div className="floating-point point-two">✧</div>
-              <div className="floating-point point-three">·</div>
-
-              <div className="art-label label-top">A WORLD OF YOUR OWN</div>
-              <div className="art-label label-bottom">
-                INFINITE POSSIBILITIES <span>↗</span>
               </div>
             </div>
           </section>
