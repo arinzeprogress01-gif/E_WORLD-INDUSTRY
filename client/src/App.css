@@ -1797,3 +1797,74 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   E-WORLD GLOBAL VISUAL FIX
+========================================= */
+
+html,
+body,
+#root {
+  background-color: #070910 !important;
+  color: #f2f5fb;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.world {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  color: #f2f5fb;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(17, 66, 94, 0.22), transparent 42%),
+    radial-gradient(ellipse at 85% 45%, rgba(10, 75, 75, 0.12), transparent 38%),
+    linear-gradient(180deg, #070910 0%, #080d16 48%, #070910 100%);
+}
+
+.world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 25%, rgba(105,205,255,.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 45% 62%, rgba(255,255,255,.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 78%, rgba(255,255,255,.4) 50%, transparent 100%);
+  background-size: 280px 280px;
+  opacity: .35;
+}
+
+.brand-name,
+.footer-brand,
+.world-footer {
+  color: #f2f5fb !important;
+}
+
+.brand,
+.world-footer {
+  background: transparent !important;
+}
+
+.world img {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .world {
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
