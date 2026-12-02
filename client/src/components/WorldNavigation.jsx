@@ -4,524 +4,502 @@ import "./WorldNavigation.css";
 import DistrictExperiences from "./DistrictExperiences.jsx";
 
 const destinations = [
-  {
-    id: "discover",
-    name: "Discover",
-    icon: "✦",
-    category: "Your world",
-    description: "Explore experiences, people and ideas selected around your interests.",
-    activities: ["Trending worlds", "Recommended experiences", "What's happening"],
-    color: "violet",
-  },
-  {
-    id: "learning",
-    name: "Learning",
-    icon: "◈",
-    category: "Knowledge",
-    description: "Build skills, explore subjects and turn curiosity into real ability.",
-    activities: ["Skill pathways", "Learning rooms", "Personal growth"],
-    color: "blue",
-  },
-  {
-    id: "entertainment",
-    name: "Entertainment",
-    icon: "▶",
-    category: "Experiences",
-    description: "Discover stories, games, creators and experiences worth your time.",
-    activities: ["Watch and explore", "Games and challenges", "Creator spaces"],
-    color: "pink",
-  },
-  {
-    id: "social",
-    name: "Social",
-    icon: "◎",
-    category: "Community",
-    description: "Find communities, meet people and share experiences.",
-    activities: ["Communities", "Conversations", "Shared experiences"],
-    color: "green",
-  },
-  {
-    id: "opportunities",
-    name: "Opportunities",
-    icon: "↗",
-    category: "Your future",
-    description: "Discover careers, gigs, projects and ways to contribute.",
-    activities: ["Careers and gigs", "Projects", "Creator opportunities"],
-    color: "orange",
-  },
-  {
-    id: "marketplace",
-    name: "Marketplace",
-    icon: "◇",
-    category: "Commerce",
-    description: "Explore products, services and trusted digital commerce.",
-    activities: ["Explore products", "Services", "Digital creators"],
-    color: "gold",
-  },
+    {
+        id: "discover",
+        name: "Discover",
+        icon: "✦",
+        category: "Your world",
+        description: "Explore experiences, people and ideas selected around your interests.",
+        activities: ["Trending worlds", "Recommended experiences", "What's happening"],
+        color: "violet",
+    },
+    {
+        id: "learning",
+        name: "Learning",
+        icon: "◈",
+        category: "Knowledge",
+        description: "Build skills, explore subjects and turn curiosity into real ability.",
+        activities: ["Skill pathways", "Learning rooms", "Personal growth"],
+        color: "blue",
+    },
+    {
+        id: "entertainment",
+        name: "Entertainment",
+        icon: "▶",
+        category: "Experiences",
+        description: "Discover stories, games, creators and experiences worth your time.",
+        activities: ["Watch and explore", "Games and challenges", "Creator spaces"],
+        color: "pink",
+    },
+    {
+        id: "social",
+        name: "Social",
+        icon: "◎",
+        category: "Community",
+        description: "Find communities, meet people and share experiences.",
+        activities: ["Communities", "Conversations", "Shared experiences"],
+        color: "green",
+    },
+    {
+        id: "opportunities",
+        name: "Opportunities",
+        icon: "↗",
+        category: "Your future",
+        description: "Discover careers, gigs, projects and ways to contribute.",
+        activities: ["Careers and gigs", "Projects", "Creator opportunities"],
+        color: "orange",
+    },
+    {
+        id: "marketplace",
+        name: "Marketplace",
+        icon: "◇",
+        category: "Commerce",
+        description: "Explore products, services and trusted digital commerce.",
+        activities: ["Explore products", "Services", "Digital creators"],
+        color: "gold",
+    },
 ];
 
-const validIds = destinations.map((item) => item.id);
+const routeOrder = ["home", ...destinations.map((item) => item.id)];
 
-function getDistrictFromHash() {
-  if (typeof window === "undefined") return "home";
+function readRoute() {
+    if (typeof window === "undefined") return "home";
 
-  const hash = window.location.hash;
+    const match = window.location.hash.match(/^#district\/([a-z-]+)$/);
+    const id = match?.[1];
 
-  if (hash === "#home" || !hash) return "home";
+    if (id && destinations.some((item) => item.id === id)) {
+        return id;
+    }
 
-  const id = hash.replace("#district/", "");
-
-  return validIds.includes(id) ? id : "home";
+    return "home";
 }
 
-function getInitialHistory() {
-  const initialId = getDistrictFromHash();
+function writeRoute(id, replace = false) {
+    if (typeof window === "undefined") return;
 
-  return initialId === "home"
-    ? ["home"]
-    : ["home", initialId];
+    const hash = id === "home" ? "#home" : `#district/${id}`;
+    const method = replace ? "replaceState" : "pushState";
+
+    window.history[method]({ district: id }, "", hash);
 }
 
-export default function WorldNavigation() {
-  const [activeId, setActiveId] = useState(getDistrictFromHash);
-  const [search, setSearch] = useState("");
-  const [historyStack, setHistoryStack] = useState(getInitialHistory);
-  const [historyIndex, setHistoryIndex] = useState(
-    () => getInitialHistory().length - 1
-  );
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export default function WorldNavigation({
+    activeDistrict: controlledDistrict,
+    onDistrictChange,
+}) {
+    const [localDistrict, setLocalDistrict] = useState(readRoute);
+    const [search, setSearch] = useState("");
+    const [historyStack, setHistoryStack] = useState(() => [readRoute()]);
+    const [historyIndex, setHistoryIndex] = useState(0);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Refs keep browser history synchronized without nested state updates.
-  const historyStackRef = useRef(getInitialHistory());
-  const historyIndexRef = useRef(getInitialHistory().length - 1);
+    const swipeStart = useRef(null);
+    const activeDistrict = controlledDistrict ?? localDistrict;
 
-  const activeDistrict = destinations.find(
-    (item) => item.id === activeId
-  );
-
-  const filteredDestinations = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    if (!query) return destinations;
-
-    return destinations.filter((item) =>
-      [
-        item.name,
-        item.category,
-        item.description,
-        ...item.activities,
-      ].some((value) => value.toLowerCase().includes(query))
-    );
-  }, [search]);
-
-  function navigate(id) {
-    if (id !== "home" && !validIds.includes(id)) return;
-
-    if (id === activeId) {
-      setMobileMenuOpen(false);
-      return;
-    }
-
-    const nextStack = historyStackRef.current.slice(
-      0,
-      historyIndexRef.current + 1
+    const currentIndex = routeOrder.indexOf(activeDistrict);
+    const activeDestination = destinations.find(
+        (item) => item.id === activeDistrict
     );
 
-    nextStack.push(id);
+    const filteredDestinations = useMemo(() => {
+        const query = search.trim().toLowerCase();
 
-    const nextIndex = nextStack.length - 1;
+        if (!query) return destinations;
 
-    historyStackRef.current = nextStack;
-    historyIndexRef.current = nextIndex;
+        return destinations.filter((item) =>
+            [
+                item.name,
+                item.category,
+                item.description,
+                ...item.activities,
+            ]
+                .join(" ")
+                .toLowerCase()
+                .includes(query)
+        );
+    }, [search]);
 
-    setHistoryStack(nextStack);
-    setHistoryIndex(nextIndex);
-    setActiveId(id);
-    setMobileMenuOpen(false);
+    function updateDistrict(id) {
+        if (!routeOrder.includes(id)) return;
 
-    const nextHash = id === "home"
-      ? "#home"
-      : `#district/${id}`;
-
-    window.history.pushState(
-      { eworld: true, district: id },
-      "",
-      nextHash
-    );
-  }
-
-  function goBack() {
-    if (historyIndexRef.current > 0) {
-      window.history.back();
-    }
-  }
-
-  function goForward() {
-    if (
-      historyIndexRef.current <
-      historyStackRef.current.length - 1
-    ) {
-      window.history.forward();
-    }
-  }
-
-  // Listen for browser back/forward navigation.
-  useEffect(() => {
-    function handlePopState() {
-      const id = getDistrictFromHash();
-
-      setActiveId(id);
-      setMobileMenuOpen(false);
-
-      const currentStack = historyStackRef.current;
-      const existingIndex = currentStack.lastIndexOf(id);
-
-      let nextStack = currentStack;
-      let nextIndex;
-
-      if (existingIndex !== -1) {
-        nextIndex = existingIndex;
-      } else {
-        nextStack = [...currentStack, id];
-        nextIndex = nextStack.length - 1;
-      }
-
-      historyStackRef.current = nextStack;
-      historyIndexRef.current = nextIndex;
-
-      setHistoryStack(nextStack);
-      setHistoryIndex(nextIndex);
+        setLocalDistrict(id);
+        onDistrictChange?.(id);
     }
 
-    window.addEventListener("popstate", handlePopState);
+    function navigate(id) {
+        if (!routeOrder.includes(id)) return;
 
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
-  }, []);
+        if (id !== activeDistrict) {
+            setHistoryStack((previous) => {
+                const next = previous.slice(0, historyIndex + 1);
+                next.push(id);
+                return next;
+            });
 
-  return (
-    <section className="world-navigation" id="world-navigation">
+            setHistoryIndex((previous) => previous + 1);
+        }
 
-      {/* TOP NAVIGATION */}
-      <div className="world-navigation-top">
+        updateDistrict(id);
+        writeRoute(id);
+        setMobileMenuOpen(false);
+    }
 
-        <button
-          className="world-brand"
-          type="button"
-          onClick={() => navigate("home")}
-          aria-label="Return to E-World home"
-        >
-          <span className="world-brand-symbol">E</span>
+    function goBack() {
+        if (historyIndex <= 0) return;
 
-          <span>
-            <strong>E-WORLD</strong>
-            <small>YOUR DIGITAL UNIVERSE</small>
-          </span>
-        </button>
+        const nextIndex = historyIndex - 1;
+        const nextDistrict = historyStack[nextIndex];
 
-        <div className="world-search">
-          <span>⌕</span>
+        setHistoryIndex(nextIndex);
+        updateDistrict(nextDistrict);
+        writeRoute(nextDistrict, true);
+    }
 
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Explore your world..."
-            aria-label="Search E-World districts"
-          />
+    function goForward() {
+        if (historyIndex >= historyStack.length - 1) return;
 
-          {search && (
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-              aria-label="Clear search"
-            >
-              ×
-            </button>
-          )}
-        </div>
+        const nextIndex = historyIndex + 1;
+        const nextDistrict = historyStack[nextIndex];
 
-        <div className="world-history-controls">
+        setHistoryIndex(nextIndex);
+        updateDistrict(nextDistrict);
+        writeRoute(nextDistrict, true);
+    }
 
-          <button
-            type="button"
-            onClick={goBack}
-            disabled={historyIndex <= 0}
-            aria-label="Go back"
-            title="Back"
-          >
-            ←
-          </button>
+    useEffect(() => {
+        function handlePopState() {
+            const id = readRoute();
 
-          <button
-            type="button"
-            onClick={goForward}
-            disabled={historyIndex >= historyStack.length - 1}
-            aria-label="Go forward"
-            title="Forward"
-          >
-            →
-          </button>
+            updateDistrict(id);
 
-          <button
-            type="button"
-            className="world-home-button"
-            onClick={() => navigate("home")}
-          >
-            Home
-          </button>
+            setHistoryStack((previous) => {
+                const existingIndex = previous.lastIndexOf(id);
 
-        </div>
+                if (existingIndex !== -1) {
+                    setHistoryIndex(existingIndex);
+                    return previous;
+                }
 
-        <button
-          className="world-mobile-menu-button"
-          type="button"
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          aria-label="Toggle district menu"
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? "×" : "☰"}
-        </button>
+                const next = [...previous, id];
+                setHistoryIndex(next.length - 1);
+                return next;
+            });
+        }
 
-      </div>
+        window.addEventListener("popstate", handlePopState);
 
-      {/* NAVIGATION BODY */}
-      <div
-        className={`world-navigation-body ${mobileMenuOpen ? "menu-open" : ""
-          }`}
-      >
+        return () => {
+            window.removeEventListener("popstate", handlePopState);
+        };
+    }, [onDistrictChange]);
 
-        <aside className="world-district-sidebar">
+    useEffect(() => {
+        if (controlledDistrict && routeOrder.includes(controlledDistrict)) {
+            setLocalDistrict(controlledDistrict);
+        }
+    }, [controlledDistrict]);
 
-          <div className="world-sidebar-heading">
-            YOUR UNIVERSE
-          </div>
+    function handleSwipeStart(event) {
+        if (event.pointerType !== "touch") return;
 
-          <button
-            type="button"
-            className={`world-nav-link ${activeId === "home" ? "active" : ""
-              }`}
-            onClick={() => navigate("home")}
-          >
-            <span>⌂</span>
-            Home
-          </button>
+        const rect = event.currentTarget.getBoundingClientRect();
+        const x = event.clientX - rect.left;
 
-          <div className="world-sidebar-heading world-sidebar-spaced">
-            EXPLORE DISTRICTS
-          </div>
+        // Leave the outer screen edges available for Android system gestures.
+        if (x < 30 || x > rect.width - 30) return;
 
-          {filteredDestinations.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={`world-nav-link ${activeId === item.id ? "active" : ""
-                }`}
-              onClick={() => navigate(item.id)}
-            >
-              <span>{item.icon}</span>
+        if (
+            event.target.closest(
+                "button, a, input, textarea, select, form, [role='button']"
+            )
+        ) {
+            return;
+        }
 
-              {item.name}
+        swipeStart.current = {
+            x: event.clientX,
+            y: event.clientY,
+        };
+    }
 
-              {activeId === item.id && <i />}
-            </button>
-          ))}
+    function handleSwipeEnd(event) {
+        if (event.pointerType !== "touch" || !swipeStart.current) return;
 
-          {filteredDestinations.length === 0 && (
-            <p className="world-no-results">
-              No matching districts.
-            </p>
-          )}
+        const start = swipeStart.current;
+        swipeStart.current = null;
 
-          <div className="world-sidebar-footer">
-            <span className="world-status-dot" />
-            Your world is ready to explore
-          </div>
+        const deltaX = event.clientX - start.x;
+        const deltaY = event.clientY - start.y;
 
-        </aside>
+        // Require a deliberate horizontal movement, not a vertical scroll.
+        if (Math.abs(deltaX) < 100) return;
+        if (Math.abs(deltaX) < Math.abs(deltaY) * 1.4) return;
 
-        <main className="world-district-view">
+        const index = routeOrder.indexOf(activeDistrict);
+        if (index === -1) return;
 
-          {activeDistrict ? (
+        if (deltaX < 0 && index < routeOrder.length - 1) {
+            navigate(routeOrder[index + 1]);
+        } else if (deltaX > 0 && index > 0) {
+            navigate(routeOrder[index - 1]);
+        }
+    }
 
-            <div
-              key={activeDistrict.id}
-              className={`world-district-content district-${activeDistrict.color}`}
-            >
+    function handleSwipeCancel() {
+        swipeStart.current = null;
+    }
 
-              <div className="world-breadcrumb">
+    return (
+        <section className="world-navigation" id="world-navigation">
+            <header className="world-navigation-top">
                 <button
-                  type="button"
-                  onClick={() => navigate("home")}
+                    type="button"
+                    className="world-brand"
+                    onClick={() => navigate("home")}
+                    aria-label="Go to E-World home"
                 >
-                  Home
+                    <span className="world-brand-symbol">E</span>
+                    <span>
+                        <strong>E-WORLD</strong>
+                        <small>EXPLORE YOUR POSSIBILITIES</small>
+                    </span>
                 </button>
 
-                <span>/</span>
-                <span>{activeDistrict.name}</span>
-              </div>
+                <label className="world-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                        placeholder="Search your world..."
+                        aria-label="Search districts"
+                    />
+                    {search && (
+                        <button
+                            type="button"
+                            onClick={() => setSearch("")}
+                            aria-label="Clear search"
+                        >
+                            ×
+                        </button>
+                    )}
+                </label>
 
-              <div className="world-district-hero">
-
-                <div className="world-district-orb">
-                  {activeDistrict.icon}
+                <div className="world-history-controls">
+                    <button
+                        type="button"
+                        onClick={goBack}
+                        disabled={historyIndex <= 0}
+                        aria-label="Go back"
+                    >
+                        ←
+                    </button>
+                    <button
+                        type="button"
+                        onClick={goForward}
+                        disabled={historyIndex >= historyStack.length - 1}
+                        aria-label="Go forward"
+                    >
+                        →
+                    </button>
+                    <button
+                        type="button"
+                        className="world-home-button"
+                        onClick={() => navigate("home")}
+                    >
+                        Home
+                    </button>
                 </div>
 
-                <div className="world-district-copy">
-
-                  <span className="world-eyebrow">
-                    {activeDistrict.category}
-                  </span>
-
-                  <h2>{activeDistrict.name}</h2>
-
-                  <p>{activeDistrict.description}</p>
-
-                  <span className="world-coming-label">
-                    DISTRICT EXPERIENCE
-                  </span>
-
-                </div>
-              </div>
-
-              <DistrictExperiences
-                key={activeDistrict.id}
-                district={activeDistrict.id}
-                onNavigate={navigate}
-              />
-
-              <button
-                className="world-return-button"
-                type="button"
-                onClick={() => navigate("home")}
-              >
-                ← Return to your world
-              </button>
-
-            </div>
-
-          ) : (
-
-            <div className="world-home-view">
-
-              <div className="world-home-glow" />
-
-              <span className="world-eyebrow">
-                A WORLD THAT MOVES WITH YOU
-              </span>
-
-              <h1>
-                Your world.
-                <br />
-                <span>Your way.</span>
-              </h1>
-
-              <p>
-                One digital universe. Different paths. Your interests,
-                ambitions and imagination decide where you go next.
-              </p>
-
-              <div className="world-home-heading">
-                <h3>Choose a district to explore</h3>
-                <span>{destinations.length} destinations</span>
-              </div>
-
-              <div className="world-destination-grid">
-
-                {filteredDestinations.map((item) => (
-                  <button
+                <button
                     type="button"
-                    className={`world-destination-card destination-${item.color}`}
-                    key={item.id}
-                    onClick={() => navigate(item.id)}
-                  >
-                    <span className="world-destination-icon">
-                      {item.icon}
-                    </span>
+                    className="world-mobile-menu-button"
+                    onClick={() => setMobileMenuOpen((previous) => !previous)}
+                    aria-expanded={mobileMenuOpen}
+                    aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                >
+                    {mobileMenuOpen ? "×" : "☰"}
+                </button>
+            </header>
 
-                    <span className="world-destination-category">
-                      {item.category}
-                    </span>
+            <div
+                className={`world-navigation-body ${
+                    mobileMenuOpen ? "menu-open" : ""
+                }`}
+            >
+                <aside className="world-district-sidebar">
+                    <p className="world-sidebar-heading">YOUR WORLD</p>
 
-                    <strong>{item.name}</strong>
+                    <button
+                        type="button"
+                        className={`world-nav-link ${
+                            activeDistrict === "home" ? "active" : ""
+                        }`}
+                        onClick={() => navigate("home")}
+                    >
+                        <span>⌂</span>
+                        Home
+                        {activeDistrict === "home" && <i />}
+                    </button>
 
-                    <span className="world-destination-description">
-                      {item.description}
-                    </span>
+                    <p className="world-sidebar-heading world-sidebar-spaced">
+                        EXPLORE DISTRICTS
+                    </p>
 
-                    <span className="world-destination-enter">
-                      Enter district ↗
-                    </span>
-                  </button>
-                ))}
+                    {filteredDestinations.map((item) => (
+                        <button
+                            type="button"
+                            key={item.id}
+                            className={`world-nav-link ${
+                                activeDistrict === item.id ? "active" : ""
+                            }`}
+                            onClick={() => navigate(item.id)}
+                        >
+                            <span>{item.icon}</span>
+                            {item.name}
+                            {activeDistrict === item.id && <i />}
+                        </button>
+                    ))}
 
-              </div>
+                    {filteredDestinations.length === 0 && (
+                        <p className="world-no-results">
+                            No districts match your search.
+                        </p>
+                    )}
 
-              {filteredDestinations.length === 0 && (
-                <p className="world-no-results">
-                  No districts match that search.
-                </p>
-              )}
+                    <div className="world-sidebar-footer">
+                        <span className="world-status-dot" />
+                        Your world is ready to explore
+                    </div>
+                </aside>
 
+                <main
+                    className="world-district-view"
+                    style={{ touchAction: "pan-y" }}
+                    onPointerDown={handleSwipeStart}
+                    onPointerUp={handleSwipeEnd}
+                    onPointerCancel={handleSwipeCancel}
+                >
+                    {activeDistrict === "home" ? (
+                        <div className="world-home-view" key="home">
+                            <div className="world-home-glow" />
+
+                            <span className="world-eyebrow">
+                                YOUR WORLD. YOUR POSSIBILITIES.
+                            </span>
+
+                            <h1>
+                                A new world
+                                <br />
+                                <span>is waiting.</span>
+                            </h1>
+
+                            <p>
+                                Explore experiences, people and ideas.
+                                Choose a direction and make this world yours.
+                            </p>
+
+                            <div className="world-home-heading">
+                                <h3>Choose your destination</h3>
+                                <span>Six districts to explore</span>
+                            </div>
+
+                            <div className="world-destination-grid">
+                                {destinations.map((item) => (
+                                    <button
+                                        type="button"
+                                        className="world-destination-card"
+                                        key={item.id}
+                                        onClick={() => navigate(item.id)}
+                                    >
+                                        <span className="world-destination-icon">
+                                            {item.icon}
+                                        </span>
+                                        <span className="world-destination-category">
+                                            {item.category}
+                                        </span>
+                                        <strong>{item.name}</strong>
+                                        <span className="world-destination-description">
+                                            {item.description}
+                                        </span>
+                                        <span className="world-destination-enter">
+                                            Enter district ↗
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    ) : activeDestination ? (
+                        <div
+                            className={`world-district-content district-${activeDestination.color}`}
+                            key={activeDestination.id}
+                        >
+                            <div className="world-breadcrumb">
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("home")}
+                                >
+                                    Home
+                                </button>
+                                <span>›</span>
+                                <span>{activeDestination.name}</span>
+                            </div>
+
+                            <div className="world-district-hero">
+                                <div className="world-district-orb">
+                                    {activeDestination.icon}
+                                </div>
+
+                                <div className="world-district-copy">
+                                    <span className="world-eyebrow">
+                                        {activeDestination.category}
+                                    </span>
+                                    <h2>{activeDestination.name}</h2>
+                                    <p>{activeDestination.description}</p>
+                                </div>
+                            </div>
+
+                            <DistrictExperiences
+                                key={activeDestination.id}
+                                district={activeDestination.id}
+                                onNavigate={navigate}
+                            />
+
+                            <button
+                                type="button"
+                                className="world-return-button"
+                                onClick={() => navigate("home")}
+                            >
+                                ← Return to your world
+                            </button>
+                        </div>
+                    ) : null}
+                </main>
             </div>
-          )}
 
-        </main>
-      </div>
-
-      {/* MOBILE QUICK NAVIGATION */}
-      <nav
-        className="world-mobile-bottom-nav"
-        aria-label="Quick district navigation"
-      >
-
-        <button
-          type="button"
-          onClick={() => navigate("home")}
-          className={activeId === "home" ? "active" : ""}
-        >
-          <span>⌂</span>
-          Home
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("discover")}
-          className={activeId === "discover" ? "active" : ""}
-        >
-          <span>✦</span>
-          Discover
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("learning")}
-          className={activeId === "learning" ? "active" : ""}
-        >
-          <span>◈</span>
-          Learn
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("social")}
-          className={activeId === "social" ? "active" : ""}
-        >
-          <span>◎</span>
-          Social
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("opportunities")}
-          className={activeId === "opportunities" ? "active" : ""}
-        >
-          <span>↗</span>
-          Explore
-        </button>
-
-      </nav>
-
-    </section>
-  );
+            <nav className="world-mobile-bottom-nav" aria-label="Main navigation">
+                {[
+                    { id: "home", label: "Home", icon: "⌂" },
+                    { id: "discover", label: "Discover", icon: "✦" },
+                    { id: "learning", label: "Learn", icon: "◈" },
+                    { id: "social", label: "Social", icon: "◎" },
+                    { id: "opportunities", label: "Explore", icon: "↗" },
+                ].map((item) => (
+                    <button
+                        type="button"
+                        key={item.id}
+                        className={activeDistrict === item.id ? "active" : ""}
+                        onClick={() => navigate(item.id)}
+                        aria-current={
+                            activeDistrict === item.id ? "page" : undefined
+                        }
+                    >
+                        <span>{item.icon}</span>
+                        {item.label}
+                    </button>
+                ))}
+            </nav>
+        </section>
+    );
 }
