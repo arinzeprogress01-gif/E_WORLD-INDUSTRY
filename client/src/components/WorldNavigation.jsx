@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./WorldNavigation.css";
 import DistrictExperiences from "./DistrictExperiences.jsx";
@@ -93,6 +92,8 @@ function writeRoute(id, replace = false) {
 export default function WorldNavigation({
   activeDistrict: controlledDistrict,
   onDistrictChange,
+  headerActions,
+  children,
 }) {
   const [localDistrict, setLocalDistrict] = useState(readRoute);
   const [search, setSearch] = useState("");
@@ -127,14 +128,14 @@ export default function WorldNavigation({
     );
   }, [search]);
 
-  function updateDistrict(id) {
+  const updateDistrict = (id) => {
     if (!routeOrder.includes(id)) return;
 
     setLocalDistrict(id);
     onDistrictChange?.(id);
-  }
+  };
 
-  function navigate(id) {
+  const navigate = (id) => {
     if (!routeOrder.includes(id)) return;
 
     if (id !== activeDistrict) {
@@ -149,12 +150,10 @@ export default function WorldNavigation({
     writeRoute(id);
     setMobileMenuOpen(false);
 
-    if (typeof window !== "undefined") {
-      window.scrollTo?.({ top: 0, behavior: "smooth" });
-    }
-  }
+    window.scrollTo?.({ top: 0, behavior: "smooth" });
+  };
 
-  function goBack() {
+  const goBack = () => {
     if (historyIndex <= 0) return;
 
     const nextIndex = historyIndex - 1;
@@ -163,9 +162,9 @@ export default function WorldNavigation({
     setHistoryIndex(nextIndex);
     updateDistrict(nextDistrict);
     writeRoute(nextDistrict, true);
-  }
+  };
 
-  function goForward() {
+  const goForward = () => {
     if (historyIndex >= historyStack.length - 1) return;
 
     const nextIndex = historyIndex + 1;
@@ -174,58 +173,48 @@ export default function WorldNavigation({
     setHistoryIndex(nextIndex);
     updateDistrict(nextDistrict);
     writeRoute(nextDistrict, true);
-  }
+  };
 
-  /* Browser back and forward support */
-
+  /* Browser back and forward navigation. */
   useEffect(() => {
-    function handlePopState() {
+    const handlePopState = () => {
       const id = readRoute();
 
-      updateDistrict(id);
-
-      const existingIndex = historyStack.lastIndexOf(id);
-
-      if (existingIndex !== -1) {
-        setHistoryIndex(existingIndex);
-      } else {
-        const nextHistory = [...historyStack, id];
-        setHistoryStack(nextHistory);
-        setHistoryIndex(nextHistory.length - 1);
-      }
-    }
+      setLocalDistrict(id);
+      onDistrictChange?.(id);
+      setHistoryStack([id]);
+      setHistoryIndex(0);
+      setMobileMenuOpen(false);
+    };
 
     window.addEventListener("popstate", handlePopState);
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
     };
-  }, [onDistrictChange, historyStack]);
+  }, [onDistrictChange]);
 
-  /* Keep the URL synchronized with navigation from the main App header */
-
+  /* Synchronize navigation when the parent changes the active district. */
   useEffect(() => {
-    if (controlledDistrict && routeOrder.includes(controlledDistrict)) {
-      const expectedHash =
-        controlledDistrict === "home"
-          ? "#home"
-          : `#district/${controlledDistrict}`;
+    if (!controlledDistrict || !routeOrder.includes(controlledDistrict)) {
+      return;
+    }
 
-      if (window.location.hash !== expectedHash) {
-        writeRoute(controlledDistrict, true);
-      }
+    setLocalDistrict(controlledDistrict);
+
+    const expectedHash =
+      controlledDistrict === "home"
+        ? "#home"
+        : `#district/${controlledDistrict}`;
+
+    if (window.location.hash !== expectedHash) {
+      writeRoute(controlledDistrict, true);
     }
   }, [controlledDistrict]);
 
-  /* Mobile swipe navigation */
-
-  function handleSwipeStart(event) {
+  /* Mobile swipe navigation. */
+  const handleSwipeStart = (event) => {
     if (event.pointerType !== "touch") return;
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-
-    if (x < 30 || x > rect.width - 30) return;
 
     if (
       event.target.closest(
@@ -239,9 +228,9 @@ export default function WorldNavigation({
       x: event.clientX,
       y: event.clientY,
     };
-  }
+  };
 
-  function handleSwipeEnd(event) {
+  const handleSwipeEnd = (event) => {
     if (event.pointerType !== "touch" || !swipeStart.current) return;
 
     const start = swipeStart.current;
@@ -262,11 +251,7 @@ export default function WorldNavigation({
     } else if (deltaX > 0 && index > 0) {
       navigate(routeOrder[index - 1]);
     }
-  }
-
-  function handleSwipeCancel() {
-    swipeStart.current = null;
-  }
+  };
 
   return (
     <section
@@ -275,7 +260,7 @@ export default function WorldNavigation({
       }`}
       id="world-navigation"
     >
-      {/* NAVIGATION HEADER */}
+      {/* SINGLE GLOBAL HEADER */}
 
       <header className="world-navigation-top">
         <button
@@ -299,7 +284,7 @@ export default function WorldNavigation({
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search your world..."
+            placeholder="Search districts..."
             aria-label="Search districts"
           />
 
@@ -320,6 +305,7 @@ export default function WorldNavigation({
             onClick={goBack}
             disabled={historyIndex <= 0}
             aria-label="Go back"
+            title="Go back"
           >
             ←
           </button>
@@ -329,6 +315,7 @@ export default function WorldNavigation({
             onClick={goForward}
             disabled={historyIndex >= historyStack.length - 1}
             aria-label="Go forward"
+            title="Go forward"
           >
             →
           </button>
@@ -342,6 +329,10 @@ export default function WorldNavigation({
           </button>
         </div>
 
+        {headerActions && (
+          <div className="world-header-actions">{headerActions}</div>
+        )}
+
         <button
           type="button"
           className="world-mobile-menu-button"
@@ -353,7 +344,7 @@ export default function WorldNavigation({
         </button>
       </header>
 
-      {/* SIDEBAR AND DISTRICT CONTENT */}
+      {/* SIDEBAR AND MAIN CONTENT */}
 
       <div
         className={`world-navigation-body ${
@@ -367,9 +358,7 @@ export default function WorldNavigation({
             <button
               type="button"
               className="world-sidebar-toggle"
-              onClick={() =>
-                setSidebarCollapsed((previous) => !previous)
-              }
+              onClick={() => setSidebarCollapsed((previous) => !previous)}
               aria-label={
                 sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
               }
@@ -426,6 +415,8 @@ export default function WorldNavigation({
           </div>
         </aside>
 
+        {/* HOMEPAGE AND DISTRICT PAGES SHARE THIS SAME CONTENT COLUMN */}
+
         <main
           className={`world-district-view ${
             activeDistrict === "home" ? "world-home-navigation-view" : ""
@@ -433,15 +424,12 @@ export default function WorldNavigation({
           style={{ touchAction: "pan-y" }}
           onPointerDown={handleSwipeStart}
           onPointerUp={handleSwipeEnd}
-          onPointerCancel={handleSwipeCancel}
+          onPointerCancel={() => {
+            swipeStart.current = null;
+          }}
         >
-          {/*
-            The homepage itself is rendered by App.jsx.
-            No second Earth illustration or duplicate homepage here.
-          */}
-
           {activeDistrict === "home" ? (
-            <div className="world-home-view" aria-hidden="true" />
+            <div className="world-home-content">{children}</div>
           ) : activeDestination ? (
             <div
               className={`world-district-content district-${activeDestination.color}`}
@@ -451,7 +439,6 @@ export default function WorldNavigation({
                 <button type="button" onClick={() => navigate("home")}>
                   Home
                 </button>
-
                 <span>›</span>
                 <span>{activeDestination.name}</span>
               </div>
@@ -491,19 +478,14 @@ export default function WorldNavigation({
 
       {/* MOBILE BOTTOM NAVIGATION */}
 
-      <nav
-        className="world-mobile-bottom-nav"
-        aria-label="Main navigation"
-      >
+      <nav className="world-mobile-bottom-nav" aria-label="Main navigation">
         {mobileDestinations.map((item) => (
           <button
             type="button"
             key={item.id}
             className={activeDistrict === item.id ? "active" : ""}
             onClick={() => navigate(item.id)}
-            aria-current={
-              activeDistrict === item.id ? "page" : undefined
-            }
+            aria-current={activeDistrict === item.id ? "page" : undefined}
           >
             <span>{item.icon}</span>
             {item.label}
