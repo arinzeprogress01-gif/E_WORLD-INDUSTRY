@@ -419,17 +419,58 @@ function LivingSpace() {
 }
 
 
+function loadSavedProfile() {
+  try {
+    const saved = localStorage.getItem("eworld-profile");
+    return saved ? JSON.parse(saved) : null;
+  } catch {
+    return null;
+  }
+}
+
+const interestDistricts = {
+  Technology: ["learning"],
+  Science: ["learning"],
+  Business: ["careers", "market"],
+  "Art & Design": ["entertainment"],
+  Music: ["entertainment"],
+  Gaming: ["entertainment"],
+  Sports: ["entertainment"],
+  Learning: ["learning"],
+  Entertainment: ["entertainment"],
+  Community: ["social"],
+  Fashion: ["market"],
+  Travel: ["discover"],
+};
+
+const goalDistricts = {
+  "Learn new skills": ["learning"],
+  "Meet people": ["social"],
+  "Find opportunities": ["careers"],
+  "Build a business": ["careers", "market"],
+  "Create things": ["entertainment"],
+  "Stay informed": ["discover"],
+  "Relax and explore": ["entertainment", "discover"],
+};
+
+
 function App() {
   const [activeDistrict, setActiveDistrict] = useState("discover");
   const [search, setSearch] = useState("");
   const [selectedCard, setSelectedCard] = useState(null);
   const [showAllDistricts, setShowAllDistricts] = useState(false);
-  const [greeting, setGreeting] = useState("Good to have you here.");
+  const [profile, setProfile] = useState(loadSavedProfile);
+
+  const [greeting, setGreeting] = useState(
+    () => profile
+      ? "Welcome back to your world."
+      : "Good to have you here."
+  );
 
   const [showOnboarding, setShowOnboarding] = useState(
   () => localStorage.getItem("eworld-onboarding-complete") !== "true"
 );
-const [, setProfile] = useState(null);
+
 
 const completeOnboarding = (newProfile) => {
   setProfile(newProfile);
@@ -438,12 +479,29 @@ const completeOnboarding = (newProfile) => {
 };
 
   const visibleDistricts = useMemo(() => {
-    const filtered = districts.filter((district) =>
-      `${district.name} ${district.detail}`.toLowerCase().includes(search.toLowerCase())
-    );
-    return showAllDistricts ? filtered : filtered.slice(0, 4);
-  }, [search, showAllDistricts]);
+    const preferred = new Set([
+      ...(profile?.interests || []).flatMap(
+        (interest) => interestDistricts[interest] || []
+      ),
+      ...(profile?.goals || []).flatMap(
+        (goal) => goalDistricts[goal] || []
+      ),
+    ]);
 
+    const sorted = [...districts].sort(
+      (a, b) =>
+        Number(preferred.has(b.id)) - Number(preferred.has(a.id))
+    );
+
+    const filtered = sorted.filter((district) =>
+      `${district.name} ${district.detail}`
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    );
+
+    return showAllDistricts ? filtered : filtered.slice(0, 4);
+  }, [search, showAllDistricts, profile]);
+  
   const handleSearch = (event) => {
     setSearch(event.target.value);
     setShowAllDistricts(true);
