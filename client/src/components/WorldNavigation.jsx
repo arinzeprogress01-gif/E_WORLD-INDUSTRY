@@ -370,7 +370,18 @@ export default function WorldNavigation({
         className={`world-navigation-body ${mobileMenuOpen ? "menu-open" : ""
           }`}
       >
-        <aside className="world-district-sidebar">
+        {mobileMenuOpen && (
+        <button
+          type="button"
+          className="world-mobile-menu-overlay"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-label={t("common.close")}
+        />
+      )}
+        <aside
+          id="world-district-sidebar"
+          className="world-district-sidebar"
+        >
           <div className="world-sidebar-top">
             <p className="world-sidebar-heading">
               {t("common.yourWorld")}

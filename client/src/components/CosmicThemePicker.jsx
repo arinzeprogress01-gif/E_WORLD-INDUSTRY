@@ -132,7 +132,7 @@ export default function CosmicThemePicker() {
             className="cosmic-theme-panel"
             aria-label={t(
               "theme.chooseBackground",
-              "Choose your cosmic background"
+              "Theme"
             )}
           >
             <div className="cosmic-theme-heading">
