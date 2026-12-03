@@ -1099,3 +1099,55 @@
     min-width: 0;
   }
 }
+
+/* LANGUAGE SELECTOR — PREVENT HEADER OVERLAP */
+
+.world-language-control {
+  display: flex;
+  align-items: center;
+  flex: 0 1 180px;
+  min-width: 0;
+  max-width: 180px;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.world-language-control > svg {
+  flex: 0 0 auto;
+}
+
+.world-language-control select {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.world-header-actions {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+@media (max-width: 1100px) {
+  .world-language-control {
+    flex-basis: 135px;
+    max-width: 135px;
+  }
+
+  .world-language-control select {
+    max-width: 105px;
+  }
+}
+
+@media (max-width: 900px) {
+  .world-language-control {
+    flex-basis: 115px;
+    max-width: 115px;
+  }
+
+  .world-language-control select {
+    max-width: 90px;
+  }
+}
