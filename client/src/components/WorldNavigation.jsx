@@ -299,18 +299,17 @@ export default function WorldNavigation({
   htmlFor="eworld-language-selector"
   className="world-language-control"
   style={{
-  width: "90%",
+  width: "100%",
   minWidth: 0,
-  maxWidth: "140px",
-  padding: "9px 24px 9px 9px",
-  borderRadius: "10px",
-  border: "1px solid rgba(255,255,255,0.16)",
-  background: "rgba(10,15,25,0.88)",
+  maxWidth: "145px",
+  padding: "9px 8px",
+  border: "none",
+  outline: "none",
+  boxShadow: "none",
+  background: "transparent",
   color: "#f2f5fb",
   fontSize: "12px",
   cursor: "pointer",
-  outline: "none",
-  textOverflow: "ellipsis",
 }}
 >
             <WorldIcon name="globe" size={17} />
