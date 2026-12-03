@@ -12,7 +12,7 @@
   color: #f2f5fb;
   background-color: #05070a;
 
-  /* ONE galaxy image covering the entire page */
+  /* Theme picker controls the galaxy image */
   background-image:
     linear-gradient(
       180deg,
@@ -20,7 +20,10 @@
       rgba(5, 7, 10, 0.16) 55%,
       rgba(5, 7, 10, 0.62) 100%
     ),
-    url("/images/cosmic/pexels-yashbhardwaj18-39686789.jpg");
+    var(
+      --world-cosmic-image,
+      url("/images/cosmic/pexels-yashbhardwaj18-39686789.jpg")
+    );
 
   background-position: center, center center;
   background-size: cover, cover;

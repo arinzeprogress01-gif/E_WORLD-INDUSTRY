@@ -1,59 +1,67 @@
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./WorldNavigation.css";
 import DistrictExperiences from "./DistrictExperiences.jsx";
+import WorldIcon from "./WorldIcon.jsx";
 
 const destinations = [
   {
     id: "discover",
     name: "Discover",
-    icon: "✦",
+    icon: "discover",
     category: "Your world",
-    description: "Explore experiences, people and ideas selected around your interests.",
+    description:
+      "Explore experiences, people and ideas selected around your interests.",
     activities: ["Trending worlds", "Recommended experiences", "What's happening"],
     color: "violet",
   },
   {
     id: "learning",
     name: "Learning",
-    icon: "◈",
+    icon: "learning",
     category: "Knowledge",
-    description: "Build skills, explore subjects and turn curiosity into real ability.",
+    description:
+      "Build skills, explore subjects and turn curiosity into real ability.",
     activities: ["Skill pathways", "Learning rooms", "Personal growth"],
     color: "blue",
   },
   {
     id: "entertainment",
     name: "Entertainment",
-    icon: "▶",
+    icon: "entertainment",
     category: "Experiences",
-    description: "Discover stories, games, creators and experiences worth your time.",
+    description:
+      "Discover stories, games, creators and experiences worth your time.",
     activities: ["Watch and explore", "Games and challenges", "Creator spaces"],
     color: "pink",
   },
   {
     id: "social",
     name: "Social",
-    icon: "◎",
+    icon: "social",
     category: "Community",
-    description: "Find communities, meet people and share experiences.",
+    description:
+      "Find communities, meet people and share experiences.",
     activities: ["Communities", "Conversations", "Shared experiences"],
     color: "green",
   },
   {
     id: "opportunities",
     name: "Opportunities",
-    icon: "↗",
+    icon: "opportunities",
     category: "Your future",
-    description: "Discover careers, gigs, projects and ways to contribute.",
+    description:
+      "Discover careers, gigs, projects and ways to contribute.",
     activities: ["Careers and gigs", "Projects", "Creator opportunities"],
     color: "orange",
   },
   {
     id: "marketplace",
     name: "Marketplace",
-    icon: "◇",
+    icon: "marketplace",
     category: "Commerce",
-    description: "Explore products, services and trusted digital commerce.",
+    description:
+      "Explore products, services and trusted digital commerce.",
     activities: ["Explore products", "Services", "Digital creators"],
     color: "gold",
   },
@@ -62,11 +70,11 @@ const destinations = [
 const routeOrder = ["home", ...destinations.map((item) => item.id)];
 
 const mobileDestinations = [
-  { id: "home", label: "Home", icon: "⌂" },
-  { id: "discover", label: "Discover", icon: "✦" },
-  { id: "learning", label: "Learn", icon: "◈" },
-  { id: "social", label: "Social", icon: "◎" },
-  { id: "opportunities", label: "Explore", icon: "↗" },
+  { id: "home", label: "Home", icon: "home" },
+  { id: "discover", label: "Discover", icon: "discover" },
+  { id: "learning", label: "Learn", icon: "learning" },
+  { id: "social", label: "Social", icon: "social" },
+  { id: "opportunities", label: "Explore", icon: "opportunities" },
 ];
 
 function readRoute() {
@@ -194,23 +202,21 @@ export default function WorldNavigation({
     };
   }, [onDistrictChange]);
 
+  /* Synchronize the URL when the parent changes the active district. */
+  useEffect(() => {
+    if (!controlledDistrict || !routeOrder.includes(controlledDistrict)) {
+      return;
+    }
 
-    /* Synchronize the URL when the parent changes the active district. */
-    useEffect(() => {
-        if (!controlledDistrict || !routeOrder.includes(controlledDistrict)) {
-            return;
-        }
+    const expectedHash =
+      controlledDistrict === "home"
+        ? "#home"
+        : `#district/${controlledDistrict}`;
 
-        const expectedHash =
-            controlledDistrict === "home"
-                ? "#home"
-                : `#district/${controlledDistrict}`;
-
-        if (window.location.hash !== expectedHash) {
-            writeRoute(controlledDistrict, true);
-        }
-    }, [controlledDistrict]);
-
+    if (window.location.hash !== expectedHash) {
+      writeRoute(controlledDistrict, true);
+    }
+  }, [controlledDistrict]);
 
   /* Mobile swipe navigation. */
   const handleSwipeStart = (event) => {
@@ -260,8 +266,7 @@ export default function WorldNavigation({
       }`}
       id="world-navigation"
     >
-      {/* SINGLE GLOBAL HEADER */}
-
+      {/* GLOBAL HEADER */}
       <header className="world-navigation-top">
         <button
           type="button"
@@ -278,7 +283,9 @@ export default function WorldNavigation({
         </button>
 
         <label className="world-search">
-          <span>⌕</span>
+          <span>
+            <WorldIcon name="search" size={18} />
+          </span>
 
           <input
             type="search"
@@ -294,7 +301,7 @@ export default function WorldNavigation({
               onClick={() => setSearch("")}
               aria-label="Clear search"
             >
-              ×
+              <WorldIcon name="close" size={15} />
             </button>
           )}
         </label>
@@ -307,7 +314,7 @@ export default function WorldNavigation({
             aria-label="Go back"
             title="Go back"
           >
-            ←
+            <WorldIcon name="back" size={18} />
           </button>
 
           <button
@@ -317,7 +324,7 @@ export default function WorldNavigation({
             aria-label="Go forward"
             title="Go forward"
           >
-            →
+            <WorldIcon name="forward" size={18} />
           </button>
 
           <button
@@ -325,7 +332,8 @@ export default function WorldNavigation({
             className="world-home-button"
             onClick={() => navigate("home")}
           >
-            Home
+            <WorldIcon name="home" size={15} />
+            <span>Home</span>
           </button>
         </div>
 
@@ -340,12 +348,14 @@ export default function WorldNavigation({
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
         >
-          {mobileMenuOpen ? "×" : "☰"}
+          <WorldIcon
+            name={mobileMenuOpen ? "close" : "menu"}
+            size={21}
+          />
         </button>
       </header>
 
       {/* SIDEBAR AND MAIN CONTENT */}
-
       <div
         className={`world-navigation-body ${
           mobileMenuOpen ? "menu-open" : ""
@@ -364,7 +374,10 @@ export default function WorldNavigation({
               }
               title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
-              {sidebarCollapsed ? "»" : "«"}
+              <WorldIcon
+                name={sidebarCollapsed ? "expand" : "collapse"}
+                size={18}
+              />
             </button>
           </div>
 
@@ -376,7 +389,9 @@ export default function WorldNavigation({
             onClick={() => navigate("home")}
             title="Home"
           >
-            <span>⌂</span>
+            <span>
+              <WorldIcon name="home" size={19} />
+            </span>
             <span className="world-nav-label">Home</span>
             {activeDistrict === "home" && <i />}
           </button>
@@ -395,7 +410,9 @@ export default function WorldNavigation({
               onClick={() => navigate(item.id)}
               title={item.name}
             >
-              <span>{item.icon}</span>
+              <span>
+                <WorldIcon name={item.icon} size={19} />
+              </span>
               <span className="world-nav-label">{item.name}</span>
               {activeDistrict === item.id && <i />}
             </button>
@@ -415,8 +432,7 @@ export default function WorldNavigation({
           </div>
         </aside>
 
-        {/* HOMEPAGE AND DISTRICT PAGES SHARE THIS SAME CONTENT COLUMN */}
-
+        {/* HOMEPAGE AND DISTRICT PAGES SHARE THIS CONTENT COLUMN */}
         <main
           className={`world-district-view ${
             activeDistrict === "home" ? "world-home-navigation-view" : ""
@@ -439,13 +455,15 @@ export default function WorldNavigation({
                 <button type="button" onClick={() => navigate("home")}>
                   Home
                 </button>
-                <span>›</span>
+                <span>
+                  <WorldIcon name="chevron" size={14} />
+                </span>
                 <span>{activeDestination.name}</span>
               </div>
 
               <div className="world-district-hero">
                 <div className="world-district-orb">
-                  {activeDestination.icon}
+                  <WorldIcon name={activeDestination.icon} size={34} />
                 </div>
 
                 <div className="world-district-copy">
@@ -469,7 +487,8 @@ export default function WorldNavigation({
                 className="world-return-button"
                 onClick={() => navigate("home")}
               >
-                ← Return to your world
+                <WorldIcon name="back" size={17} />
+                <span>Return to your world</span>
               </button>
             </div>
           ) : null}
@@ -477,7 +496,6 @@ export default function WorldNavigation({
       </div>
 
       {/* MOBILE BOTTOM NAVIGATION */}
-
       <nav className="world-mobile-bottom-nav" aria-label="Main navigation">
         {mobileDestinations.map((item) => (
           <button
@@ -487,7 +505,9 @@ export default function WorldNavigation({
             onClick={() => navigate(item.id)}
             aria-current={activeDistrict === item.id ? "page" : undefined}
           >
-            <span>{item.icon}</span>
+            <span>
+              <WorldIcon name={item.icon} size={19} />
+            </span>
             {item.label}
           </button>
         ))}
