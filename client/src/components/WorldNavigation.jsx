@@ -299,9 +299,9 @@ export default function WorldNavigation({
   htmlFor="eworld-language-selector"
   className="world-language-control"
   style={{
-  width: "100%",
+  width: "90%",
   minWidth: 0,
-  maxWidth: "145px",
+  maxWidth: "140px",
   padding: "9px 24px 9px 9px",
   borderRadius: "10px",
   border: "1px solid rgba(255,255,255,0.16)",
