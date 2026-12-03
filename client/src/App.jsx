@@ -20,6 +20,17 @@ const districts = [
   { id: "marketplace", icon: "marketplace", color: "gold" },
 ];
 
+function getInitialDistrict() {
+  if (typeof window === "undefined") return "home";
+
+  const match = window.location.hash.match(/^#district\/([a-z-]+)$/);
+  const districtId = match?.[1];
+
+  return districts.some((district) => district.id === districtId)
+    ? districtId
+    : "home";
+}
+
 const initialCards = [
   {
     id: 1,
@@ -365,7 +376,7 @@ function App() {
   const { t } = useTranslation();
 
   const [profile] = useState(loadSavedProfile);
-  const [activeDistrict, setActiveDistrict] = useState("home");
+  const [activeDistrict, setActiveDistrict] = useState(getInitialDistrict);
 
   const [search, setSearch] = useState("");
   const [selectedCard, setSelectedCard] = useState(null);

@@ -832,3 +832,124 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   RESPONSIVE NAVIGATION FIX
+   Header compression, tablet drawer and mobile menu
+========================================================= */
+
+@media (max-width: 1050px) {
+  .world-navigation-top {
+    gap: 10px;
+  }
+
+  /* Make room for the brand and action controls */
+  .world-search,
+  .world-navigation-search {
+    display: none;
+  }
+
+  .world-history-controls {
+    display: none;
+  }
+
+  .world-header-actions .top-navigation {
+    display: none;
+  }
+
+  /* Hamburger is available before the header gets cramped */
+  .world-mobile-menu-button {
+    display: grid;
+    position: relative;
+    z-index: 1100;
+    flex: 0 0 38px;
+  }
+
+  /* Sidebar becomes a drawer instead of taking permanent space */
+  .world-navigation-body,
+  .world-navigation.sidebar-collapsed .world-navigation-body {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .world-district-sidebar {
+    display: none;
+  }
+
+  .world-navigation-body.menu-open::before {
+    content: "";
+    position: fixed;
+    inset: var(--wn-header-height) 0 0;
+    z-index: 940;
+    background: rgba(0, 0, 0, 0.64);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  .world-navigation-body.menu-open .world-district-sidebar {
+    position: fixed;
+    top: var(--wn-header-height);
+    left: 0;
+    z-index: 950;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(300px, 85vw);
+    height: calc(100dvh - var(--wn-header-height));
+    min-height: 0;
+
+    padding: 20px 13px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border-right: 1px solid var(--wn-border);
+    background: #0b101c;
+
+    box-shadow: 20px 0 55px rgba(0, 0, 0, 0.35);
+  }
+
+  .world-district-view {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Keep header contents from forcing horizontal overflow */
+.world-navigation-top>* {
+  min-width: 0;
+}
+
+.world-header-actions {
+  flex-shrink: 1;
+}
+
+.world-brand {
+  flex-shrink: 0;
+}
+
+.world-mobile-menu-button {
+  flex-shrink: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .world-navigation-top {
+    gap: 7px;
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .world-header-actions {
+    gap: 5px;
+  }
+
+  .world-header-actions>label {
+    display: none !important;
+  }
+
+  .world-brand-copy small {
+    display: none;
+  }
+}
