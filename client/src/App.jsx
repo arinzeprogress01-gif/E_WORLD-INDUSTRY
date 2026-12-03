@@ -1,5 +1,7 @@
 
 import { useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import "./App.css";
 import "./immersive-world.css";
 
@@ -10,80 +12,38 @@ import CosmicThemePicker from "./components/CosmicThemePicker.jsx";
 import WorldIcon from "./components/WorldIcon.jsx";
 
 const districts = [
-  {
-    id: "discover",
-    icon: "discover",
-    name: "Discover",
-    detail: "Explore what's possible",
-    color: "violet",
-  },
-  {
-    id: "learning",
-    icon: "learning",
-    name: "Learning",
-    detail: "Build your next skill",
-    color: "blue",
-  },
-  {
-    id: "entertainment",
-    icon: "entertainment",
-    name: "Entertainment",
-    detail: "Watch, listen, experience",
-    color: "pink",
-  },
-  {
-    id: "social",
-    icon: "social",
-    name: "Social",
-    detail: "People and communities",
-    color: "orange",
-  },
-  {
-    id: "opportunities",
-    icon: "opportunities",
-    name: "Careers & Gigs",
-    detail: "Find your next opportunity",
-    color: "green",
-  },
-  {
-    id: "marketplace",
-    icon: "marketplace",
-    name: "Marketplace",
-    detail: "Explore things worth having",
-    color: "gold",
-  },
+  { id: "discover", icon: "discover", color: "violet" },
+  { id: "learning", icon: "learning", color: "blue" },
+  { id: "entertainment", icon: "entertainment", color: "pink" },
+  { id: "social", icon: "social", color: "orange" },
+  { id: "opportunities", icon: "opportunities", color: "green" },
+  { id: "marketplace", icon: "marketplace", color: "gold" },
 ];
 
 const initialCards = [
   {
     id: 1,
-    type: "YOUR NEXT CHAPTER",
-    title: "The world is bigger than your routine.",
-    description:
-      "Discover experiences, ideas and opportunities beyond your usual horizon.",
-    action: "Explore the world",
+    titleKey: "experiences.discover.title",
+    descriptionKey: "experiences.discover.description",
+    actionKey: "experiences.discover.action",
     icon: "✳",
     className: "feature-card",
     district: "discover",
   },
   {
     id: 2,
-    type: "LEARNING SPACE",
-    title: "A skill can change everything.",
-    description:
-      "Find something worth learning. Start at your own pace.",
-    action: "Enter learning",
+    titleKey: "experiences.learning.title",
+    descriptionKey: "experiences.learning.description",
+    actionKey: "experiences.learning.action",
     icon: "⌘",
     className: "learning-card",
     district: "learning",
   },
   {
     id: 3,
-    type: "OPEN OPPORTUNITIES",
-    title: "Your next opportunity is out there.",
-    description:
-      "Explore projects, gigs and ways to put your abilities to work.",
-    action: "Find opportunities",
+    titleKey: "experiences.opportunities.title",
+    descriptionKey: "experiences.opportunities.description",
+    actionKey: "experiences.opportunities.action",
     icon: "↗",
     className: "opportunity-card",
     district: "opportunities",
@@ -91,21 +51,17 @@ const initialCards = [
 ];
 
 const quickLinks = [
-  { icon: "◷", label: "Continue exploring" },
-  { icon: "✧", label: "Ideas for you" },
-  { icon: "⌖", label: "Your saved spaces" },
+  { icon: "◷", labelKey: "home.continueExploring" },
+  { icon: "✧", labelKey: "home.ideasForYou" },
+  { icon: "⌖", labelKey: "home.savedSpaces" },
 ];
 
 const perspectives = [
-  "A world of experiences, ideas and possibilities — shaped around what matters to you.",
-  "Discover new directions, meet new people and find experiences beyond your routine.",
-  "Your next idea, skill, connection or opportunity could begin right here.",
-  "Explore freely. Learn continuously. Find your place in a bigger world.",
+  "home.description",
+  "home.possibilitiesDescription",
+  "home.footer",
+  "districts.discover.description",
 ];
-
-/* =========================================================
-   PROFILE AND PERSONALIZATION ENGINE
-========================================================= */
 
 function loadSavedProfile() {
   try {
@@ -169,9 +125,6 @@ function getPersonalizedDistricts(profile) {
 const livingSpaceItems = [
   {
     id: "learning",
-    title: "Learning Orbit",
-    category: "YOUR GROWTH",
-    description: "Explore skills, ideas and knowledge.",
     icon: "✳",
     className: "space-learning",
     x: 4,
@@ -180,9 +133,6 @@ const livingSpaceItems = [
   },
   {
     id: "opportunities",
-    title: "Open Opportunities",
-    category: "YOUR NEXT MOVE",
-    description: "Discover projects, gigs and possibilities.",
     icon: "↗",
     className: "space-opportunities",
     x: 54,
@@ -191,9 +141,6 @@ const livingSpaceItems = [
   },
   {
     id: "entertainment",
-    title: "Entertainment",
-    category: "YOUR DOWNTIME",
-    description: "Find something worth experiencing.",
     icon: "◉",
     className: "space-entertainment",
     x: 4,
@@ -202,9 +149,6 @@ const livingSpaceItems = [
   },
   {
     id: "community",
-    title: "Community",
-    category: "YOUR CONNECTIONS",
-    description: "Discover people and shared interests.",
     icon: "⌘",
     className: "space-community",
     x: 54,
@@ -223,6 +167,8 @@ function loadSpacePositions() {
 }
 
 function LivingSpace({ onOpenSpace }) {
+  const { t } = useTranslation();
+
   const canvasRef = useRef(null);
   const dragRef = useRef(null);
 
@@ -239,9 +185,6 @@ function LivingSpace({ onOpenSpace }) {
 
   const startDrag = (event, item) => {
     if (event.button !== 0) return;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
 
     const itemRect = event.currentTarget.getBoundingClientRect();
 
@@ -302,6 +245,7 @@ function LivingSpace({ onOpenSpace }) {
 
   const stopDrag = () => {
     if (!dragRef.current) return;
+
     dragRef.current = null;
     setActiveItem(null);
   };
@@ -321,17 +265,18 @@ function LivingSpace({ onOpenSpace }) {
     <section className="living-space-section">
       <div className="living-space-heading">
         <div>
-          <span className="eyebrow">YOUR PERSONAL ENVIRONMENT</span>
-          <h2>Your Living Space</h2>
-          <p>Move things around. Make this space yours.</p>
+          <span className="eyebrow">{t("home.savedSpaces")}</span>
+          <h2>{t("common.yourWorld")}</h2>
+          <p>{t("home.description")}</p>
         </div>
 
         <button
           className="space-reset-button"
           onClick={resetSpace}
           type="button"
+          aria-label={t("common.cancel")}
         >
-          Reset layout ↺
+          {t("common.cancel")} ↺
         </button>
       </div>
 
@@ -343,14 +288,19 @@ function LivingSpace({ onOpenSpace }) {
         </div>
 
         {livingSpaceItems.map((item) => {
-          const position = positions[item.id] || { x: item.x, y: item.y };
+          const position = positions[item.id] || {
+            x: item.x,
+            y: item.y,
+          };
+
+          const districtKey =
+            item.district === "social" ? "social" : item.district;
 
           return (
             <article
               key={item.id}
-              className={`living-space-object ${item.className} ${
-                activeItem === item.id ? "is-dragging" : ""
-              }`}
+              className={`living-space-object ${item.className} ${activeItem === item.id ? "is-dragging" : ""
+                }`}
               style={{
                 left: `${position.x}%`,
                 top: `${position.y}%`,
@@ -371,34 +321,37 @@ function LivingSpace({ onOpenSpace }) {
                   onOpenSpace(item.district);
                 }
               }}
-              aria-label={`Enter ${item.title}`}
+              aria-label={`${t(`districts.${districtKey}.name`)} — ${t(
+                "common.explore"
+              )}`}
             >
               <div className="space-object-top">
                 <span className="space-object-icon">{item.icon}</span>
-                <span className="space-object-category">{item.category}</span>
+                <span className="space-object-category">
+                  {t(`navigation.categories.${districtKey}`)}
+                </span>
                 <span className="space-drag-indicator">⠿</span>
               </div>
 
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <h3>{t(`districts.${districtKey}.name`)}</h3>
+              <p>{t(`districts.${districtKey}.description`)}</p>
 
               <div className="space-object-footer">
-                <span>ENTER SPACE</span>
+                <span>{t("common.explore").toUpperCase()}</span>
                 <span>↗</span>
               </div>
             </article>
           );
         })}
 
-        <span className="space-coordinate-label">PERSONAL SPACE / 001</span>
+        <span className="space-coordinate-label">
+          {t("home.savedSpaces").toUpperCase()} / 001
+        </span>
       </div>
 
       <div className="living-space-hint">
         <span>✳</span>
-        <p>
-          Press and drag any space to rearrange your environment.
-          Select a space to enter it.
-        </p>
+        <p>{t("home.continueExploring")}</p>
       </div>
     </section>
   );
@@ -409,6 +362,8 @@ function LivingSpace({ onOpenSpace }) {
 ========================================================= */
 
 function App() {
+  const { t } = useTranslation();
+
   const [profile] = useState(loadSavedProfile);
   const [activeDistrict, setActiveDistrict] = useState("home");
 
@@ -420,14 +375,17 @@ function App() {
   const visibleDistricts = useMemo(() => {
     const personalized = getPersonalizedDistricts(profile);
 
-    const filtered = personalized.filter((district) =>
-      `${district.name} ${district.detail}`
+    const filtered = personalized.filter((district) => {
+      const name = t(`districts.${district.id}.name`);
+      const description = t(`districts.${district.id}.description`);
+
+      return `${name} ${description}`
         .toLowerCase()
-        .includes(search.toLowerCase())
-    );
+        .includes(search.toLowerCase());
+    });
 
     return showAllDistricts ? filtered : filtered.slice(0, 4);
-  }, [profile, search, showAllDistricts]);
+  }, [profile, search, showAllDistricts, t]);
 
   const handleSearch = (event) => {
     setSearch(event.target.value);
@@ -454,9 +412,9 @@ function App() {
     }
 
     setSelectedCard({
-      title: card.title,
-      description: card.description,
-      action: card.action,
+      titleKey: card.titleKey,
+      descriptionKey: card.descriptionKey,
+      actionKey: card.actionKey,
     });
   };
 
@@ -472,33 +430,31 @@ function App() {
 
   const headerActions = (
     <>
-      <nav className="top-navigation" aria-label="Main navigation">
+      <nav className="top-navigation" aria-label={t("navigation.brand")}>
         <button
           className={`nav-link ${activeDistrict === "home" ? "active" : ""}`}
           onClick={goHome}
           type="button"
         >
-          My World
+          {t("common.yourWorld")}
         </button>
 
         <button
-          className={`nav-link ${
-            activeDistrict === "discover" ? "active" : ""
-          }`}
+          className={`nav-link ${activeDistrict === "discover" ? "active" : ""
+            }`}
           onClick={() => openDistrict("discover")}
           type="button"
         >
-          Explore
+          {t("common.explore")}
         </button>
 
         <button
-          className={`nav-link ${
-            activeDistrict === "opportunities" ? "active" : ""
-          }`}
+          className={`nav-link ${activeDistrict === "opportunities" ? "active" : ""
+            }`}
           onClick={() => openDistrict("opportunities")}
           type="button"
         >
-          Opportunities
+          {t("common.opportunities")}
         </button>
       </nav>
 
@@ -507,13 +463,12 @@ function App() {
 
         <button
           className="icon-button notification-button"
-          aria-label="Notifications"
+          aria-label={t("home.ideasForYou")}
           onClick={() =>
             setSelectedCard({
-              title: "Your notifications",
-              description:
-                "Your world will keep you updated as new experiences become available.",
-              action: "Notifications are not connected yet.",
+              titleKey: "home.ideasForYou",
+              descriptionKey: "home.possibilitiesDescription",
+              actionKey: "common.continue",
             })
           }
           type="button"
@@ -523,16 +478,15 @@ function App() {
 
         <button
           className="profile-button"
-          aria-label="Your profile"
+          aria-label={t("common.yourWorld")}
           onClick={() =>
             setSelectedCard({
-              title: "Your E-World profile",
+              titleKey: "common.yourWorld",
               description: profile
-                ? `Age group: ${profile.ageGroup || "Not specified"}. Experience: ${
-                    profile.experienceStyle || "Not specified"
-                  }.`
-                : "Your personal identity is waiting to be created.",
-              action: "Profile management is coming next.",
+                ? `${profile.ageGroup || ""} ${profile.experienceStyle || ""
+                  }`.trim() || t("home.description")
+                : t("home.description"),
+              actionKey: "common.continue",
             })
           }
           type="button"
@@ -563,17 +517,17 @@ function App() {
             <div className="welcome-copy">
               <div className="eyebrow">
                 <span className="status-dot" />
-                YOUR WORLD. YOUR PERSPECTIVE.
+                {t("home.eyebrow")}
               </div>
 
               <h1>
-                Your world, without limits.
+                {t("home.title")}
                 <br />
-                <span>Where do you want to go?</span>
+                <span>{t("home.welcome")}</span>
               </h1>
 
               <p className="welcome-description">
-                {perspectives[perspectiveIndex]}
+                {t(perspectives[perspectiveIndex])}
               </p>
 
               <div className="search-wrap">
@@ -584,8 +538,8 @@ function App() {
                 <input
                   value={search}
                   onChange={handleSearch}
-                  placeholder="Search your world..."
-                  aria-label="Search your world"
+                  placeholder={t("home.searchPlaceholder")}
+                  aria-label={t("home.searchPlaceholder")}
                 />
 
                 <span className="search-shortcut">↵</span>
@@ -594,16 +548,17 @@ function App() {
               <div className="welcome-meta">
                 <span>
                   <span className="meta-spark">✦</span>
-                  A new world is unfolding
+                  {t("navigation.worldReady")}
                 </span>
                 <span className="meta-divider" />
-                <span>Take your time. Explore freely.</span>
+                <span>{t("home.continueExploring")}</span>
               </div>
             </div>
           </section>
 
           {/* PERSONAL LIVING SPACE */}
           <LivingSpace onOpenSpace={openLivingSpace} />
+
           <WorldPortals />
           <WorldPlayers />
 
@@ -611,13 +566,11 @@ function App() {
           <section className="district-section">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">THE WORLD AROUND YOU</div>
+                <div className="eyebrow">{t("home.districtsTitle")}</div>
                 <h2>
-                  Choose your direction<span>.</span>
+                  {t("home.districtsTitle")}<span>.</span>
                 </h2>
-                <p>
-                  Different spaces. Different experiences. One world.
-                </p>
+                <p>{t("home.districtsDescription")}</p>
               </div>
 
               <button
@@ -627,7 +580,9 @@ function App() {
                 }
                 type="button"
               >
-                {showAllDistricts ? "Show less" : "View all spaces"}{" "}
+                {showAllDistricts
+                  ? t("common.close")
+                  : t("home.continueExploring")}{" "}
                 <span>↗</span>
               </button>
             </div>
@@ -636,9 +591,8 @@ function App() {
               {visibleDistricts.length ? (
                 visibleDistricts.map((district, index) => (
                   <button
-                    className={`district-card ${district.color} ${
-                      activeDistrict === district.id ? "selected" : ""
-                    }`}
+                    className={`district-card ${district.color} ${activeDistrict === district.id ? "selected" : ""
+                      }`}
                     key={district.id}
                     onClick={() => openDistrict(district.id)}
                     style={{ "--delay": `${index * 70}ms` }}
@@ -649,8 +603,10 @@ function App() {
                     </span>
 
                     <span className="district-info">
-                      <strong>{district.name}</strong>
-                      <small>{district.detail}</small>
+                      <strong>{t(`districts.${district.id}.name`)}</strong>
+                      <small>
+                        {t(`districts.${district.id}.description`)}
+                      </small>
                     </span>
 
                     <span className="district-arrow">↗</span>
@@ -658,7 +614,7 @@ function App() {
                 ))
               ) : (
                 <div className="empty-search">
-                  No spaces match that search. Try another word.
+                  {t("navigation.noDistricts")}
                 </div>
               )}
             </div>
@@ -668,15 +624,11 @@ function App() {
           <section className="discover-section">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">
-                  A LITTLE SOMETHING TO BEGIN WITH
-                </div>
+                <div className="eyebrow">{t("home.ideasForYou")}</div>
                 <h2>
-                  Possibilities for you<span>.</span>
+                  {t("home.possibilitiesTitle")}<span>.</span>
                 </h2>
-                <p>
-                  Your world is waiting. Here are a few places to start.
-                </p>
+                <p>{t("home.possibilitiesDescription")}</p>
               </div>
 
               <button
@@ -684,7 +636,7 @@ function App() {
                 onClick={refreshPerspective}
                 type="button"
               >
-                Refresh perspective <span>↻</span>
+                {t("common.next")} <span>↻</span>
               </button>
             </div>
 
@@ -698,13 +650,15 @@ function App() {
                   type="button"
                 >
                   <span className="possibility-icon">{card.icon}</span>
-                  <span className="possibility-type">{card.type}</span>
-                  <strong>{card.title}</strong>
+                  <span className="possibility-type">
+                    {t(`districts.${card.district}.name`)}
+                  </span>
+                  <strong>{t(card.titleKey)}</strong>
                   <span className="possibility-description">
-                    {card.description}
+                    {t(card.descriptionKey)}
                   </span>
                   <span className="possibility-action">
-                    {card.action} <span>↗</span>
+                    {t(card.actionKey)} <span>↗</span>
                   </span>
                   <span className="card-orb" />
                 </button>
@@ -715,27 +669,26 @@ function App() {
           {/* QUICK LINKS */}
           <section className="quick-section">
             <div className="quick-title">
-              <span className="eyebrow">YOUR PERSONAL SPACE</span>
-              <h2>Pick up where you left off.</h2>
+              <span className="eyebrow">{t("home.quickLinks")}</span>
+              <h2>{t("home.continueExploring")}</h2>
             </div>
 
             <div className="quick-links">
               {quickLinks.map((link) => (
                 <button
-                  key={link.label}
+                  key={link.labelKey}
                   className="quick-link"
                   onClick={() =>
                     setSelectedCard({
-                      title: link.label,
-                      description:
-                        "Your personal space will grow as you explore E-World.",
-                      action: "Coming into view",
+                      titleKey: link.labelKey,
+                      descriptionKey: "home.description",
+                      actionKey: "common.continue",
                     })
                   }
                   type="button"
                 >
                   <span>{link.icon}</span>
-                  {link.label}
+                  {t(link.labelKey)}
                   <b>↗</b>
                 </button>
               ))}
@@ -752,10 +705,10 @@ function App() {
               E-WORLD<span>.</span>
             </button>
 
-            <span>A world shaped around you.</span>
+            <span>{t("home.footer")}</span>
 
             <span>
-              Explore without limits <b>✦</b>
+              {t("common.explore")} <b>✦</b>
             </span>
           </footer>
         </>
@@ -771,30 +724,49 @@ function App() {
             className="world-modal"
             role="dialog"
             aria-modal="true"
-            aria-label={selectedCard.title}
+            aria-label={
+              selectedCard.titleKey
+                ? t(selectedCard.titleKey)
+                : selectedCard.title
+            }
             onClick={(event) => event.stopPropagation()}
           >
             <button
               className="modal-close"
               onClick={() => setSelectedCard(null)}
-              aria-label="Close"
+              aria-label={t("common.close")}
               type="button"
             >
               ×
             </button>
 
             <span className="modal-symbol">✳</span>
-            <div className="eyebrow">YOUR WORLD IS EXPANDING</div>
-            <h2>{selectedCard.title}</h2>
-            <p>{selectedCard.description}</p>
-            <div className="modal-note">{selectedCard.action}</div>
+            <div className="eyebrow">{t("common.yourWorld")}</div>
+
+            <h2>
+              {selectedCard.titleKey
+                ? t(selectedCard.titleKey)
+                : selectedCard.title}
+            </h2>
+
+            <p>
+              {selectedCard.descriptionKey
+                ? t(selectedCard.descriptionKey)
+                : selectedCard.description}
+            </p>
+
+            <div className="modal-note">
+              {selectedCard.actionKey
+                ? t(selectedCard.actionKey)
+                : selectedCard.action}
+            </div>
 
             <button
               className="modal-button"
               onClick={() => setSelectedCard(null)}
               type="button"
             >
-              Continue exploring <span>→</span>
+              {t("common.continue")} <span>→</span>
             </button>
           </section>
         </div>

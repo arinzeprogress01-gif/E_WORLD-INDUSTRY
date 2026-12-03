@@ -1,0 +1,440 @@
+{
+    "common": {
+        "home": "ホーム",
+        "explore": "探索",
+        "learning": "学習",
+        "entertainment": "エンターテインメント",
+        "social": "ソーシャル",
+        "opportunities": "チャンス",
+        "marketplace": "マーケットプレイス",
+        "close": "閉じる",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "back": "戻る",
+        "next": "次へ",
+        "completed": "完了",
+        "continue": "続ける",
+        "search": "検索",
+        "yourWorld": "あなたの世界",
+        "returnToWorld": "あなたの世界に戻る",
+        "loading": "読み込み中",
+        "minutes": "分",
+        "hours": "時間"
+    },
+    "language": {
+        "label": "言語",
+        "choose": "言語を選択",
+        "search": "言語を検索",
+        "updated": "言語を変更しました"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "エリアを検索",
+        "goBack": "前に戻る",
+        "goForward": "次に進む",
+        "expandSidebar": "サイドバーを展開",
+        "collapseSidebar": "サイドバーを折りたたむ",
+        "exploreDistricts": "エリアを探索",
+        "noDistricts": "エリアが見つかりません",
+        "worldReady": "あなたの世界の準備ができました",
+        "returnHome": "ホームに戻る",
+        "categories": {
+            "discover": "あなたの世界",
+            "learning": "知識",
+            "entertainment": "体験",
+            "social": "コミュニティ",
+            "opportunities": "あなたの未来",
+            "marketplace": "ビジネス"
+        }
+    },
+    "home": {
+        "eyebrow": "あなたのデジタル宇宙",
+        "welcome": "あなたの世界へようこそ",
+        "title": "無限の可能性が広がる世界",
+        "description": "あなたの興味に合わせて作られたデジタル世界で、探索し、学び、つながり、新しいチャンスを見つけましょう。",
+        "searchPlaceholder": "今日は何を見つけたいですか？",
+        "districtsTitle": "エリアを探索",
+        "districtsDescription": "新しい場所、コミュニティ、チャンスを発見しましょう。",
+        "possibilitiesTitle": "無限の可能性",
+        "possibilitiesDescription": "あなたの興味が進む道を決めます。あなたの世界はあなたとともに成長します。",
+        "quickLinks": "クイックアクセス",
+        "continueExploring": "探索を続ける",
+        "ideasForYou": "あなたへのおすすめ",
+        "savedSpaces": "保存したスペース",
+        "footer": "ひとつの世界。無限の可能性。"
+    },
+    "districts": {
+        "discover": {
+            "name": "発見",
+            "description": "新しい場所、アイデア、テーマ、チャンスを探索しましょう。"
+        },
+        "learning": {
+            "name": "学習",
+            "description": "知識を身につけ、スキルを伸ばし、新しい学び方を発見しましょう。"
+        },
+        "entertainment": {
+            "name": "エンターテインメント",
+            "description": "映画、音楽、ゲーム、創作活動、魅力的な体験を楽しみましょう。"
+        },
+        "social": {
+            "name": "コミュニティ",
+            "description": "新しい人々と出会い、交流し、コミュニティを作りましょう。"
+        },
+        "opportunities": {
+            "name": "チャンス",
+            "description": "仕事、プロジェクト、キャリアの道筋、成長の機会を見つけましょう。"
+        },
+        "marketplace": {
+            "name": "マーケットプレイス",
+            "description": "商品、サービス、信頼できる取引の機会を見つけましょう。"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "新しいことを発見",
+            "description": "あなたの興味に合ったテーマ、場所、アイデアを見つけましょう。",
+            "action": "探索を始める",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "毎日新しいことを学ぶ",
+            "description": "インタラクティブな学習体験を通じて、知識とスキルを伸ばしましょう。",
+            "action": "学習を始める",
+            "quizTitle": "知識を試してみましょう",
+            "quizDescription": "質問に答えて、どれだけ知っているか確認しましょう。",
+            "question": "質問",
+            "correct": "正解です！",
+            "incorrect": "少し違います。もう一度試してください。",
+            "nextQuestion": "次の質問",
+            "finishQuiz": "クイズを終了",
+            "quizComplete": "クイズが完了しました",
+            "score": "あなたのスコア",
+            "questions": {
+                "q1": "人々が知識を身につけるために役立つものは何ですか？",
+                "q1Options": {
+                    "a": "学習",
+                    "b": "情報を無視すること",
+                    "c": "実践を避けること"
+                },
+                "q2": "問題解決に役立つスキルはどれですか？",
+                "q2Options": {
+                    "a": "批判的思考",
+                    "b": "推測",
+                    "c": "事実を無視すること"
+                }
+            },
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "エンターテインメントの世界を探索",
+            "description": "音楽、動画、ゲーム、クリエイティブなコンテンツを楽しみましょう。",
+            "action": "エンターテインメントを探索",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "世界とつながる",
+            "description": "同じ興味を持つ人々を見つけ、アイデアを共有し、コミュニティを作りましょう。",
+            "action": "コミュニティに参加",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "自分の未来を築く",
+            "description": "求人、プロジェクト、協業、キャリアアップの機会を見つけましょう。",
+            "action": "チャンスを探す",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "安心して取引する",
+            "description": "商品、サービス、安全な取引の機会を見つけましょう。",
+            "action": "マーケットプレイスへ",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "興味を保存",
+        "completedButton": "完了としてマーク",
+        "savedNotice": "興味を保存しました。",
+        "postSavedNotice": "投稿を保存しました。",
+        "footer": "探索を続けましょう。あなたの世界はあなたとともに成長します。"
+    },
+    "portals": {
+        "title": "あなたのポータル",
+        "description": "お気に入りのスペースにすばやく移動できます。",
+        "open": "ポータルを開く",
+        "worlds": {
+            "learning": {
+                "name": "知識の世界",
+                "description": "学び、探索し、新しいスキルを身につけましょう。",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ],
+                "category": "KNOWLEDGE"
+            },
+            "entertainment": {
+                "name": "エンターテインメントの世界",
+                "description": "娯楽、創造性、魅力的なコンテンツを発見しましょう。",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "category": "EXPERIENCES"
+            },
+            "social": {
+                "name": "コミュニティの世界",
+                "description": "交流し、アイデアを共有し、新しい人々と出会いましょう。",
+                "features": "コミュニティ、ディスカッション、つながり"
+            },
+            "opportunities": {
+                "name": "チャンスの世界",
+                "description": "キャリアを発展させ、新しい機会を見つけましょう。",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "category": "POSSIBILITIES"
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "世界の探検者",
+        "description": "学び、創造し、交流し、探索する人々。",
+        "online": "オンライン",
+        "offline": "オフライン",
+        "viewProfile": "プロフィールを見る",
+        "editProfile": "プロフィールを編集",
+        "saveProfile": "プロフィールを保存",
+        "avatar": "アバター",
+        "chooseAvatar": "アバターを選択",
+        "displayName": "表示名",
+        "role": "役割",
+        "roles": {
+            "explorer": "探検者",
+            "learner": "学習者",
+            "creator": "クリエイター",
+            "professional": "専門家",
+            "community": "コミュニティメンバー"
+        },
+        "activity": "最近のアクティビティ",
+        "activities": {
+            "learning": "学習中",
+            "exploring": "探索中",
+            "creating": "制作中",
+            "connecting": "交流中",
+            "working": "作業中",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "namePlaceholder": "Enter your world name",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "あなたの宇宙を選ぶ",
+        "description": "気分に合わせて世界の外観をカスタマイズしましょう。",
+        "choose": "テーマを選択",
+        "active": "現在のテーマ",
+        "themes": {
+            "yash": "ディープスペース",
+            "anjan": "宇宙の旅",
+            "daniel": "天空の地平線",
+            "emre": "銀河の輝き",
+            "lidia": "宇宙の夢",
+            "nerd": "無限の宇宙",
+            "tahmetler": "星空の宇宙"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

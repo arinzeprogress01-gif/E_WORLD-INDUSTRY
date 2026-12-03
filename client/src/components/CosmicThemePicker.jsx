@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import WorldIcon from "./WorldIcon.jsx";
 import "./CosmicThemePicker.css";
 
@@ -54,9 +55,12 @@ const DEFAULT_THEME = "yash";
 const STORAGE_KEY = "eworld-cosmic-theme";
 
 export default function CosmicThemePicker() {
+  const { t } = useTranslation();
+
   const [selected, setSelected] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+
       return THEMES.some((theme) => theme.id === saved)
         ? saved
         : DEFAULT_THEME;
@@ -108,11 +112,11 @@ export default function CosmicThemePicker() {
         className="cosmic-theme-trigger"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label="Change cosmic background"
-        title="Change background"
+        aria-label={t("theme.trigger", "Change cosmic background")}
+        title={t("theme.change", "Change background")}
       >
         <WorldIcon name="palette" size={17} />
-        <span>Theme</span>
+        <span>{t("theme.change", "Theme")}</span>
       </button>
 
       {open && (
@@ -120,24 +124,35 @@ export default function CosmicThemePicker() {
           <button
             type="button"
             className="cosmic-theme-dismiss"
-            aria-label="Close theme selector"
+            aria-label={t("theme.closeSelector", "Close theme selector")}
             onClick={() => setOpen(false)}
           />
 
           <section
             className="cosmic-theme-panel"
-            aria-label="Choose your cosmic background"
+            aria-label={t(
+              "theme.chooseBackground",
+              "Choose your cosmic background"
+            )}
           >
             <div className="cosmic-theme-heading">
               <div>
-                <strong>Your atmosphere</strong>
-                <p>Choose the space that feels right.</p>
+                <strong>
+                  {t("theme.atmosphere", "Your atmosphere")}
+                </strong>
+
+                <p>
+                  {t(
+                    "theme.description",
+                    "Choose the space that feels right."
+                  )}
+                </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close"
+                aria-label={t("theme.closeSelector", "Close")}
               >
                 <WorldIcon name="close" size={17} />
               </button>
@@ -167,7 +182,12 @@ export default function CosmicThemePicker() {
                       decoding="async"
                     />
 
-                    <span>{theme.name}</span>
+                    <span>
+                      {t(
+                        `theme.themes.${theme.id}`,
+                        theme.name
+                      )}
+                    </span>
 
                     {active && (
                       <span className="cosmic-theme-check">

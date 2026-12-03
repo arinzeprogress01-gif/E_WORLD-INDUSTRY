@@ -1,0 +1,425 @@
+{
+    "common": {
+        "search": "खोजें",
+        "explore": "खोजें",
+        "discover": "जानें",
+        "learnMore": "और जानें",
+        "viewAll": "सभी देखें",
+        "seeMore": "और देखें",
+        "close": "बंद करें",
+        "cancel": "रद्द करें",
+        "save": "सहेजें",
+        "continue": "जारी रखें",
+        "back": "वापस",
+        "next": "अगला",
+        "loading": "लोड हो रहा है...",
+        "error": "कुछ गलत हो गया",
+        "yourWorld": "आपकी दुनिया",
+        "open": "खोलें",
+        "remove": "हटाएँ",
+        "reset": "रीसेट करें",
+        "done": "हो गया",
+        "home": "Home",
+        "learning": "Learning",
+        "entertainment": "Entertainment",
+        "social": "Social",
+        "opportunities": "Opportunities",
+        "marketplace": "Marketplace",
+        "completed": "Completed",
+        "returnToWorld": "Return to my world",
+        "minutes": "{{count}} min",
+        "hours": "{{count}} hours"
+    },
+    "language": {
+        "label": "भाषा",
+        "select": "अपनी भाषा चुनें",
+        "current": "वर्तमान भाषा",
+        "choose": "Choose your language",
+        "search": "Search languages",
+        "updated": "Language updated"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "home": "होम",
+        "yourWorld": "आपकी दुनिया",
+        "explore": "खोजें",
+        "discover": "खोजें",
+        "learning": "सीखना",
+        "entertainment": "मनोरंजन",
+        "social": "समुदाय",
+        "opportunities": "अवसर",
+        "marketplace": "बाज़ार",
+        "searchDistricts": "जिले खोजें",
+        "categories": {
+            "discover": "आपकी दुनिया",
+            "learning": "ज्ञान",
+            "entertainment": "अनुभव",
+            "social": "समुदाय",
+            "opportunities": "आपका भविष्य",
+            "marketplace": "व्यापार"
+        },
+        "goBack": "Go back",
+        "goForward": "Go forward",
+        "expandSidebar": "Expand sidebar",
+        "collapseSidebar": "Collapse sidebar",
+        "exploreDistricts": "Explore districts",
+        "noDistricts": "No districts match your search",
+        "worldReady": "Your world is ready to explore",
+        "returnHome": "Return to your world"
+    },
+    "home": {
+        "title": "आपकी दुनिया यहाँ से शुरू होती है",
+        "welcome": "आपका स्वागत है",
+        "subtitle": "एक ऐसी दुनिया जहाँ आपकी पसंद आपकी यात्रा तय करती है।",
+        "description": "नई जगहों की खोज करें, कुछ नया सीखें और दुनिया भर के लोगों से जुड़ें।",
+        "exploreWorld": "अपनी दुनिया खोजें",
+        "continueExploring": "खोज जारी रखें",
+        "districtsTitle": "अपनी दुनिया के क्षेत्र",
+        "districtsSubtitle": "अपनी रुचियों के अनुसार अलग-अलग दुनिया में जाएँ।",
+        "possibilitiesTitle": "संभावनाओं की दुनिया",
+        "possibilitiesDescription": "सीखने, जुड़ने, बनाने और आगे बढ़ने के नए रास्ते खोजें।",
+        "ideasForYou": "आपके लिए सुझाव",
+        "savedSpaces": "सहेजे गए स्थान",
+        "quickLinks": "त्वरित लिंक",
+        "footer": "आपकी दुनिया। आपकी पसंद। आपकी यात्रा।",
+        "myWorld": "मेरी दुनिया",
+        "opportunities": "अवसर खोजें",
+        "notifications": "सूचनाएँ",
+        "profile": "प्रोफ़ाइल",
+        "viewAllSpaces": "सभी स्थान देखें",
+        "showLess": "कम दिखाएँ",
+        "eyebrow": "YOUR WORLD, WITHOUT LIMITS",
+        "searchPlaceholder": "What would you like to explore?",
+        "districtsDescription": "Every district opens a new possibility."
+    },
+    "districts": {
+        "discover": {
+            "name": "खोज की दुनिया",
+            "description": "नए विचारों, स्थानों और अनुभवों की खोज करें।"
+        },
+        "learning": {
+            "name": "ज्ञान की दुनिया",
+            "description": "नए कौशल सीखें और अपने ज्ञान को बढ़ाएँ।"
+        },
+        "entertainment": {
+            "name": "मनोरंजन की दुनिया",
+            "description": "फिल्मों, संगीत, खेल और रचनात्मक अनुभवों का आनंद लें।"
+        },
+        "social": {
+            "name": "समुदाय की दुनिया",
+            "description": "लोगों से जुड़ें और अपने विचार साझा करें।"
+        },
+        "opportunities": {
+            "name": "अवसरों की दुनिया",
+            "description": "करियर, काम और नए अवसर खोजें।"
+        },
+        "marketplace": {
+            "name": "व्यापार की दुनिया",
+            "description": "उत्पादों और सेवाओं को खोजें और साझा करें।"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "नई चीज़ें खोजें",
+            "description": "दुनिया भर के नए विचारों और अनुभवों से परिचित हों।",
+            "action": "खोज शुरू करें",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "ज्ञान बढ़ाएँ",
+            "description": "अपनी गति से सीखें और नए कौशल विकसित करें।",
+            "action": "सीखना शुरू करें",
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "opportunities": {
+            "title": "अपने अवसर बनाएँ",
+            "description": "अपने लक्ष्यों तक पहुँचने के लिए नए रास्ते खोजें।",
+            "action": "अवसर देखें",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "entertainment": {
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "title": "Play. Create. Experience.",
+            "description": "Take on a small challenge or explore creative experiences.",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "title": "Ideas connect people.",
+            "description": "Start a conversation or share something worth discussing.",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "marketplace": {
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "title": "Discover things worth exploring.",
+            "description": "Save products and services that interest you. Real transactions will be connected later.",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "Save this interest",
+        "completedButton": "Completed",
+        "savedNotice": "Progress saved on this device.",
+        "postSavedNotice": "Your post has been saved on this device. It is not publicly shared.",
+        "footer": "Your journey is yours to shape. Explore at your own pace."
+    },
+    "portals": {
+        "title": "दुनिया के प्रवेश द्वार",
+        "subtitle": "अपनी पसंद की दुनिया में कदम रखें",
+        "explore": "दुनिया में प्रवेश करें",
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "description": "Every doorway leads to a different possibility.",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED",
+        "worlds": {
+            "learning": {
+                "name": "Learning Universe",
+                "category": "KNOWLEDGE",
+                "description": "Explore skills, ideas, courses and new ways to understand the world.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ]
+            },
+            "entertainment": {
+                "name": "Entertainment City",
+                "category": "EXPERIENCES",
+                "description": "Discover stories, games, creators, music and experiences.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ]
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            },
+            "opportunities": {
+                "name": "Opportunity Gateway",
+                "category": "POSSIBILITIES",
+                "description": "Discover careers, gigs, projects and opportunities around the world.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ]
+            }
+        }
+    },
+    "players": {
+        "title": "दुनिया के लोग",
+        "subtitle": "अपनी यात्रा में दूसरों से जुड़ें",
+        "createProfile": "अपनी प्रोफ़ाइल बनाएँ",
+        "editProfile": "प्रोफ़ाइल संपादित करें",
+        "saveProfile": "प्रोफ़ाइल सहेजें",
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "description": "Create your identity and see who else inhabits this universe.",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "displayName": "Display name",
+        "namePlaceholder": "Enter your world name",
+        "chooseAvatar": "Choose your avatar",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        },
+        "activities": {
+            "exploringLearning": "Exploring Learning",
+            "creating": "Creating something",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        }
+    },
+    "theme": {
+        "title": "अपनी दुनिया का रूप बदलें",
+        "subtitle": "ऐसा वातावरण चुनें जो आपको पसंद हो",
+        "select": "थीम चुनें",
+        "apply": "थीम लागू करें",
+        "reset": "डिफ़ॉल्ट थीम पर लौटें",
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere",
+        "description": "Choose the space that feels right.",
+        "themes": {
+            "yash": "Deep Cosmos",
+            "anjan": "Nebula",
+            "daniel": "Dark Matter",
+            "emre": "Blue Horizon",
+            "lidia": "Stellar Drift",
+            "nerd": "Event Horizon",
+            "tahmetler": "Outer Reach"
+        }
+    }
+}

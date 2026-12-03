@@ -1,52 +1,106 @@
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./WorldPortals.css";
 
 const portals = [
   {
     id: "learning",
     icon: "🪐",
-    name: "Learning Universe",
     category: "KNOWLEDGE",
-    description: "Explore skills, ideas, courses and new ways to understand the world.",
+    name: "Learning Universe",
     atmosphere: "learning",
-    features: ["Skill journeys", "Interactive lessons", "Learning communities"],
+    features: [
+      "Skill journeys",
+      "Interactive lessons",
+      "Learning communities",
+    ],
   },
   {
     id: "entertainment",
     icon: "🎭",
-    name: "Entertainment City",
     category: "EXPERIENCES",
-    description: "Discover stories, games, creators, music and experiences.",
+    name: "Entertainment City",
     atmosphere: "entertainment",
-    features: ["Interactive stories", "Games and play", "Creator spaces"],
+    features: [
+      "Interactive stories",
+      "Games and play",
+      "Creator spaces",
+    ],
   },
   {
     id: "community",
     icon: "🌐",
-    name: "Social Universe",
     category: "CONNECTION",
-    description: "Meet people, build communities and explore shared interests.",
+    name: "Social Universe",
     atmosphere: "community",
-    features: ["Interest communities", "Shared spaces", "Global conversations"],
+    features: [
+      "Interest communities",
+      "Shared spaces",
+      "Global conversations",
+    ],
   },
   {
     id: "opportunities",
     icon: "🚀",
-    name: "Opportunity Gateway",
     category: "POSSIBILITIES",
-    description: "Discover careers, gigs, projects and opportunities around the world.",
+    name: "Opportunity Gateway",
     atmosphere: "opportunities",
-    features: ["Career discovery", "Projects and gigs", "Personal portfolio"],
+    features: [
+      "Career discovery",
+      "Projects and gigs",
+      "Personal portfolio",
+    ],
   },
 ];
 
 export default function WorldPortals() {
+  const { t, i18n } = useTranslation();
+
   const [selected, setSelected] = useState(null);
   const [entered, setEntered] = useState(null);
 
-  function enterPortal(portal) {
-    setEntered(portal);
+  function getTranslationId(portal) {
+    if (portal.id === "community") {
+      return i18n.exists("portals.worlds.community")
+        ? "community"
+        : "social";
+    }
+
+    return portal.id;
+  }
+
+  function getPortalContent(portal) {
+    const translationId = getTranslationId(portal);
+    const translationPath = `portals.worlds.${translationId}`;
+
+    const translatedFeatures = t(`${translationPath}.features`, {
+      returnObjects: true,
+      defaultValue: portal.features,
+    });
+
+    let features = portal.features;
+
+    if (Array.isArray(translatedFeatures)) {
+      features = translatedFeatures;
+    } else if (typeof translatedFeatures === "string") {
+      features = translatedFeatures
+        .split(/\s*[,،]\s*/)
+        .filter(Boolean);
+    }
+
+    return {
+      category: t(`${translationPath}.category`, {
+        defaultValue: portal.category,
+      }),
+      name: t(`${translationPath}.name`, {
+        defaultValue: portal.name,
+      }),
+      description: t(`${translationPath}.description`, {
+        defaultValue: "Explore new experiences and possibilities.",
+      }),
+      features,
+    };
   }
 
   function closeExperience() {
@@ -57,63 +111,104 @@ export default function WorldPortals() {
     <section className="portal-universe">
       <div className="portal-heading">
         <div>
-          <span className="portal-eyebrow">YOUR WORLD IS EXPANDING</span>
-          <h2>Choose a world to explore.</h2>
-          <p>Every doorway leads to a different possibility.</p>
+          <span className="portal-eyebrow">
+            {t("portals.eyebrow", "YOUR WORLD IS EXPANDING")}
+          </span>
+
+          <h2>
+            {t("portals.title", "Choose a world to explore.")}
+          </h2>
+
+          <p>
+            {t(
+              "portals.description",
+              "Every doorway leads to a different possibility."
+            )}
+          </p>
         </div>
-        <span className="portal-count">04 WORLDS AVAILABLE</span>
+
+        <span className="portal-count">
+          {t("portals.available", "04 WORLDS AVAILABLE")}
+        </span>
       </div>
 
       <div className="portal-stage">
         <div className="portal-orbit portal-orbit-one" />
         <div className="portal-orbit portal-orbit-two" />
 
-        {portals.map((portal, index) => (
-          <button
-            type="button"
-            key={portal.id}
-            className={[
-              "world-portal",
-              `portal-${portal.atmosphere}`,
-              selected?.id === portal.id ? "portal-selected" : "",
-            ].join(" ")}
-            style={{ "--portal-index": index }}
-            onClick={() => setSelected(portal)}
-          >
-            <span className="portal-glow" />
-            <span className="portal-ring">
-              <span className="portal-icon">{portal.icon}</span>
-            </span>
-            <span className="portal-category">{portal.category}</span>
-            <strong>{portal.name}</strong>
-            <span className="portal-explore">EXPLORE ↗</span>
-          </button>
-        ))}
+        {portals.map((portal, index) => {
+          const content = getPortalContent(portal);
+
+          return (
+            <button
+              type="button"
+              key={portal.id}
+              className={[
+                "world-portal",
+                `portal-${portal.atmosphere}`,
+                selected?.id === portal.id ? "portal-selected" : "",
+              ].join(" ")}
+              style={{ "--portal-index": index }}
+              onClick={() => setSelected(portal)}
+            >
+              <span className="portal-glow" />
+
+              <span className="portal-ring">
+                <span className="portal-icon">{portal.icon}</span>
+              </span>
+
+              <span className="portal-category">
+                {content.category}
+              </span>
+
+              <strong>{content.name}</strong>
+
+              <span className="portal-explore">
+                {t("portals.explore", "EXPLORE")} ↗
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {selected && (
         <div className="portal-preview" key={selected.id}>
-          <div className="portal-preview-icon">{selected.icon}</div>
+          {(() => {
+            const content = getPortalContent(selected);
 
-          <div className="portal-preview-copy">
-            <span>{selected.category}</span>
-            <h3>{selected.name}</h3>
-            <p>{selected.description}</p>
+            return (
+              <>
+                <div className="portal-preview-icon">
+                  {selected.icon}
+                </div>
 
-            <div className="portal-features">
-              {selected.features.map((feature) => (
-                <span key={feature}>{feature}</span>
-              ))}
-            </div>
-          </div>
+                <div className="portal-preview-copy">
+                  <span>{content.category}</span>
 
-          <button
-            type="button"
-            className="portal-enter-button"
-            onClick={() => enterPortal(selected)}
-          >
-            Enter this world <span>→</span>
-          </button>
+                  <h3>{content.name}</h3>
+
+                  <p>{content.description}</p>
+
+                  <div className="portal-features">
+                    {content.features.map((feature, index) => (
+                      <span key={`${selected.id}-${index}`}>
+                        {feature}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="portal-enter-button"
+                  onClick={() => setEntered(selected)}
+                >
+                  {t("portals.enter", "Enter this world")}
+                  <span>→</span>
+                </button>
+              </>
+            );
+          })()}
         </div>
       )}
 
@@ -124,34 +219,57 @@ export default function WorldPortals() {
               type="button"
               className="portal-close"
               onClick={closeExperience}
-              aria-label="Close experience"
+              aria-label={t("common.close", "Close")}
             >
               ×
             </button>
 
-            <span className="experience-icon">{entered.icon}</span>
-            <span className="portal-eyebrow">WELCOME TO YOUR NEXT EXPERIENCE</span>
-            <h2>{entered.name}</h2>
-            <p>{entered.description}</p>
+            {(() => {
+              const content = getPortalContent(entered);
 
-            <div className="experience-coming">
-              <span className="experience-pulse" />
-              EXPERIENCE SPACE INITIALIZED
-            </div>
+              return (
+                <>
+                  <span className="experience-icon">
+                    {entered.icon}
+                  </span>
 
-            <div className="portal-features experience-features">
-              {entered.features.map((feature) => (
-                <span key={feature}>{feature}</span>
-              ))}
-            </div>
+                  <span className="portal-eyebrow">
+                    {t(
+                      "portals.welcome",
+                      "WELCOME TO YOUR NEXT EXPERIENCE"
+                    )}
+                  </span>
 
-            <button
-              type="button"
-              className="portal-enter-button"
-              onClick={closeExperience}
-            >
-              Return to my world
-            </button>
+                  <h2>{content.name}</h2>
+
+                  <p>{content.description}</p>
+
+                  <div className="experience-coming">
+                    <span className="experience-pulse" />
+                    {t(
+                      "portals.initialized",
+                      "EXPERIENCE SPACE INITIALIZED"
+                    )}
+                  </div>
+
+                  <div className="experience-features portal-features">
+                    {content.features.map((feature, index) => (
+                      <span key={`${entered.id}-${index}`}>
+                        {feature}
+                      </span>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="portal-enter-button"
+                    onClick={closeExperience}
+                  >
+                    {t("common.returnToWorld", "Return to my world")}
+                  </button>
+                </>
+              );
+            })()}
           </div>
         </div>
       )}

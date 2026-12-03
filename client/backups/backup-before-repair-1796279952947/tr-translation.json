@@ -1,0 +1,227 @@
+{
+  "common": {
+    "home": "Ana Sayfa",
+    "explore": "Keşfet",
+    "learning": "Öğrenme",
+    "entertainment": "Eğlence",
+    "social": "Sosyal",
+    "opportunities": "Fırsatlar",
+    "marketplace": "Pazar Yeri",
+    "close": "Kapat",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "back": "Geri",
+    "next": "İleri",
+    "completed": "Tamamlandı",
+    "continue": "Devam Et",
+    "search": "Ara",
+    "yourWorld": "Dünyanız",
+    "returnToWorld": "Dünyanıza Dönün",
+    "loading": "Yükleniyor",
+    "minutes": "dakika",
+    "hours": "saat"
+  },
+  "language": {
+    "label": "Dil",
+    "choose": "Dil Seçin",
+    "search": "Dil Ara",
+    "updated": "Dil başarıyla değiştirildi"
+  },
+  "navigation": {
+    "brand": "E-WORLD",
+    "searchDistricts": "Bölgeleri ara",
+    "goBack": "Geri git",
+    "goForward": "İleri git",
+    "expandSidebar": "Kenar çubuğunu genişlet",
+    "collapseSidebar": "Kenar çubuğunu daralt",
+    "exploreDistricts": "Bölgeleri keşfet",
+    "noDistricts": "Bölge bulunamadı",
+    "worldReady": "Dünyanız hazır",
+    "returnHome": "Ana sayfaya dön",
+    "categories": {
+      "discover": "Dünyanız",
+      "learning": "Bilgi",
+      "entertainment": "Deneyimler",
+      "social": "Topluluk",
+      "opportunities": "Geleceğiniz",
+      "marketplace": "Ticaret"
+    }
+  },
+  "home": {
+    "eyebrow": "DİJİTAL EVRENİNİZ",
+    "welcome": "Dünyanıza hoş geldiniz",
+    "title": "Sınırsız fırsatlarla dolu bir dünya",
+    "description": "Sizin etrafınızda şekillenen dijital dünyada keşfedin, öğrenin, bağlantı kurun ve yeni fırsatlar bulun.",
+    "searchPlaceholder": "Bugün ne keşfetmek istersiniz?",
+    "districtsTitle": "Bölgeleri keşfedin",
+    "districtsDescription": "Yeni alanlar, topluluklar ve fırsatlar keşfedin.",
+    "possibilitiesTitle": "Sınırsız olasılıklar",
+    "possibilitiesDescription": "İlgi alanlarınız yolunuzu belirler. Dünyanız sizinle birlikte gelişir.",
+    "quickLinks": "Hızlı Erişim",
+    "continueExploring": "Keşfetmeye devam et",
+    "ideasForYou": "Size özel fikirler",
+    "savedSpaces": "Kaydedilen Alanlar",
+    "footer": "Tek dünya. Sayısız olasılık."
+  },
+  "districts": {
+    "discover": {
+      "name": "Keşif",
+      "description": "Yeni yerler, fikirler, konular ve fırsatlar keşfedin."
+    },
+    "learning": {
+      "name": "Öğrenme",
+      "description": "Bilgi edinin, becerilerinizi geliştirin ve yeni öğrenme yolları keşfedin."
+    },
+    "entertainment": {
+      "name": "Eğlence",
+      "description": "Filmleri, müziği, oyunları, yaratıcılığı ve heyecan verici deneyimleri keşfedin."
+    },
+    "social": {
+      "name": "Topluluk",
+      "description": "İnsanlarla tanışın, iletişim kurun ve topluluklar oluşturun."
+    },
+    "opportunities": {
+      "name": "Fırsatlar",
+      "description": "İşleri, projeleri, kariyer yollarını ve gelişim fırsatlarını bulun."
+    },
+    "marketplace": {
+      "name": "Pazar Yeri",
+      "description": "Ürünleri, hizmetleri ve güvenilir ticaret fırsatlarını keşfedin."
+    }
+  },
+  "experiences": {
+    "discover": {
+      "title": "Yeni şeyler keşfedin",
+      "description": "İlgi alanlarınıza uygun konuları, yerleri ve fikirleri bulun.",
+      "action": "Keşfetmeye başla"
+    },
+    "learning": {
+      "title": "Her gün öğrenin",
+      "description": "Etkileşimli öğrenme deneyimleriyle bilginizi ve becerilerinizi geliştirin.",
+      "action": "Öğrenmeye başla",
+      "quizTitle": "Bilginizi test edin",
+      "quizDescription": "Soruları yanıtlayın ve neler bildiğinizi görün.",
+      "question": "Soru",
+      "correct": "Doğru!",
+      "incorrect": "Tam olarak değil. Tekrar deneyin.",
+      "nextQuestion": "Sonraki soru",
+      "finishQuiz": "Testi bitir",
+      "quizComplete": "Test tamamlandı",
+      "score": "Puanınız",
+      "questions": {
+        "q1": "İnsanların bilgi edinmesine ne yardımcı olur?",
+        "q1Options": {
+          "a": "Öğrenme",
+          "b": "Bilgiyi görmezden gelme",
+          "c": "Uygulamadan kaçınma"
+        },
+        "q2": "Hangi beceri problem çözmeye yardımcı olur?",
+        "q2Options": {
+          "a": "Eleştirel düşünme",
+          "b": "Tahmin yürütme",
+          "c": "Gerçekleri görmezden gelme"
+        }
+      }
+    },
+    "entertainment": {
+      "title": "Eğlence dünyasını keşfedin",
+      "description": "Müziğin, videoların, oyunların ve yaratıcı içeriklerin keyfini çıkarın.",
+      "action": "Eğlenceyi keşfet"
+    },
+    "social": {
+      "title": "Dünyayla bağlantı kurun",
+      "description": "Ortak ilgi alanlarına sahip insanları bulun, fikirlerinizi paylaşın ve topluluklar oluşturun.",
+      "action": "Topluluğa katıl"
+    },
+    "opportunities": {
+      "title": "Geleceğinizi şekillendirin",
+      "description": "İş ilanlarını, projeleri, iş birliklerini ve kariyer gelişimi fırsatlarını keşfedin.",
+      "action": "Fırsatları bul"
+    },
+    "marketplace": {
+      "title": "Güvenle alışveriş yapın",
+      "description": "Ürünleri, hizmetleri ve güvenli ticaret fırsatlarını keşfedin.",
+      "action": "Pazar yerine git"
+    },
+    "progress": {
+      "title": "İlerlemeniz",
+      "description": "Başarılarınızı takip edin ve gelişmeye devam edin.",
+      "empty": "Başarılarınız burada görünecek."
+    },
+    "saveInterest": "İlgiyi kaydet",
+    "completedButton": "Tamamlandı olarak işaretle",
+    "savedNotice": "İlginiz kaydedildi.",
+    "postSavedNotice": "Gönderiniz başarıyla kaydedildi.",
+    "footer": "Keşfetmeye devam edin. Dünyanız sizinle birlikte gelişir."
+  },
+  "portals": {
+    "title": "Portallarınız",
+    "description": "Sevdiğiniz alanlara hızlıca geçin.",
+    "open": "Portalı aç",
+    "worlds": {
+      "learning": {
+        "name": "Bilgi Dünyası",
+        "description": "Öğrenin, keşfedin ve yeni beceriler geliştirin.",
+        "features": "Kurslar, dersler, testler ve öğrenme toplulukları"
+      },
+      "entertainment": {
+        "name": "Eğlence Dünyası",
+        "description": "Eğlenceyi, yaratıcılığı ve ilgi çekici içerikleri keşfedin.",
+        "features": "Müzik, videolar, oyunlar ve yaratıcılık"
+      },
+      "social": {
+        "name": "Topluluk Dünyası",
+        "description": "İletişim kurun, fikirlerinizi paylaşın ve yeni insanlarla tanışın.",
+        "features": "Topluluklar, tartışmalar ve bağlantılar"
+      },
+      "opportunities": {
+        "name": "Fırsatlar Dünyası",
+        "description": "Kariyerinizi geliştirin ve yeni fırsatlar bulun.",
+        "features": "İşler, projeler, beceriler ve iş birlikleri"
+      }
+    }
+  },
+  "players": {
+    "title": "Dünya Kaşifleri",
+    "description": "Öğrenen, üreten, bağlantı kuran ve keşfeden insanlar.",
+    "online": "Çevrimiçi",
+    "offline": "Çevrimdışı",
+    "viewProfile": "Profili görüntüle",
+    "editProfile": "Profili düzenle",
+    "saveProfile": "Profili kaydet",
+    "avatar": "Avatar",
+    "chooseAvatar": "Avatar seç",
+    "displayName": "Görünen ad",
+    "role": "Rol",
+    "roles": {
+      "explorer": "Kaşif",
+      "learner": "Öğrenci",
+      "creator": "Üretici",
+      "professional": "Profesyonel",
+      "community": "Topluluk üyesi"
+    },
+    "activity": "Son etkinlik",
+    "activities": {
+      "learning": "Öğreniyor",
+      "exploring": "Keşfediyor",
+      "creating": "Üretiyor",
+      "connecting": "Bağlantı kuruyor",
+      "working": "Çalışıyor"
+    }
+  },
+  "theme": {
+    "title": "Evreninizi seçin",
+    "description": "Dünyanızın görünümünü ruh halinize göre özelleştirin.",
+    "choose": "Tema seç",
+    "active": "Etkin tema",
+    "themes": {
+      "yash": "Derin Uzay",
+      "anjan": "Kozmik Yolculuk",
+      "daniel": "Göksel Ufuk",
+      "emre": "Galaktik Parıltı",
+      "lidia": "Kozmik Rüya",
+      "nerd": "Sonsuz Evren",
+      "tahmetler": "Yıldızlı Uzay"
+    }
+  }
+}

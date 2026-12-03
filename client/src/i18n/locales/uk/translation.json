@@ -1,0 +1,440 @@
+{
+    "common": {
+        "home": "Головна",
+        "explore": "Дослідити",
+        "learning": "Навчання",
+        "entertainment": "Розваги",
+        "social": "Спільнота",
+        "opportunities": "Можливості",
+        "marketplace": "Маркетплейс",
+        "close": "Закрити",
+        "save": "Зберегти",
+        "cancel": "Скасувати",
+        "back": "Назад",
+        "next": "Далі",
+        "completed": "Завершено",
+        "continue": "Продовжити",
+        "search": "Пошук",
+        "yourWorld": "Ваш світ",
+        "returnToWorld": "Повернутися до світу",
+        "loading": "Завантаження",
+        "minutes": "хвилин",
+        "hours": "годин"
+    },
+    "language": {
+        "label": "Мова",
+        "choose": "Виберіть мову",
+        "search": "Пошук мов",
+        "updated": "Мову успішно змінено"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Пошук районів",
+        "goBack": "Перейти назад",
+        "goForward": "Перейти вперед",
+        "expandSidebar": "Розгорнути бічну панель",
+        "collapseSidebar": "Згорнути бічну панель",
+        "exploreDistricts": "Досліджуйте райони",
+        "noDistricts": "Районів не знайдено",
+        "worldReady": "Ваш світ готовий",
+        "returnHome": "Повернутися на головну",
+        "categories": {
+            "discover": "Ваш світ",
+            "learning": "Знання",
+            "entertainment": "Враження",
+            "social": "Спільнота",
+            "opportunities": "Ваше майбутнє",
+            "marketplace": "Торгівля"
+        }
+    },
+    "home": {
+        "eyebrow": "ВАШ ЦИФРОВИЙ ВСЕСВІТ",
+        "welcome": "Ласкаво просимо у ваш світ",
+        "title": "Світ можливостей без меж",
+        "description": "Досліджуйте, навчайтеся, спілкуйтеся та відкривайте нові можливості у цифровому світі, створеному навколо вас.",
+        "searchPlaceholder": "Що ви хочете відкрити сьогодні?",
+        "districtsTitle": "Досліджуйте райони",
+        "districtsDescription": "Відкривайте нові простори, спільноти та можливості.",
+        "possibilitiesTitle": "Безмежні можливості",
+        "possibilitiesDescription": "Ваші інтереси визначають шлях. Ваш світ розвивається разом із вами.",
+        "quickLinks": "Швидкий доступ",
+        "continueExploring": "Продовжити дослідження",
+        "ideasForYou": "Ідеї для вас",
+        "savedSpaces": "Збережені простори",
+        "footer": "Один світ. Безліч можливостей."
+    },
+    "districts": {
+        "discover": {
+            "name": "Відкриття",
+            "description": "Досліджуйте нові місця, ідеї, теми та можливості."
+        },
+        "learning": {
+            "name": "Навчання",
+            "description": "Отримуйте знання, розвивайте навички та відкривайте нові способи навчання."
+        },
+        "entertainment": {
+            "name": "Розваги",
+            "description": "Відкривайте фільми, музику, ігри, творчість та захопливі враження."
+        },
+        "social": {
+            "name": "Спільнота",
+            "description": "Знайомтеся з людьми, спілкуйтеся та створюйте спільноти."
+        },
+        "opportunities": {
+            "name": "Можливості",
+            "description": "Знаходьте роботу, проєкти, кар'єрні шляхи та можливості для розвитку."
+        },
+        "marketplace": {
+            "name": "Маркетплейс",
+            "description": "Відкривайте товари, послуги та надійні можливості для торгівлі."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Відкривайте нове",
+            "description": "Знаходьте цікаві теми, нові місця та ідеї, які відповідають вашим інтересам.",
+            "action": "Почати дослідження",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "Навчайтеся щодня",
+            "description": "Розвивайте свої знання та навички завдяки інтерактивному навчанню.",
+            "action": "Почати навчання",
+            "quizTitle": "Перевірте свої знання",
+            "quizDescription": "Дайте відповідь на запитання та перевірте, що ви знаєте.",
+            "question": "Запитання",
+            "correct": "Правильно!",
+            "incorrect": "Не зовсім. Спробуйте ще раз.",
+            "nextQuestion": "Наступне запитання",
+            "finishQuiz": "Завершити тест",
+            "quizComplete": "Тест завершено",
+            "score": "Ваш результат",
+            "questions": {
+                "q1": "Що допомагає людям отримувати знання?",
+                "q1Options": {
+                    "a": "Навчання",
+                    "b": "Ігнорування інформації",
+                    "c": "Уникнення практики"
+                },
+                "q2": "Який навик допомагає розв'язувати проблеми?",
+                "q2Options": {
+                    "a": "Критичне мислення",
+                    "b": "Вгадування",
+                    "c": "Ігнорування фактів"
+                }
+            },
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "Відкрийте світ розваг",
+            "description": "Насолоджуйтеся музикою, відео, іграми та творчим контентом.",
+            "action": "Дослідити розваги",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "Спілкуйтеся зі світом",
+            "description": "Знаходьте однодумців, діліться ідеями та будуйте спільноти.",
+            "action": "Приєднатися до спільноти",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "Створюйте своє майбутнє",
+            "description": "Відкривайте вакансії, проєкти, співпрацю та можливості для кар'єрного зростання.",
+            "action": "Знайти можливості",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "Торгуйте з упевненістю",
+            "description": "Відкривайте товари, послуги та можливості для безпечної торгівлі.",
+            "action": "Перейти до маркетплейсу",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "Зберегти інтерес",
+        "completedButton": "Позначити як завершене",
+        "savedNotice": "Ваш інтерес збережено.",
+        "postSavedNotice": "Ваш допис успішно збережено.",
+        "footer": "Продовжуйте досліджувати. Ваш світ розвивається разом із вами."
+    },
+    "portals": {
+        "title": "Ваші портали",
+        "description": "Швидко переходьте до просторів, які вам подобаються.",
+        "open": "Відкрити портал",
+        "worlds": {
+            "learning": {
+                "name": "Світ знань",
+                "description": "Навчайтеся, досліджуйте та розвивайте нові навички.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ],
+                "category": "KNOWLEDGE"
+            },
+            "entertainment": {
+                "name": "Світ розваг",
+                "description": "Відкривайте розваги, творчість та захопливий контент.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "category": "EXPERIENCES"
+            },
+            "social": {
+                "name": "Світ спільноти",
+                "description": "Спілкуйтеся, діліться ідеями та знаходьте людей.",
+                "features": "Спільноти, обговорення та знайомства"
+            },
+            "opportunities": {
+                "name": "Світ можливостей",
+                "description": "Розвивайте кар'єру та знаходьте нові можливості.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "category": "POSSIBILITIES"
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "Дослідники світу",
+        "description": "Люди, які навчаються, створюють, спілкуються та досліджують.",
+        "online": "У мережі",
+        "offline": "Не в мережі",
+        "viewProfile": "Переглянути профіль",
+        "editProfile": "Редагувати профіль",
+        "saveProfile": "Зберегти профіль",
+        "avatar": "Аватар",
+        "chooseAvatar": "Вибрати аватар",
+        "displayName": "Ім'я користувача",
+        "role": "Роль",
+        "roles": {
+            "explorer": "Дослідник",
+            "learner": "Учень",
+            "creator": "Творець",
+            "professional": "Фахівець",
+            "community": "Учасник спільноти"
+        },
+        "activity": "Остання активність",
+        "activities": {
+            "learning": "Навчається",
+            "exploring": "Досліджує",
+            "creating": "Створює",
+            "connecting": "Спілкується",
+            "working": "Працює",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "namePlaceholder": "Enter your world name",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "Оберіть свій всесвіт",
+        "description": "Налаштуйте вигляд світу відповідно до свого настрою.",
+        "choose": "Вибрати тему",
+        "active": "Активна тема",
+        "themes": {
+            "yash": "Глибокий космос",
+            "anjan": "Космічна подорож",
+            "daniel": "Небесний горизонт",
+            "emre": "Галактичне сяйво",
+            "lidia": "Космічна мрія",
+            "nerd": "Безмежний всесвіт",
+            "tahmetler": "Зоряний простір"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

@@ -1,0 +1,224 @@
+
+{
+  "common": {
+    "home": "홈",
+    "explore": "탐색",
+    "learning": "학습",
+    "entertainment": "엔터테인먼트",
+    "social": "소셜",
+    "opportunities": "기회",
+    "marketplace": "마켓플레이스",
+    "close": "닫기",
+    "save": "저장",
+    "cancel": "취소",
+    "back": "뒤로",
+    "next": "다음",
+    "completed": "완료",
+    "continue": "계속하기",
+    "search": "검색",
+    "yourWorld": "나의 세계",
+    "returnToWorld": "세계로 돌아가기",
+    "loading": "불러오는 중",
+    "minutes": "분",
+    "hours": "시간"
+  },
+  "language": {
+    "label": "언어",
+    "choose": "언어 선택",
+    "search": "언어 검색",
+    "updated": "언어가 변경되었습니다"
+  },
+  "navigation": {
+    "brand": "E-WORLD",
+    "searchDistricts": "지역 검색",
+    "goBack": "뒤로 이동",
+    "goForward": "앞으로 이동",
+    "expandSidebar": "사이드바 펼치기",
+    "collapseSidebar": "사이드바 접기",
+    "exploreDistricts": "세계의 지역 탐색",
+    "noDistricts": "검색 결과가 없습니다",
+    "worldReady": "나만의 세계가 준비되었습니다",
+    "returnHome": "홈으로 돌아가기",
+    "categories": {
+      "discover": "나의 세계",
+      "learning": "지식",
+      "entertainment": "경험",
+      "social": "커뮤니티",
+      "opportunities": "나의 미래",
+      "marketplace": "상거래"
+    }
+  },
+  "home": {
+    "eyebrow": "나만의 디지털 세계",
+    "welcome": "환영합니다",
+    "title": "당신의 세계가 시작됩니다",
+    "description": "탐험하고, 배우고, 사람들과 연결되고, 새로운 가능성을 발견하세요. 당신의 선택으로 만들어지는 세계입니다.",
+    "searchPlaceholder": "무엇을 찾고 계신가요?",
+    "districtsTitle": "세계의 지역",
+    "districtsDescription": "관심 있는 공간을 탐색하고 새로운 경험을 시작하세요.",
+    "possibilitiesTitle": "무한한 가능성",
+    "possibilitiesDescription": "관심사와 목표에 맞는 새로운 경험을 발견하세요.",
+    "quickLinks": "빠른 이동",
+    "continueExploring": "탐색 계속하기",
+    "ideasForYou": "당신을 위한 추천",
+    "savedSpaces": "저장한 공간",
+    "footer": "당신의 세계. 당신의 선택. 무한한 가능성."
+  },
+  "districts": {
+    "discover": {
+      "name": "디스커버리",
+      "description": "새로운 관심사와 경험을 발견하고 나만의 세계를 만들어 보세요."
+    },
+    "learning": {
+      "name": "학습 지구",
+      "description": "지식과 기술을 배우고 새로운 가능성을 열어 보세요."
+    },
+    "entertainment": {
+      "name": "엔터테인먼트 지구",
+      "description": "음악, 영상, 게임과 다양한 창작 콘텐츠를 즐겨 보세요."
+    },
+    "social": {
+      "name": "소셜 지구",
+      "description": "사람들과 소통하고 커뮤니티를 만들며 함께 성장하세요."
+    },
+    "opportunities": {
+      "name": "기회 지구",
+      "description": "일자리, 프로젝트, 경력 개발과 새로운 기회를 찾아보세요."
+    },
+    "marketplace": {
+      "name": "마켓플레이스 지구",
+      "description": "상품과 서비스를 발견하고 안전하게 거래하세요."
+    }
+  },
+  "experiences": {
+    "discover": {
+      "title": "무엇이든 발견하세요",
+      "description": "당신의 관심사에 맞는 새로운 공간과 아이디어를 탐색하세요.",
+      "action": "탐색 시작하기"
+    },
+    "learning": {
+      "title": "배움의 여정을 시작하세요",
+      "description": "새로운 기술을 익히고 지식을 넓히며 목표를 향해 나아가세요.",
+      "action": "학습 시작하기",
+      "quizTitle": "지식 확인하기",
+      "quizQuestion": "새로운 것을 배울 때 가장 좋은 방법은 무엇인가요?",
+      "quizOptions": {
+        "a": "연습하고 직접 적용하기",
+        "b": "아무것도 하지 않기",
+        "c": "모든 것을 무시하기"
+      },
+      "correct": "정답입니다! 연습은 학습에 도움이 됩니다.",
+      "incorrect": "다시 시도해 보세요. 직접 연습하는 것이 효과적입니다."
+    },
+    "entertainment": {
+      "title": "즐거움을 발견하세요",
+      "description": "음악, 영상, 게임과 창작 콘텐츠를 통해 새로운 경험을 즐기세요.",
+      "action": "즐기기"
+    },
+    "social": {
+      "title": "사람들과 연결하세요",
+      "description": "관심사가 비슷한 사람들을 만나고 의미 있는 관계를 만들어 보세요.",
+      "action": "커뮤니티 참여하기"
+    },
+    "opportunities": {
+      "title": "미래를 만들어 가세요",
+      "description": "새로운 기회를 발견하고 기술과 경력을 발전시키세요.",
+      "action": "기회 탐색하기"
+    },
+    "marketplace": {
+      "title": "새로운 가치를 발견하세요",
+      "description": "상품과 서비스를 탐색하고 창작자 및 판매자와 연결하세요.",
+      "action": "마켓 둘러보기"
+    },
+    "progress": "나의 진행 상황",
+    "saveInterest": "관심사 저장",
+    "completedButton": "완료로 표시",
+    "savedNotice": "관심사가 저장되었습니다.",
+    "postSavedNotice": "게시물이 저장되었습니다.",
+    "footer": "탐색을 계속하며 나만의 세계를 만들어 보세요."
+  },
+  "portals": {
+    "title": "세계로 들어가기",
+    "subtitle": "당신의 다음 경험을 선택하세요.",
+    "explore": "탐색하기",
+    "enter": "입장하기",
+    "featured": "추천 공간",
+    "worlds": {
+      "knowledge": {
+        "title": "지식의 세계",
+        "description": "배우고, 탐구하고, 성장하세요.",
+        "features": {
+          "courses": "강좌",
+          "skills": "기술 개발",
+          "research": "연구와 탐구"
+        }
+      },
+      "entertainment": {
+        "title": "즐거움의 세계",
+        "description": "콘텐츠와 창작 활동을 즐기세요.",
+        "features": {
+          "music": "음악",
+          "videos": "영상",
+          "games": "게임"
+        }
+      },
+      "community": {
+        "title": "커뮤니티의 세계",
+        "description": "사람들과 연결되고 함께하세요.",
+        "features": {
+          "groups": "그룹",
+          "discussions": "토론",
+          "events": "이벤트"
+        }
+      },
+      "opportunities": {
+        "title": "기회의 세계",
+        "description": "당신의 다음 도전을 찾아보세요.",
+        "features": {
+          "jobs": "일자리",
+          "projects": "프로젝트",
+          "careers": "경력 개발"
+        }
+      }
+    }
+  },
+  "players": {
+    "title": "세계의 사람들",
+    "subtitle": "함께 배우고, 만들고, 성장하는 사람들을 만나보세요.",
+    "online": "온라인",
+    "offline": "오프라인",
+    "activeNow": "현재 활동 중",
+    "viewProfile": "프로필 보기",
+    "connect": "연결하기",
+    "message": "메시지 보내기",
+    "roles": {
+      "learner": "학습자",
+      "creator": "창작자",
+      "explorer": "탐험가",
+      "professional": "전문가",
+      "community": "커뮤니티 회원"
+    },
+    "activities": {
+      "learning": "새로운 것을 배우는 중",
+      "creating": "콘텐츠를 만드는 중",
+      "exploring": "새로운 공간을 탐색하는 중",
+      "connecting": "사람들과 소통하는 중"
+    }
+  },
+  "theme": {
+    "title": "세계의 분위기",
+    "subtitle": "당신의 공간에 어울리는 테마를 선택하세요.",
+    "choose": "테마 선택",
+    "current": "현재 테마",
+    "apply": "테마 적용",
+    "themes": {
+      "yash": "딥 코스모스",
+      "anjan": "성운의 빛",
+      "daniel": "은하의 지평선",
+      "emre": "우주의 깊이",
+      "lidia": "천상의 공간",
+      "nerd": "별의 세계",
+      "tahmetler": "우주의 꿈"
+    }
+  }
+}

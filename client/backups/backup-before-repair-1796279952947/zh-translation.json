@@ -1,0 +1,227 @@
+{
+    "common": {
+        "home": "首页",
+        "explore": "探索",
+        "learning": "学习",
+        "entertainment": "娱乐",
+        "social": "社交",
+        "opportunities": "机会",
+        "marketplace": "市场",
+        "close": "关闭",
+        "save": "保存",
+        "cancel": "取消",
+        "back": "返回",
+        "next": "下一步",
+        "completed": "已完成",
+        "continue": "继续",
+        "search": "搜索",
+        "yourWorld": "你的世界",
+        "returnToWorld": "返回你的世界",
+        "loading": "正在加载",
+        "minutes": "分钟",
+        "hours": "小时"
+    },
+    "language": {
+        "label": "语言",
+        "choose": "选择语言",
+        "search": "搜索语言",
+        "updated": "语言已成功更改"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "搜索区域",
+        "goBack": "后退",
+        "goForward": "前进",
+        "expandSidebar": "展开侧边栏",
+        "collapseSidebar": "收起侧边栏",
+        "exploreDistricts": "探索各个区域",
+        "noDistricts": "未找到区域",
+        "worldReady": "你的世界已准备就绪",
+        "returnHome": "返回首页",
+        "categories": {
+            "discover": "你的世界",
+            "learning": "知识",
+            "entertainment": "体验",
+            "social": "社区",
+            "opportunities": "你的未来",
+            "marketplace": "商业"
+        }
+    },
+    "home": {
+        "eyebrow": "你的数字宇宙",
+        "welcome": "欢迎来到你的世界",
+        "title": "一个充满无限可能的世界",
+        "description": "在围绕你的兴趣打造的数字世界中探索、学习、交流并发现新的机会。",
+        "searchPlaceholder": "今天你想探索什么？",
+        "districtsTitle": "探索各个区域",
+        "districtsDescription": "发现新的空间、社区和机会。",
+        "possibilitiesTitle": "无限可能",
+        "possibilitiesDescription": "你的兴趣决定你的方向，你的世界与你共同成长。",
+        "quickLinks": "快速访问",
+        "continueExploring": "继续探索",
+        "ideasForYou": "为你推荐",
+        "savedSpaces": "已保存的空间",
+        "footer": "一个世界，无限可能。"
+    },
+    "districts": {
+        "discover": {
+            "name": "探索",
+            "description": "探索新的地点、想法、主题和机会。"
+        },
+        "learning": {
+            "name": "学习",
+            "description": "获取知识、提升技能并发现新的学习方式。"
+        },
+        "entertainment": {
+            "name": "娱乐",
+            "description": "探索电影、音乐、游戏、创意内容和精彩体验。"
+        },
+        "social": {
+            "name": "社区",
+            "description": "结识新朋友、建立联系并创建社区。"
+        },
+        "opportunities": {
+            "name": "机会",
+            "description": "寻找工作、项目、职业发展路径和成长机会。"
+        },
+        "marketplace": {
+            "name": "市场",
+            "description": "发现商品、服务和可靠的商业机会。"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "发现新事物",
+            "description": "寻找符合你兴趣的主题、地点和创意。",
+            "action": "开始探索"
+        },
+        "learning": {
+            "title": "每天学习新知识",
+            "description": "通过互动学习体验提升你的知识和技能。",
+            "action": "开始学习",
+            "quizTitle": "测试你的知识",
+            "quizDescription": "回答问题，看看你掌握了多少知识。",
+            "question": "问题",
+            "correct": "回答正确！",
+            "incorrect": "不完全正确，请再试一次。",
+            "nextQuestion": "下一题",
+            "finishQuiz": "完成测验",
+            "quizComplete": "测验已完成",
+            "score": "你的得分",
+            "questions": {
+                "q1": "什么能帮助人们获取知识？",
+                "q1Options": {
+                    "a": "学习",
+                    "b": "忽略信息",
+                    "c": "逃避实践"
+                },
+                "q2": "哪种技能有助于解决问题？",
+                "q2Options": {
+                    "a": "批判性思维",
+                    "b": "猜测",
+                    "c": "忽略事实"
+                }
+            }
+        },
+        "entertainment": {
+            "title": "探索娱乐世界",
+            "description": "享受音乐、视频、游戏和创意内容。",
+            "action": "探索娱乐"
+        },
+        "social": {
+            "title": "与世界建立联系",
+            "description": "寻找志同道合的人、分享想法并建立社区。",
+            "action": "加入社区"
+        },
+        "opportunities": {
+            "title": "创造你的未来",
+            "description": "发现工作、项目、合作机会和职业发展机会。",
+            "action": "寻找机会"
+        },
+        "marketplace": {
+            "title": "放心交易",
+            "description": "探索商品、服务和安全可靠的交易机会。",
+            "action": "进入市场"
+        },
+        "progress": {
+            "title": "你的进度",
+            "description": "跟踪你的成就并不断进步。",
+            "empty": "你的成就将在这里显示。"
+        },
+        "saveInterest": "保存兴趣",
+        "completedButton": "标记为已完成",
+        "savedNotice": "你的兴趣已保存。",
+        "postSavedNotice": "你的帖子已成功保存。",
+        "footer": "继续探索，你的世界与你共同成长。"
+    },
+    "portals": {
+        "title": "你的入口",
+        "description": "快速进入你喜欢的空间。",
+        "open": "打开入口",
+        "worlds": {
+            "learning": {
+                "name": "知识世界",
+                "description": "学习、探索并培养新技能。",
+                "features": "课程、课堂、测验和学习社区"
+            },
+            "entertainment": {
+                "name": "娱乐世界",
+                "description": "探索娱乐、创意和精彩内容。",
+                "features": "音乐、视频、游戏和创意活动"
+            },
+            "social": {
+                "name": "社区世界",
+                "description": "建立联系、分享想法并结识新朋友。",
+                "features": "社区、讨论和社交联系"
+            },
+            "opportunities": {
+                "name": "机会世界",
+                "description": "发展职业并寻找新的机会。",
+                "features": "工作、项目、技能和合作"
+            }
+        }
+    },
+    "players": {
+        "title": "世界探索者",
+        "description": "在这里学习、创造、交流和探索的人们。",
+        "online": "在线",
+        "offline": "离线",
+        "viewProfile": "查看个人资料",
+        "editProfile": "编辑个人资料",
+        "saveProfile": "保存个人资料",
+        "avatar": "头像",
+        "chooseAvatar": "选择头像",
+        "displayName": "显示名称",
+        "role": "角色",
+        "roles": {
+            "explorer": "探索者",
+            "learner": "学习者",
+            "creator": "创作者",
+            "professional": "专业人士",
+            "community": "社区成员"
+        },
+        "activity": "最近活动",
+        "activities": {
+            "learning": "正在学习",
+            "exploring": "正在探索",
+            "creating": "正在创作",
+            "connecting": "正在交流",
+            "working": "正在工作"
+        }
+    },
+    "theme": {
+        "title": "选择你的宇宙",
+        "description": "根据你的心情自定义世界的外观。",
+        "choose": "选择主题",
+        "active": "当前主题",
+        "themes": {
+            "yash": "深邃宇宙",
+            "anjan": "星际之旅",
+            "daniel": "天际线",
+            "emre": "银河光辉",
+            "lidia": "宇宙之梦",
+            "nerd": "无限宇宙",
+            "tahmetler": "繁星空间"
+        }
+    }
+}

@@ -1,0 +1,440 @@
+{
+    "common": {
+        "home": "首页",
+        "explore": "探索",
+        "learning": "学习",
+        "entertainment": "娱乐",
+        "social": "社交",
+        "opportunities": "机会",
+        "marketplace": "市场",
+        "close": "关闭",
+        "save": "保存",
+        "cancel": "取消",
+        "back": "返回",
+        "next": "下一步",
+        "completed": "已完成",
+        "continue": "继续",
+        "search": "搜索",
+        "yourWorld": "你的世界",
+        "returnToWorld": "返回你的世界",
+        "loading": "正在加载",
+        "minutes": "分钟",
+        "hours": "小时"
+    },
+    "language": {
+        "label": "语言",
+        "choose": "选择语言",
+        "search": "搜索语言",
+        "updated": "语言已成功更改"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "搜索区域",
+        "goBack": "后退",
+        "goForward": "前进",
+        "expandSidebar": "展开侧边栏",
+        "collapseSidebar": "收起侧边栏",
+        "exploreDistricts": "探索各个区域",
+        "noDistricts": "未找到区域",
+        "worldReady": "你的世界已准备就绪",
+        "returnHome": "返回首页",
+        "categories": {
+            "discover": "你的世界",
+            "learning": "知识",
+            "entertainment": "体验",
+            "social": "社区",
+            "opportunities": "你的未来",
+            "marketplace": "商业"
+        }
+    },
+    "home": {
+        "eyebrow": "你的数字宇宙",
+        "welcome": "欢迎来到你的世界",
+        "title": "一个充满无限可能的世界",
+        "description": "在围绕你的兴趣打造的数字世界中探索、学习、交流并发现新的机会。",
+        "searchPlaceholder": "今天你想探索什么？",
+        "districtsTitle": "探索各个区域",
+        "districtsDescription": "发现新的空间、社区和机会。",
+        "possibilitiesTitle": "无限可能",
+        "possibilitiesDescription": "你的兴趣决定你的方向，你的世界与你共同成长。",
+        "quickLinks": "快速访问",
+        "continueExploring": "继续探索",
+        "ideasForYou": "为你推荐",
+        "savedSpaces": "已保存的空间",
+        "footer": "一个世界，无限可能。"
+    },
+    "districts": {
+        "discover": {
+            "name": "探索",
+            "description": "探索新的地点、想法、主题和机会。"
+        },
+        "learning": {
+            "name": "学习",
+            "description": "获取知识、提升技能并发现新的学习方式。"
+        },
+        "entertainment": {
+            "name": "娱乐",
+            "description": "探索电影、音乐、游戏、创意内容和精彩体验。"
+        },
+        "social": {
+            "name": "社区",
+            "description": "结识新朋友、建立联系并创建社区。"
+        },
+        "opportunities": {
+            "name": "机会",
+            "description": "寻找工作、项目、职业发展路径和成长机会。"
+        },
+        "marketplace": {
+            "name": "市场",
+            "description": "发现商品、服务和可靠的商业机会。"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "发现新事物",
+            "description": "寻找符合你兴趣的主题、地点和创意。",
+            "action": "开始探索",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "每天学习新知识",
+            "description": "通过互动学习体验提升你的知识和技能。",
+            "action": "开始学习",
+            "quizTitle": "测试你的知识",
+            "quizDescription": "回答问题，看看你掌握了多少知识。",
+            "question": "问题",
+            "correct": "回答正确！",
+            "incorrect": "不完全正确，请再试一次。",
+            "nextQuestion": "下一题",
+            "finishQuiz": "完成测验",
+            "quizComplete": "测验已完成",
+            "score": "你的得分",
+            "questions": {
+                "q1": "什么能帮助人们获取知识？",
+                "q1Options": {
+                    "a": "学习",
+                    "b": "忽略信息",
+                    "c": "逃避实践"
+                },
+                "q2": "哪种技能有助于解决问题？",
+                "q2Options": {
+                    "a": "批判性思维",
+                    "b": "猜测",
+                    "c": "忽略事实"
+                }
+            },
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "探索娱乐世界",
+            "description": "享受音乐、视频、游戏和创意内容。",
+            "action": "探索娱乐",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "与世界建立联系",
+            "description": "寻找志同道合的人、分享想法并建立社区。",
+            "action": "加入社区",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "创造你的未来",
+            "description": "发现工作、项目、合作机会和职业发展机会。",
+            "action": "寻找机会",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "放心交易",
+            "description": "探索商品、服务和安全可靠的交易机会。",
+            "action": "进入市场",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "保存兴趣",
+        "completedButton": "标记为已完成",
+        "savedNotice": "你的兴趣已保存。",
+        "postSavedNotice": "你的帖子已成功保存。",
+        "footer": "继续探索，你的世界与你共同成长。"
+    },
+    "portals": {
+        "title": "你的入口",
+        "description": "快速进入你喜欢的空间。",
+        "open": "打开入口",
+        "worlds": {
+            "learning": {
+                "name": "知识世界",
+                "description": "学习、探索并培养新技能。",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ],
+                "category": "KNOWLEDGE"
+            },
+            "entertainment": {
+                "name": "娱乐世界",
+                "description": "探索娱乐、创意和精彩内容。",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "category": "EXPERIENCES"
+            },
+            "social": {
+                "name": "社区世界",
+                "description": "建立联系、分享想法并结识新朋友。",
+                "features": "社区、讨论和社交联系"
+            },
+            "opportunities": {
+                "name": "机会世界",
+                "description": "发展职业并寻找新的机会。",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "category": "POSSIBILITIES"
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "世界探索者",
+        "description": "在这里学习、创造、交流和探索的人们。",
+        "online": "在线",
+        "offline": "离线",
+        "viewProfile": "查看个人资料",
+        "editProfile": "编辑个人资料",
+        "saveProfile": "保存个人资料",
+        "avatar": "头像",
+        "chooseAvatar": "选择头像",
+        "displayName": "显示名称",
+        "role": "角色",
+        "roles": {
+            "explorer": "探索者",
+            "learner": "学习者",
+            "creator": "创作者",
+            "professional": "专业人士",
+            "community": "社区成员"
+        },
+        "activity": "最近活动",
+        "activities": {
+            "learning": "正在学习",
+            "exploring": "正在探索",
+            "creating": "正在创作",
+            "connecting": "正在交流",
+            "working": "正在工作",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "namePlaceholder": "Enter your world name",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "选择你的宇宙",
+        "description": "根据你的心情自定义世界的外观。",
+        "choose": "选择主题",
+        "active": "当前主题",
+        "themes": {
+            "yash": "深邃宇宙",
+            "anjan": "星际之旅",
+            "daniel": "天际线",
+            "emre": "银河光辉",
+            "lidia": "宇宙之梦",
+            "nerd": "无限宇宙",
+            "tahmetler": "繁星空间"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

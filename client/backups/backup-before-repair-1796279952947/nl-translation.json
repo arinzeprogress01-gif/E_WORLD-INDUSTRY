@@ -1,0 +1,229 @@
+{
+    "common": {
+        "home": "Startpagina",
+        "explore": "Ontdekken",
+        "learning": "Leren",
+        "entertainment": "Entertainment",
+        "social": "Sociaal",
+        "opportunities": "Mogelijkheden",
+        "marketplace": "Marktplaats",
+        "close": "Sluiten",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "back": "Terug",
+        "next": "Volgende",
+        "completed": "Voltooid",
+        "continue": "Doorgaan",
+        "search": "Zoeken",
+        "yourWorld": "Jouw wereld",
+        "returnToWorld": "Terug naar jouw wereld",
+        "loading": "Laden",
+        "minutes": "minuten",
+        "hours": "uur"
+    },
+    "language": {
+        "label": "Taal",
+        "choose": "Kies een taal",
+        "search": "Zoek een taal",
+        "updated": "Taal bijgewerkt"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Districten zoeken",
+        "goBack": "Vorige pagina",
+        "goForward": "Volgende pagina",
+        "expandSidebar": "Zijbalk uitklappen",
+        "collapseSidebar": "Zijbalk inklappen",
+        "exploreDistricts": "Districten ontdekken",
+        "noDistricts": "Geen districten gevonden",
+        "worldReady": "Jouw wereld is klaar",
+        "returnHome": "Terug naar de startpagina",
+        "categories": {
+            "discover": "Jouw wereld",
+            "learning": "Kennis",
+            "entertainment": "Ervaringen",
+            "social": "Gemeenschap",
+            "opportunities": "Jouw toekomst",
+            "marketplace": "Handel"
+        }
+    },
+    "home": {
+        "eyebrow": "ÉÉN WERELD. EINDELOZE MOGELIJKHEDEN.",
+        "welcome": "Welkom in jouw wereld",
+        "title": "Ontdek voorbij alle grenzen.",
+        "description": "Ontdek een gepersonaliseerd digitaal universum dat is opgebouwd rond jouw interesses, ambities en mogelijkheden.",
+        "searchPlaceholder": "Wat wil je vandaag ontdekken?",
+        "districtsTitle": "Ontdek de districten",
+        "districtsDescription": "Elk district opent de deur naar nieuwe ervaringen, kennis en mogelijkheden.",
+        "possibilitiesTitle": "Een wereld vol mogelijkheden",
+        "possibilitiesDescription": "Leer, creëer, deel en maak contact met mensen over de hele wereld.",
+        "quickLinks": "Snelle links",
+        "continueExploring": "Verder ontdekken",
+        "ideasForYou": "Ideeën voor jou",
+        "savedSpaces": "Jouw opgeslagen ruimtes",
+        "footer": "Jouw wereld. Jouw pad. Jouw mogelijkheden."
+    },
+    "districts": {
+        "discover": {
+            "name": "Ontdekken",
+            "description": "Verken nieuwe plaatsen, ideeën, trends en ervaringen."
+        },
+        "learning": {
+            "name": "Leren",
+            "description": "Vergroot je kennis en ontwikkel nieuwe vaardigheden."
+        },
+        "entertainment": {
+            "name": "Entertainment",
+            "description": "Ontdek verhalen, games, muziek en boeiende ervaringen."
+        },
+        "social": {
+            "name": "Gemeenschap",
+            "description": "Ontmoet mensen, deel ideeën en bouw relaties op."
+        },
+        "opportunities": {
+            "name": "Mogelijkheden",
+            "description": "Ontdek banen, opdrachten, projecten en carrièremogelijkheden."
+        },
+        "marketplace": {
+            "name": "Handel",
+            "description": "Ontdek producten, diensten en nieuwe manieren om zaken te doen."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Ontdek jouw wereld",
+            "description": "Verken inhoud en ervaringen die aansluiten bij jouw interesses.",
+            "featured": "Uitgelicht",
+            "trending": "Populair",
+            "recommended": "Aanbevolen voor jou"
+        },
+        "learning": {
+            "title": "Leer iets nieuws",
+            "description": "Zet je nieuwsgierigheid om in kennis en vaardigheden.",
+            "startLearning": "Begin met leren",
+            "courses": "Cursussen",
+            "skills": "Vaardigheden",
+            "quizTitle": "Test je kennis",
+            "quizQuestion": "Welke planeet staat bekend als de rode planeet?",
+            "quizOption1": "Venus",
+            "quizOption2": "Mars",
+            "quizOption3": "Jupiter",
+            "quizOption4": "Mercurius",
+            "quizCorrect": "Goed antwoord!",
+            "quizIncorrect": "Niet helemaal. Probeer het opnieuw!"
+        },
+        "entertainment": {
+            "title": "Ontdek entertainment",
+            "description": "Geniet van verhalen, games, muziek en creatieve momenten.",
+            "watch": "Bekijken",
+            "play": "Spelen",
+            "listen": "Luisteren",
+            "explore": "Ontdekken"
+        },
+        "social": {
+            "title": "Maak verbinding met de wereld",
+            "description": "Deel ideeën, ontdek gemeenschappen en bouw relaties op.",
+            "communities": "Gemeenschappen",
+            "discussions": "Discussies",
+            "connect": "Verbinden",
+            "share": "Delen"
+        },
+        "opportunities": {
+            "title": "Bouw aan jouw toekomst",
+            "description": "Ontdek mogelijkheden om je carrière te ontwikkelen en je plannen te realiseren.",
+            "jobs": "Banen",
+            "gigs": "Opdrachten",
+            "careers": "Carrières",
+            "createPortfolio": "Portfolio maken"
+        },
+        "marketplace": {
+            "title": "Ontdek de handel",
+            "description": "Ontdek producten, diensten en nieuwe uitwisselingsmogelijkheden.",
+            "products": "Producten",
+            "services": "Diensten",
+            "discover": "Ontdekken",
+            "trustedExchange": "Betrouwbare handel"
+        },
+        "progress": {
+            "title": "Jouw voortgang",
+            "description": "Volg je ontdekkingen en activiteiten."
+        },
+        "saveInterest": "Deze interesse opslaan",
+        "completedButton": "Markeren als voltooid",
+        "savedNotice": "Je interesse is opgeslagen.",
+        "postSavedNotice": "Je bericht is opgeslagen.",
+        "footer": "Blijf ontdekken. Jouw wereld groeit met je mee."
+    },
+    "portals": {
+        "title": "Wereldportalen",
+        "description": "Krijg toegang tot digitale ruimtes die zijn ontworpen rond jouw interesses.",
+        "open": "Portaal openen",
+        "discover": {
+            "name": "Ontdekkingsportaal",
+            "description": "Verken nieuwe ideeën en nieuwe horizonten.",
+            "feature1": "Gepersonaliseerde ontdekkingen",
+            "feature2": "Populaire onderwerpen",
+            "feature3": "Nieuwe ervaringen"
+        },
+        "learning": {
+            "name": "Leerportaal",
+            "description": "Ontwikkel je kennis in je eigen tempo.",
+            "feature1": "Interactieve cursussen",
+            "feature2": "Vaardigheidsontwikkeling",
+            "feature3": "Leertrajecten"
+        },
+        "entertainment": {
+            "name": "Entertainmentportaal",
+            "description": "Ontdek creatieve en leuke ervaringen.",
+            "feature1": "Games en activiteiten",
+            "feature2": "Muziek en video's",
+            "feature3": "Verhalen en creativiteit"
+        },
+        "social": {
+            "name": "Gemeenschapsportaal",
+            "description": "Ontmoet mensen en neem deel aan gemeenschappen.",
+            "feature1": "Gemeenschappen",
+            "feature2": "Gesprekken",
+            "feature3": "Gedeelde interesses"
+        }
+    },
+    "players": {
+        "title": "Wereldverkenners",
+        "description": "Ontmoet de mensen en gemeenschappen die E-WORLD tot leven brengen.",
+        "online": "Online",
+        "offline": "Offline",
+        "activeNow": "Nu actief",
+        "viewProfile": "Profiel bekijken",
+        "connect": "Verbinden",
+        "message": "Bericht sturen",
+        "roles": {
+            "explorer": "Ontdekker",
+            "learner": "Leerling",
+            "creator": "Maker",
+            "professional": "Professional",
+            "community": "Gemeenschapslid"
+        },
+        "activities": {
+            "exploring": "Verkent de wereld",
+            "learning": "Leert nieuwe vaardigheden",
+            "creating": "Maakt iets nieuws",
+            "connecting": "Maakt contact met de gemeenschap"
+        }
+    },
+    "theme": {
+        "title": "Personaliseer jouw universum",
+        "description": "Kies de visuele sfeer van jouw wereld.",
+        "chooseTheme": "Thema kiezen",
+        "apply": "Thema toepassen",
+        "active": "Actief thema",
+        "themes": {
+            "yash": "Diepe kosmos",
+            "anjan": "Lichtgevende nevel",
+            "daniel": "Oneindig sterrenstelsel",
+            "emre": "Kosmische horizon",
+            "lidia": "Hemelse droom",
+            "nerd": "Mystieke ruimte",
+            "tahmetler": "Sterrenuniversum"
+        }
+    }
+}

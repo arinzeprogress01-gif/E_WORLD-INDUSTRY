@@ -1,0 +1,434 @@
+{
+    "common": {
+        "home": "Nyumbani",
+        "explore": "Gundua",
+        "learning": "Kujifunza",
+        "entertainment": "Burudani",
+        "social": "Kijamii",
+        "opportunities": "Fursa",
+        "marketplace": "Soko",
+        "close": "Funga",
+        "save": "Hifadhi",
+        "cancel": "Ghairi",
+        "back": "Rudi",
+        "next": "Endelea",
+        "completed": "Imekamilika",
+        "continue": "Endelea",
+        "search": "Tafuta",
+        "yourWorld": "Dunia Yako",
+        "returnToWorld": "Rudi kwenye Dunia",
+        "loading": "Inapakia",
+        "minutes": "dakika",
+        "hours": "saa"
+    },
+    "language": {
+        "label": "Lugha",
+        "choose": "Chagua lugha",
+        "search": "Tafuta lugha",
+        "updated": "Lugha imebadilishwa"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Tafuta maeneo",
+        "goBack": "Rudi nyuma",
+        "goForward": "Songa mbele",
+        "expandSidebar": "Panua menyu ya pembeni",
+        "collapseSidebar": "Funga menyu ya pembeni",
+        "exploreDistricts": "Gundua maeneo ya dunia",
+        "noDistricts": "Hakuna maeneo yaliyopatikana",
+        "worldReady": "Dunia yako iko tayari",
+        "returnHome": "Rudi nyumbani",
+        "categories": {
+            "discover": "Dunia Yako",
+            "learning": "Maarifa",
+            "entertainment": "Matukio",
+            "social": "Jumuiya",
+            "opportunities": "Mustakabali Wako",
+            "marketplace": "Biashara"
+        }
+    },
+    "home": {
+        "eyebrow": "Dunia yako binafsi ya kidijitali",
+        "welcome": "Karibu",
+        "title": "Dunia Yako inaanzia Hapa",
+        "description": "Gundua, jifunze, ungana na watu wengine, na upate fursa mpya. Hii ni dunia inayoundwa na chaguo zako.",
+        "searchPlaceholder": "Unatafuta nini?",
+        "districtsTitle": "Maeneo ya Dunia",
+        "districtsDescription": "Gundua sehemu zinazokuvutia na uanze matukio mapya.",
+        "possibilitiesTitle": "Uwezekano Usio na Kikomo",
+        "possibilitiesDescription": "Gundua matukio mapya yanayolingana na maslahi na malengo yako.",
+        "quickLinks": "Viungo vya Haraka",
+        "continueExploring": "Endelea Kugundua",
+        "ideasForYou": "Mapendekezo Yako",
+        "savedSpaces": "Sehemu Zilizohifadhiwa",
+        "footer": "Dunia Yako. Chaguo Zako. Uwezekano Usio na Kikomo."
+    },
+    "districts": {
+        "discover": {
+            "name": "Eneo la Ugunduzi",
+            "description": "Gundua mambo yanayokuvutia, matukio mapya, na sehemu za kujenga dunia yako."
+        },
+        "learning": {
+            "name": "Eneo la Kujifunza",
+            "description": "Jifunze maarifa na ujuzi mpya ili kufungua fursa zaidi."
+        },
+        "entertainment": {
+            "name": "Eneo la Burudani",
+            "description": "Furahia muziki, video, michezo, na maudhui mbalimbali ya ubunifu."
+        },
+        "social": {
+            "name": "Eneo la Kijamii",
+            "description": "Ungana na watu, jenga jumuiya, na ukue pamoja."
+        },
+        "opportunities": {
+            "name": "Eneo la Fursa",
+            "description": "Gundua kazi, miradi, maendeleo ya taaluma, na fursa mpya."
+        },
+        "marketplace": {
+            "name": "Eneo la Soko",
+            "description": "Gundua bidhaa na huduma na ufanye biashara kwa usalama."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Gundua Kitu Kipya",
+            "description": "Chunguza sehemu na mawazo mapya yanayolingana na mambo yanayokuvutia.",
+            "action": "Anza Kugundua",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "Anza Safari Yako ya Kujifunza",
+            "description": "Jenga ujuzi mpya, panua maarifa yako, na ufikie malengo yako.",
+            "action": "Anza Kujifunza",
+            "quizTitle": "Pima Maarifa Yako",
+            "quizQuestion": "Ni njia gani bora ya kujifunza jambo jipya?",
+            "quizOptions": {
+                "a": "Kufanya mazoezi na kulitumia moja kwa moja",
+                "b": "Kutofanya chochote",
+                "c": "Kupuuza kila kitu"
+            },
+            "correct": "Sahihi! Mazoezi husaidia kujifunza.",
+            "incorrect": "Jaribu tena. Kufanya mazoezi ni njia bora ya kujifunza.",
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "Gundua Burudani",
+            "description": "Furahia muziki, video, michezo, na maudhui ya ubunifu.",
+            "action": "Furahia",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "Ungana na Watu",
+            "description": "Kutana na watu wenye maslahi sawa na ujenge mahusiano yenye maana.",
+            "action": "Jiunge na Jumuiya",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "Jenga Mustakabali Wako",
+            "description": "Gundua fursa mpya na uendeleze ujuzi pamoja na taaluma yako.",
+            "action": "Gundua Fursa",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "Gundua Thamani Mpya",
+            "description": "Chunguza bidhaa na huduma na ungana na wabunifu pamoja na wauzaji.",
+            "action": "Tembelea Soko",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "Maendeleo Yangu",
+        "saveInterest": "Hifadhi Unachokipenda",
+        "completedButton": "Weka Alama ya Kukamilika",
+        "savedNotice": "Unachokipenda kimehifadhiwa.",
+        "postSavedNotice": "Chapisho limehifadhiwa.",
+        "footer": "Endelea kugundua na kujenga dunia yako."
+    },
+    "portals": {
+        "title": "Ingia Katika Dunia Mpya",
+        "subtitle": "Chagua tukio lako linalofuata.",
+        "explore": "Gundua",
+        "enter": "Ingia",
+        "featured": "Sehemu Maalum",
+        "worlds": {
+            "knowledge": {
+                "title": "Dunia ya Maarifa",
+                "description": "Jifunze, chunguza, na ukue.",
+                "features": {
+                    "courses": "Kozi",
+                    "skills": "Ukuzaji wa Ujuzi",
+                    "research": "Utafiti na Ugunduzi"
+                }
+            },
+            "entertainment": {
+                "title": "Dunia ya Burudani",
+                "description": "Furahia maudhui na shughuli za ubunifu.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "name": "Entertainment City",
+                "category": "EXPERIENCES"
+            },
+            "community": {
+                "title": "Dunia ya Jumuiya",
+                "description": "Ungana na wengine na ushiriki pamoja nao.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ],
+                "name": "Social Universe",
+                "category": "CONNECTION"
+            },
+            "opportunities": {
+                "title": "Dunia ya Fursa",
+                "description": "Gundua changamoto na nafasi yako inayofuata.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "name": "Opportunity Gateway",
+                "category": "POSSIBILITIES"
+            },
+            "learning": {
+                "name": "Learning Universe",
+                "category": "KNOWLEDGE",
+                "description": "Explore skills, ideas, courses and new ways to understand the world.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "description": "Every doorway leads to a different possibility.",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "Watu wa Dunia Hii",
+        "subtitle": "Kutana na watu wanaojifunza, kuunda, na kukua pamoja.",
+        "online": "Mtandaoni",
+        "offline": "Nje ya Mtandao",
+        "activeNow": "Wanaoshiriki Sasa",
+        "viewProfile": "Tazama Wasifu",
+        "connect": "Ungana",
+        "message": "Tuma Ujumbe",
+        "roles": {
+            "learner": "Mwanafunzi",
+            "creator": "Mbunifu",
+            "explorer": "Mvumbuzi",
+            "professional": "Mtaalamu",
+            "community": "Mwanajumuiya"
+        },
+        "activities": {
+            "learning": "Anajifunza jambo jipya",
+            "creating": "Anaunda maudhui",
+            "exploring": "Anachunguza sehemu mpya",
+            "connecting": "Anaungana na watu wengine",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "description": "Create your identity and see who else inhabits this universe.",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "displayName": "Display name",
+        "namePlaceholder": "Enter your world name",
+        "chooseAvatar": "Choose your avatar",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "Muonekano wa Dunia",
+        "subtitle": "Chagua mandhari inayofaa sehemu yako.",
+        "choose": "Chagua Mandhari",
+        "current": "Mandhari ya Sasa",
+        "apply": "Tumia Mandhari",
+        "themes": {
+            "yash": "Ulimwengu wa Kina",
+            "anjan": "Mwanga wa Nebula",
+            "daniel": "Upeo wa Galaksi",
+            "emre": "Kina cha Ulimwengu",
+            "lidia": "Anga la Kipekee",
+            "nerd": "Dunia ya Nyota",
+            "tahmetler": "Ndoto za Ulimwengu"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere",
+        "description": "Choose the space that feels right."
+    }
+}

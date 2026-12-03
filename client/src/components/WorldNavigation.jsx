@@ -1,80 +1,28 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { supportedLanguages } from "../i18n/index.js";
 import "./WorldNavigation.css";
 import DistrictExperiences from "./DistrictExperiences.jsx";
 import WorldIcon from "./WorldIcon.jsx";
 
 const destinations = [
-  {
-    id: "discover",
-    name: "Discover",
-    icon: "discover",
-    category: "Your world",
-    description:
-      "Explore experiences, people and ideas selected around your interests.",
-    activities: ["Trending worlds", "Recommended experiences", "What's happening"],
-    color: "violet",
-  },
-  {
-    id: "learning",
-    name: "Learning",
-    icon: "learning",
-    category: "Knowledge",
-    description:
-      "Build skills, explore subjects and turn curiosity into real ability.",
-    activities: ["Skill pathways", "Learning rooms", "Personal growth"],
-    color: "blue",
-  },
-  {
-    id: "entertainment",
-    name: "Entertainment",
-    icon: "entertainment",
-    category: "Experiences",
-    description:
-      "Discover stories, games, creators and experiences worth your time.",
-    activities: ["Watch and explore", "Games and challenges", "Creator spaces"],
-    color: "pink",
-  },
-  {
-    id: "social",
-    name: "Social",
-    icon: "social",
-    category: "Community",
-    description:
-      "Find communities, meet people and share experiences.",
-    activities: ["Communities", "Conversations", "Shared experiences"],
-    color: "green",
-  },
-  {
-    id: "opportunities",
-    name: "Opportunities",
-    icon: "opportunities",
-    category: "Your future",
-    description:
-      "Discover careers, gigs, projects and ways to contribute.",
-    activities: ["Careers and gigs", "Projects", "Creator opportunities"],
-    color: "orange",
-  },
-  {
-    id: "marketplace",
-    name: "Marketplace",
-    icon: "marketplace",
-    category: "Commerce",
-    description:
-      "Explore products, services and trusted digital commerce.",
-    activities: ["Explore products", "Services", "Digital creators"],
-    color: "gold",
-  },
+  { id: "discover", icon: "discover", color: "violet" },
+  { id: "learning", icon: "learning", color: "blue" },
+  { id: "entertainment", icon: "entertainment", color: "pink" },
+  { id: "social", icon: "social", color: "green" },
+  { id: "opportunities", icon: "opportunities", color: "orange" },
+  { id: "marketplace", icon: "marketplace", color: "gold" },
 ];
 
 const routeOrder = ["home", ...destinations.map((item) => item.id)];
 
 const mobileDestinations = [
-  { id: "home", label: "Home", icon: "home" },
-  { id: "discover", label: "Discover", icon: "discover" },
-  { id: "learning", label: "Learn", icon: "learning" },
-  { id: "social", label: "Social", icon: "social" },
-  { id: "opportunities", label: "Explore", icon: "opportunities" },
+  { id: "home", label: "common.home", icon: "home" },
+  { id: "discover", label: "districts.discover.name", icon: "discover" },
+  { id: "learning", label: "common.learning", icon: "learning" },
+  { id: "social", label: "common.social", icon: "social" },
+  { id: "opportunities", label: "common.explore", icon: "opportunities" },
 ];
 
 function readRoute() {
@@ -103,6 +51,14 @@ export default function WorldNavigation({
   headerActions,
   children,
 }) {
+  const { t, i18n } = useTranslation();
+
+  const currentLanguage = (
+    i18n.resolvedLanguage ||
+    i18n.language ||
+    "en"
+  ).split("-")[0];
+
   const [localDistrict, setLocalDistrict] = useState(readRoute);
   const [search, setSearch] = useState("");
   const [historyStack, setHistoryStack] = useState(() => [readRoute()]);
@@ -119,22 +75,24 @@ export default function WorldNavigation({
   );
 
   const filteredDestinations = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const query = search.trim().toLocaleLowerCase(
+      i18n.resolvedLanguage || i18n.language || "en"
+    );
 
     if (!query) return destinations;
 
-    return destinations.filter((item) =>
-      [
-        item.name,
-        item.category,
-        item.description,
-        ...item.activities,
+    return destinations.filter((item) => {
+      const searchableText = [
+        t(`districts.${item.id}.name`),
+        t(`districts.${item.id}.description`),
+        t(`navigation.categories.${item.id}`),
       ]
         .join(" ")
-        .toLowerCase()
-        .includes(query)
-    );
-  }, [search]);
+        .toLocaleLowerCase(i18n.resolvedLanguage || i18n.language || "en");
+
+      return searchableText.includes(query);
+    });
+  }, [search, t, i18n.language, i18n.resolvedLanguage]);
 
   const updateDistrict = (id) => {
     if (!routeOrder.includes(id)) return;
@@ -261,9 +219,8 @@ export default function WorldNavigation({
 
   return (
     <section
-      className={`world-navigation ${
-        sidebarCollapsed ? "sidebar-collapsed" : ""
-      }`}
+      className={`world-navigation ${sidebarCollapsed ? "sidebar-collapsed" : ""
+        }`}
       id="world-navigation"
     >
       {/* GLOBAL HEADER */}
@@ -272,13 +229,13 @@ export default function WorldNavigation({
           type="button"
           className="world-brand"
           onClick={() => navigate("home")}
-          aria-label="Go to E-World home"
+          aria-label={t("common.home")}
         >
           <span className="world-brand-symbol">E</span>
 
           <span className="world-brand-copy">
             <strong>E-WORLD</strong>
-            <small>EXPLORE YOUR POSSIBILITIES</small>
+            <small>{t("navigation.brand")}</small>
           </span>
         </button>
 
@@ -291,15 +248,15 @@ export default function WorldNavigation({
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search districts..."
-            aria-label="Search districts"
+            placeholder={`${t("common.search")} ${t("navigation.searchDistricts")}...`}
+            aria-label={t("navigation.searchDistricts")}
           />
 
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
-              aria-label="Clear search"
+              aria-label={t("common.close")}
             >
               <WorldIcon name="close" size={15} />
             </button>
@@ -311,8 +268,8 @@ export default function WorldNavigation({
             type="button"
             onClick={goBack}
             disabled={historyIndex <= 0}
-            aria-label="Go back"
-            title="Go back"
+            aria-label={t("navigation.goBack")}
+            title={t("navigation.goBack")}
           >
             <WorldIcon name="back" size={18} />
           </button>
@@ -321,8 +278,8 @@ export default function WorldNavigation({
             type="button"
             onClick={goForward}
             disabled={historyIndex >= historyStack.length - 1}
-            aria-label="Go forward"
-            title="Go forward"
+            aria-label={t("navigation.goForward")}
+            title={t("navigation.goForward")}
           >
             <WorldIcon name="forward" size={18} />
           </button>
@@ -333,20 +290,73 @@ export default function WorldNavigation({
             onClick={() => navigate("home")}
           >
             <WorldIcon name="home" size={15} />
-            <span>Home</span>
+            <span>{t("common.home")}</span>
           </button>
         </div>
 
-        {headerActions && (
-          <div className="world-header-actions">{headerActions}</div>
-        )}
+        <div className="world-header-actions">
+          <label
+            htmlFor="eworld-language-selector"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              color: "inherit",
+              fontSize: "12px",
+            }}
+          >
+            <WorldIcon name="globe" size={17} />
+
+            <span className="sr-only">
+              {t("language.choose")}
+            </span>
+
+            <select
+              id="eworld-language-selector"
+              value={currentLanguage}
+              onChange={(event) => {
+                i18n.changeLanguage(event.target.value);
+              }}
+              aria-label={t("language.choose")}
+              title={t("language.label")}
+              style={{
+                maxWidth: "145px",
+                padding: "9px 28px 9px 10px",
+                borderRadius: "10px",
+                border: "1px solid rgba(255,255,255,0.16)",
+                background: "rgba(10,15,25,0.88)",
+                color: "#f2f5fb",
+                fontSize: "12px",
+                cursor: "pointer",
+                outline: "none",
+              }}
+            >
+              {supportedLanguages.map((language) => (
+                <option
+                  key={language.code}
+                  value={language.code}
+                  style={{
+                    background: "#101722",
+                    color: "#f2f5fb",
+                  }}
+                >
+                  {language.nativeName}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {headerActions}
+        </div>
 
         <button
           type="button"
           className="world-mobile-menu-button"
           onClick={() => setMobileMenuOpen((previous) => !previous)}
           aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={
+            mobileMenuOpen ? t("common.close") : t("common.explore")
+          }
         >
           <WorldIcon
             name={mobileMenuOpen ? "close" : "menu"}
@@ -357,22 +367,29 @@ export default function WorldNavigation({
 
       {/* SIDEBAR AND MAIN CONTENT */}
       <div
-        className={`world-navigation-body ${
-          mobileMenuOpen ? "menu-open" : ""
-        }`}
+        className={`world-navigation-body ${mobileMenuOpen ? "menu-open" : ""
+          }`}
       >
         <aside className="world-district-sidebar">
           <div className="world-sidebar-top">
-            <p className="world-sidebar-heading">YOUR WORLD</p>
+            <p className="world-sidebar-heading">
+              {t("common.yourWorld")}
+            </p>
 
             <button
               type="button"
               className="world-sidebar-toggle"
               onClick={() => setSidebarCollapsed((previous) => !previous)}
               aria-label={
-                sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
+                sidebarCollapsed
+                  ? t("navigation.expandSidebar")
+                  : t("navigation.collapseSidebar")
               }
-              title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={
+                sidebarCollapsed
+                  ? t("navigation.expandSidebar")
+                  : t("navigation.collapseSidebar")
+              }
             >
               <WorldIcon
                 name={sidebarCollapsed ? "expand" : "collapse"}
@@ -383,60 +400,61 @@ export default function WorldNavigation({
 
           <button
             type="button"
-            className={`world-nav-link ${
-              activeDistrict === "home" ? "active" : ""
-            }`}
+            className={`world-nav-link ${activeDistrict === "home" ? "active" : ""
+              }`}
             onClick={() => navigate("home")}
-            title="Home"
+            title={t("common.home")}
           >
             <span>
               <WorldIcon name="home" size={19} />
             </span>
-            <span className="world-nav-label">Home</span>
+            <span className="world-nav-label">
+              {t("common.home")}
+            </span>
             {activeDistrict === "home" && <i />}
           </button>
 
           <p className="world-sidebar-heading world-sidebar-spaced">
-            EXPLORE DISTRICTS
+            {t("navigation.exploreDistricts")}
           </p>
 
           {filteredDestinations.map((item) => (
             <button
               type="button"
               key={item.id}
-              className={`world-nav-link ${
-                activeDistrict === item.id ? "active" : ""
-              }`}
+              className={`world-nav-link ${activeDistrict === item.id ? "active" : ""
+                }`}
               onClick={() => navigate(item.id)}
-              title={item.name}
+              title={t(`districts.${item.id}.name`)}
             >
               <span>
                 <WorldIcon name={item.icon} size={19} />
               </span>
-              <span className="world-nav-label">{item.name}</span>
+              <span className="world-nav-label">
+                {t(`districts.${item.id}.name`)}
+              </span>
               {activeDistrict === item.id && <i />}
             </button>
           ))}
 
           {filteredDestinations.length === 0 && (
             <p className="world-no-results">
-              No districts match your search.
+              {t("navigation.noDistricts")}
             </p>
           )}
 
           <div className="world-sidebar-footer">
             <span className="world-status-dot" />
             <span className="world-sidebar-footer-label">
-              Your world is ready to explore
+              {t("navigation.worldReady")}
             </span>
           </div>
         </aside>
 
         {/* HOMEPAGE AND DISTRICT PAGES SHARE THIS CONTENT COLUMN */}
         <main
-          className={`world-district-view ${
-            activeDistrict === "home" ? "world-home-navigation-view" : ""
-          }`}
+          className={`world-district-view ${activeDistrict === "home" ? "world-home-navigation-view" : ""
+            }`}
           style={{ touchAction: "pan-y" }}
           onPointerDown={handleSwipeStart}
           onPointerUp={handleSwipeEnd}
@@ -453,12 +471,16 @@ export default function WorldNavigation({
             >
               <div className="world-breadcrumb">
                 <button type="button" onClick={() => navigate("home")}>
-                  Home
+                  {t("common.home")}
                 </button>
+
                 <span>
                   <WorldIcon name="chevron" size={14} />
                 </span>
-                <span>{activeDestination.name}</span>
+
+                <span>
+                  {t(`districts.${activeDestination.id}.name`)}
+                </span>
               </div>
 
               <div className="world-district-hero">
@@ -468,11 +490,16 @@ export default function WorldNavigation({
 
                 <div className="world-district-copy">
                   <span className="world-eyebrow">
-                    {activeDestination.category}
+                    {t(`navigation.categories.${activeDestination.id}`)}
                   </span>
 
-                  <h2>{activeDestination.name}</h2>
-                  <p>{activeDestination.description}</p>
+                  <h2>
+                    {t(`districts.${activeDestination.id}.name`)}
+                  </h2>
+
+                  <p>
+                    {t(`districts.${activeDestination.id}.description`)}
+                  </p>
                 </div>
               </div>
 
@@ -488,7 +515,7 @@ export default function WorldNavigation({
                 onClick={() => navigate("home")}
               >
                 <WorldIcon name="back" size={17} />
-                <span>Return to your world</span>
+                <span>{t("navigation.returnHome")}</span>
               </button>
             </div>
           ) : null}
@@ -496,7 +523,10 @@ export default function WorldNavigation({
       </div>
 
       {/* MOBILE BOTTOM NAVIGATION */}
-      <nav className="world-mobile-bottom-nav" aria-label="Main navigation">
+      <nav
+        className="world-mobile-bottom-nav"
+        aria-label={t("navigation.exploreDistricts")}
+      >
         {mobileDestinations.map((item) => (
           <button
             type="button"
@@ -508,7 +538,7 @@ export default function WorldNavigation({
             <span>
               <WorldIcon name={item.icon} size={19} />
             </span>
-            {item.label}
+            {t(item.label)}
           </button>
         ))}
       </nav>

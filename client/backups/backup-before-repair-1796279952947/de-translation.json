@@ -1,0 +1,230 @@
+
+{
+  "common": {
+    "home": "Startseite",
+    "explore": "Entdecken",
+    "learning": "Lernen",
+    "entertainment": "Unterhaltung",
+    "social": "Soziales",
+    "opportunities": "Möglichkeiten",
+    "marketplace": "Marktplatz",
+    "close": "Schließen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "completed": "Abgeschlossen",
+    "continue": "Fortfahren",
+    "search": "Suchen",
+    "yourWorld": "Deine Welt",
+    "returnToWorld": "Zurück zu deiner Welt",
+    "loading": "Wird geladen",
+    "minutes": "Minuten",
+    "hours": "Stunden"
+  },
+  "language": {
+    "label": "Sprache",
+    "choose": "Sprache auswählen",
+    "search": "Sprache suchen",
+    "updated": "Sprache aktualisiert"
+  },
+  "navigation": {
+    "brand": "E-WORLD",
+    "searchDistricts": "Bezirke durchsuchen",
+    "goBack": "Zurück zur vorherigen Seite",
+    "goForward": "Weiter zur nächsten Seite",
+    "expandSidebar": "Seitenleiste erweitern",
+    "collapseSidebar": "Seitenleiste einklappen",
+    "exploreDistricts": "Bezirke entdecken",
+    "noDistricts": "Keine Bezirke gefunden",
+    "worldReady": "Deine Welt ist bereit",
+    "returnHome": "Zur Startseite",
+    "categories": {
+      "discover": "Deine Welt",
+      "learning": "Wissen",
+      "entertainment": "Erlebnisse",
+      "social": "Gemeinschaft",
+      "opportunities": "Deine Zukunft",
+      "marketplace": "Handel"
+    }
+  },
+  "home": {
+    "eyebrow": "EINE WELT. UNENDLICHE MÖGLICHKEITEN.",
+    "welcome": "Willkommen in deiner Welt",
+    "title": "Entdecke jenseits aller Grenzen.",
+    "description": "Entdecke ein personalisiertes digitales Universum, das auf deinen Interessen, Zielen und Möglichkeiten aufbaut.",
+    "searchPlaceholder": "Was möchtest du heute entdecken?",
+    "districtsTitle": "Entdecke die Bezirke",
+    "districtsDescription": "Jeder Bezirk eröffnet dir neue Erlebnisse, Wissen und Möglichkeiten.",
+    "possibilitiesTitle": "Eine Welt voller Möglichkeiten",
+    "possibilitiesDescription": "Lerne, erschaffe, teile und vernetze dich mit Menschen auf der ganzen Welt.",
+    "quickLinks": "Schnellzugriffe",
+    "continueExploring": "Weiter entdecken",
+    "ideasForYou": "Ideen für dich",
+    "savedSpaces": "Deine gespeicherten Bereiche",
+    "footer": "Deine Welt. Dein Weg. Deine Möglichkeiten."
+  },
+  "districts": {
+    "discover": {
+      "name": "Entdecken",
+      "description": "Erkunde neue Orte, Ideen, Trends und Erlebnisse."
+    },
+    "learning": {
+      "name": "Lernen",
+      "description": "Erweitere dein Wissen und entwickle neue Fähigkeiten."
+    },
+    "entertainment": {
+      "name": "Unterhaltung",
+      "description": "Entdecke Geschichten, Spiele, Musik und fesselnde Erlebnisse."
+    },
+    "social": {
+      "name": "Gemeinschaft",
+      "description": "Lerne Menschen kennen, teile Ideen und knüpfe Kontakte."
+    },
+    "opportunities": {
+      "name": "Möglichkeiten",
+      "description": "Entdecke Jobs, Aufträge, Projekte und Karrierechancen."
+    },
+    "marketplace": {
+      "name": "Handel",
+      "description": "Entdecke Produkte, Dienstleistungen und neue Handelsmöglichkeiten."
+    }
+  },
+  "experiences": {
+    "discover": {
+      "title": "Entdecke deine Welt",
+      "description": "Erkunde Inhalte und Erlebnisse, die zu deinen Interessen passen.",
+      "featured": "Empfohlen",
+      "trending": "Im Trend",
+      "recommended": "Für dich empfohlen"
+    },
+    "learning": {
+      "title": "Lerne etwas Neues",
+      "description": "Verwandle deine Neugier in Wissen und Fähigkeiten.",
+      "startLearning": "Mit dem Lernen beginnen",
+      "courses": "Kurse",
+      "skills": "Fähigkeiten",
+      "quizTitle": "Teste dein Wissen",
+      "quizQuestion": "Welcher Planet ist als roter Planet bekannt?",
+      "quizOption1": "Venus",
+      "quizOption2": "Mars",
+      "quizOption3": "Jupiter",
+      "quizOption4": "Merkur",
+      "quizCorrect": "Richtige Antwort!",
+      "quizIncorrect": "Nicht ganz. Versuche es noch einmal!"
+    },
+    "entertainment": {
+      "title": "Entdecke Unterhaltung",
+      "description": "Genieße Geschichten, Spiele, Musik und kreative Momente.",
+      "watch": "Ansehen",
+      "play": "Spielen",
+      "listen": "Anhören",
+      "explore": "Entdecken"
+    },
+    "social": {
+      "title": "Verbinde dich mit der Welt",
+      "description": "Teile Ideen, entdecke Gemeinschaften und knüpfe Kontakte.",
+      "communities": "Gemeinschaften",
+      "discussions": "Diskussionen",
+      "connect": "Verbinden",
+      "share": "Teilen"
+    },
+    "opportunities": {
+      "title": "Gestalte deine Zukunft",
+      "description": "Entdecke Möglichkeiten, deine Karriere voranzubringen und deine Pläne umzusetzen.",
+      "jobs": "Jobs",
+      "gigs": "Aufträge",
+      "careers": "Karrieren",
+      "createPortfolio": "Portfolio erstellen"
+    },
+    "marketplace": {
+      "title": "Entdecke den Handel",
+      "description": "Entdecke Produkte, Dienstleistungen und neue Austauschmöglichkeiten.",
+      "products": "Produkte",
+      "services": "Dienstleistungen",
+      "discover": "Entdecken",
+      "trustedExchange": "Sicherer Handel"
+    },
+    "progress": {
+      "title": "Dein Fortschritt",
+      "description": "Verfolge deine Entdeckungen und Aktivitäten."
+    },
+    "saveInterest": "Dieses Interesse speichern",
+    "completedButton": "Als abgeschlossen markieren",
+    "savedNotice": "Dein Interesse wurde gespeichert.",
+    "postSavedNotice": "Dein Beitrag wurde gespeichert.",
+    "footer": "Entdecke weiter. Deine Welt entwickelt sich mit dir."
+  },
+  "portals": {
+    "title": "Weltportale",
+    "description": "Greife auf digitale Bereiche zu, die für deine Interessen gestaltet wurden.",
+    "open": "Portal öffnen",
+    "discover": {
+      "name": "Entdeckerportal",
+      "description": "Erkunde neue Ideen und Horizonte.",
+      "feature1": "Personalisierte Entdeckungen",
+      "feature2": "Aktuelle Trends",
+      "feature3": "Neue Erlebnisse"
+    },
+    "learning": {
+      "name": "Lernportal",
+      "description": "Erweitere dein Wissen in deinem eigenen Tempo.",
+      "feature1": "Interaktive Kurse",
+      "feature2": "Kompetenzentwicklung",
+      "feature3": "Lernpfade"
+    },
+    "entertainment": {
+      "name": "Unterhaltungsportal",
+      "description": "Entdecke kreative und unterhaltsame Erlebnisse.",
+      "feature1": "Spiele und Aktivitäten",
+      "feature2": "Musik und Videos",
+      "feature3": "Geschichten und Kreativität"
+    },
+    "social": {
+      "name": "Gemeinschaftsportal",
+      "description": "Lerne Menschen kennen und werde Teil von Gemeinschaften.",
+      "feature1": "Gemeinschaften",
+      "feature2": "Gespräche",
+      "feature3": "Gemeinsame Interessen"
+    }
+  },
+  "players": {
+    "title": "Die Entdecker der Welt",
+    "description": "Lerne die Menschen und Gemeinschaften kennen, die E-WORLD lebendig machen.",
+    "online": "Online",
+    "offline": "Offline",
+    "activeNow": "Jetzt aktiv",
+    "viewProfile": "Profil ansehen",
+    "connect": "Verbinden",
+    "message": "Nachricht senden",
+    "roles": {
+      "explorer": "Entdecker",
+      "learner": "Lernender",
+      "creator": "Kreativer",
+      "professional": "Fachkraft",
+      "community": "Gemeinschaftsmitglied"
+    },
+    "activities": {
+      "exploring": "Erkundet die Welt",
+      "learning": "Lernt neue Fähigkeiten",
+      "creating": "Erschafft etwas",
+      "connecting": "Tauscht sich mit der Gemeinschaft aus"
+    }
+  },
+  "theme": {
+    "title": "Gestalte dein Universum",
+    "description": "Wähle die visuelle Atmosphäre deiner Welt.",
+    "chooseTheme": "Design auswählen",
+    "apply": "Design anwenden",
+    "active": "Aktives Design",
+    "themes": {
+      "yash": "Tiefer Kosmos",
+      "anjan": "Leuchtender Nebel",
+      "daniel": "Unendliche Galaxie",
+      "emre": "Kosmischer Horizont",
+      "lidia": "Himmlischer Traum",
+      "nerd": "Geheimnisvoller Weltraum",
+      "tahmetler": "Sternenuniversum"
+    }
+  }
+}

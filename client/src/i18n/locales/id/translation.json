@@ -1,0 +1,434 @@
+{
+    "common": {
+        "home": "Beranda",
+        "explore": "Jelajahi",
+        "learning": "Pembelajaran",
+        "entertainment": "Hiburan",
+        "social": "Sosial",
+        "opportunities": "Peluang",
+        "marketplace": "Marketplace",
+        "close": "Tutup",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "back": "Kembali",
+        "next": "Berikutnya",
+        "completed": "Selesai",
+        "continue": "Lanjutkan",
+        "search": "Cari",
+        "yourWorld": "Dunia Anda",
+        "returnToWorld": "Kembali ke Dunia",
+        "loading": "Memuat",
+        "minutes": "menit",
+        "hours": "jam"
+    },
+    "language": {
+        "label": "Bahasa",
+        "choose": "Pilih bahasa",
+        "search": "Cari bahasa",
+        "updated": "Bahasa berhasil diubah"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Cari distrik",
+        "goBack": "Kembali",
+        "goForward": "Maju",
+        "expandSidebar": "Perluas bilah sisi",
+        "collapseSidebar": "Ciutkan bilah sisi",
+        "exploreDistricts": "Jelajahi distrik dunia",
+        "noDistricts": "Tidak ada distrik yang ditemukan",
+        "worldReady": "Dunia Anda siap",
+        "returnHome": "Kembali ke beranda",
+        "categories": {
+            "discover": "Dunia Anda",
+            "learning": "Pengetahuan",
+            "entertainment": "Pengalaman",
+            "social": "Komunitas",
+            "opportunities": "Masa depan Anda",
+            "marketplace": "Perdagangan"
+        }
+    },
+    "home": {
+        "eyebrow": "Dunia digital pribadi Anda",
+        "welcome": "Selamat datang",
+        "title": "Dunia Anda dimulai di sini",
+        "description": "Jelajahi, belajar, terhubung dengan orang lain, dan temukan berbagai kemungkinan baru. Dunia ini dibentuk oleh pilihan Anda.",
+        "searchPlaceholder": "Apa yang sedang Anda cari?",
+        "districtsTitle": "Distrik Dunia",
+        "districtsDescription": "Jelajahi berbagai ruang yang menarik bagi Anda dan mulailah pengalaman baru.",
+        "possibilitiesTitle": "Kemungkinan Tanpa Batas",
+        "possibilitiesDescription": "Temukan pengalaman baru yang sesuai dengan minat dan tujuan Anda.",
+        "quickLinks": "Akses Cepat",
+        "continueExploring": "Lanjutkan Penjelajahan",
+        "ideasForYou": "Rekomendasi untuk Anda",
+        "savedSpaces": "Ruang Tersimpan",
+        "footer": "Dunia Anda. Pilihan Anda. Kemungkinan tanpa batas."
+    },
+    "districts": {
+        "discover": {
+            "name": "Distrik Penemuan",
+            "description": "Temukan minat, pengalaman, dan ruang baru untuk membangun dunia Anda sendiri."
+        },
+        "learning": {
+            "name": "Distrik Pembelajaran",
+            "description": "Pelajari pengetahuan dan keterampilan baru untuk membuka lebih banyak peluang."
+        },
+        "entertainment": {
+            "name": "Distrik Hiburan",
+            "description": "Nikmati musik, video, permainan, dan berbagai konten kreatif."
+        },
+        "social": {
+            "name": "Distrik Sosial",
+            "description": "Terhubung dengan orang lain, bangun komunitas, dan berkembang bersama."
+        },
+        "opportunities": {
+            "name": "Distrik Peluang",
+            "description": "Temukan pekerjaan, proyek, pengembangan karier, dan peluang baru."
+        },
+        "marketplace": {
+            "name": "Distrik Marketplace",
+            "description": "Temukan produk dan layanan serta lakukan transaksi dengan aman."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Temukan Sesuatu yang Baru",
+            "description": "Jelajahi ruang dan ide baru yang sesuai dengan minat Anda.",
+            "action": "Mulai Menjelajah",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "Mulai Perjalanan Belajar Anda",
+            "description": "Kembangkan keterampilan, perluas pengetahuan, dan capai tujuan Anda.",
+            "action": "Mulai Belajar",
+            "quizTitle": "Uji Pengetahuan Anda",
+            "quizQuestion": "Apa cara terbaik untuk mempelajari sesuatu yang baru?",
+            "quizOptions": {
+                "a": "Berlatih dan menerapkannya secara langsung",
+                "b": "Tidak melakukan apa pun",
+                "c": "Mengabaikan semuanya"
+            },
+            "correct": "Benar! Latihan membantu proses belajar.",
+            "incorrect": "Coba lagi. Praktik langsung adalah cara yang efektif untuk belajar.",
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "Temukan Hiburan",
+            "description": "Nikmati musik, video, permainan, dan konten kreatif untuk pengalaman baru.",
+            "action": "Mulai Menikmati",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "Terhubung dengan Orang Lain",
+            "description": "Temui orang-orang dengan minat yang sama dan bangun hubungan yang bermakna.",
+            "action": "Gabung Komunitas",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "Bangun Masa Depan Anda",
+            "description": "Temukan peluang baru dan kembangkan keterampilan serta karier Anda.",
+            "action": "Jelajahi Peluang",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "Temukan Nilai Baru",
+            "description": "Jelajahi produk dan layanan serta terhubung dengan kreator dan penjual.",
+            "action": "Jelajahi Marketplace",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "Kemajuan Saya",
+        "saveInterest": "Simpan Minat",
+        "completedButton": "Tandai Selesai",
+        "savedNotice": "Minat Anda berhasil disimpan.",
+        "postSavedNotice": "Postingan berhasil disimpan.",
+        "footer": "Terus jelajahi dan bangun dunia Anda sendiri."
+    },
+    "portals": {
+        "title": "Masuki Dunia Baru",
+        "subtitle": "Pilih pengalaman Anda berikutnya.",
+        "explore": "Jelajahi",
+        "enter": "Masuk",
+        "featured": "Ruang Unggulan",
+        "worlds": {
+            "knowledge": {
+                "title": "Dunia Pengetahuan",
+                "description": "Belajar, mengeksplorasi, dan berkembang.",
+                "features": {
+                    "courses": "Kursus",
+                    "skills": "Pengembangan Keterampilan",
+                    "research": "Riset dan Eksplorasi"
+                }
+            },
+            "entertainment": {
+                "title": "Dunia Hiburan",
+                "description": "Nikmati konten dan aktivitas kreatif.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "name": "Entertainment City",
+                "category": "EXPERIENCES"
+            },
+            "community": {
+                "title": "Dunia Komunitas",
+                "description": "Terhubung dan berpartisipasi bersama orang lain.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ],
+                "name": "Social Universe",
+                "category": "CONNECTION"
+            },
+            "opportunities": {
+                "title": "Dunia Peluang",
+                "description": "Temukan tantangan dan kesempatan berikutnya.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "name": "Opportunity Gateway",
+                "category": "POSSIBILITIES"
+            },
+            "learning": {
+                "name": "Learning Universe",
+                "category": "KNOWLEDGE",
+                "description": "Explore skills, ideas, courses and new ways to understand the world.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "description": "Every doorway leads to a different possibility.",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "Orang-Orang di Dunia Ini",
+        "subtitle": "Temui orang-orang yang belajar, berkarya, dan berkembang bersama.",
+        "online": "Online",
+        "offline": "Offline",
+        "activeNow": "Sedang Aktif",
+        "viewProfile": "Lihat Profil",
+        "connect": "Terhubung",
+        "message": "Kirim Pesan",
+        "roles": {
+            "learner": "Pelajar",
+            "creator": "Kreator",
+            "explorer": "Penjelajah",
+            "professional": "Profesional",
+            "community": "Anggota Komunitas"
+        },
+        "activities": {
+            "learning": "Sedang mempelajari sesuatu yang baru",
+            "creating": "Sedang membuat konten",
+            "exploring": "Sedang menjelajahi ruang baru",
+            "connecting": "Sedang terhubung dengan orang lain",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "description": "Create your identity and see who else inhabits this universe.",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "displayName": "Display name",
+        "namePlaceholder": "Enter your world name",
+        "chooseAvatar": "Choose your avatar",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "Suasana Dunia",
+        "subtitle": "Pilih tema yang sesuai dengan ruang Anda.",
+        "choose": "Pilih Tema",
+        "current": "Tema Saat Ini",
+        "apply": "Terapkan Tema",
+        "themes": {
+            "yash": "Kosmos Dalam",
+            "anjan": "Cahaya Nebula",
+            "daniel": "Cakrawala Galaksi",
+            "emre": "Kedalaman Semesta",
+            "lidia": "Ruang Surgawi",
+            "nerd": "Dunia Bintang",
+            "tahmetler": "Mimpi Kosmik"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere",
+        "description": "Choose the space that feels right."
+    }
+}

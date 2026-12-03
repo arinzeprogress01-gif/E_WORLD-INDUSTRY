@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./DistrictExperiences.css";
 
 const STORAGE_KEY = "eworld-district-activity";
@@ -7,69 +8,46 @@ const POSTS_KEY = "eworld-community-posts";
 
 const experienceData = {
     discover: {
-        eyebrow: "YOUR PERSONAL DISCOVERY FEED",
-        title: "Something new is waiting.",
-        description: "Explore different directions and decide what deserves your attention.",
         items: [
-            { id: "d1", type: "Learning", title: "Learn something useful today", detail: "Turn 15 minutes into a new skill.", action: "Open Learning", target: "learning" },
-            { id: "d2", type: "Community", title: "Find your people", detail: "Explore communities around shared interests.", action: "Explore Social", target: "social" },
-            { id: "d3", type: "Opportunities", title: "Take your next step", detail: "Discover projects and opportunities.", action: "Explore Opportunities", target: "opportunities" },
+            { id: "d1", key: "learn", target: "learning" },
+            { id: "d2", key: "community", target: "social" },
+            { id: "d3", key: "opportunities", target: "opportunities" },
         ],
     },
-
     learning: {
-        eyebrow: "YOUR LEARNING SPACE",
-        title: "Knowledge becomes ability.",
-        description: "Choose a learning pathway. Complete a lesson and track your progress.",
         items: [
-            { id: "learn1", type: "Technology", title: "Digital skills foundation", detail: "Understand the digital world and its tools.", duration: "15 min" },
-            { id: "learn2", type: "Business", title: "Entrepreneurship basics", detail: "Learn how ideas become useful products.", duration: "20 min" },
-            { id: "learn3", type: "Personal growth", title: "Critical thinking", detail: "Practice asking better questions and solving problems.", duration: "12 min" },
+            { id: "learn1", key: "digitalSkills", duration: "15 min" },
+            { id: "learn2", key: "business", duration: "20 min" },
+            { id: "learn3", key: "thinking", duration: "12 min" },
         ],
     },
-
     entertainment: {
-        eyebrow: "THE ENTERTAINMENT DISTRICT",
-        title: "Play. Create. Experience.",
-        description: "Take on a small challenge or explore creative experiences.",
         items: [
-            { id: "game1", type: "Quick challenge", title: "The 5-question brain sprint", detail: "Test your reasoning with five questions.", duration: "2 min" },
-            { id: "game2", type: "Creative challenge", title: "Invent something new", detail: "Turn an ordinary object into an extraordinary idea.", duration: "5 min" },
-            { id: "game3", type: "Exploration", title: "The curiosity challenge", detail: "Find a new topic you have never explored.", duration: "3 min" },
+            { id: "game1", key: "brain", duration: "2 min" },
+            { id: "game2", key: "creative", duration: "5 min" },
+            { id: "game3", key: "curiosity", duration: "3 min" },
         ],
     },
-
     social: {
-        eyebrow: "THE COMMUNITY DISTRICT",
-        title: "Ideas connect people.",
-        description: "Start a conversation or share something worth discussing.",
         items: [],
     },
-
     opportunities: {
-        eyebrow: "YOUR OPPORTUNITY GATEWAY",
-        title: "Turn potential into progress.",
-        description: "Explore possible paths and save the ones you want to pursue.",
         items: [
-            { id: "opp1", type: "Career pathway", title: "Explore career directions", detail: "Identify roles that match your interests." },
-            { id: "opp2", type: "Project pathway", title: "Build a portfolio project", detail: "Create evidence of what you can do." },
-            { id: "opp3", type: "Community pathway", title: "Volunteer and contribute", detail: "Find ways to put your abilities to use." },
+            { id: "opp1", key: "career" },
+            { id: "opp2", key: "project" },
+            { id: "opp3", key: "volunteer" },
         ],
     },
-
     marketplace: {
-        eyebrow: "THE DIGITAL MARKETPLACE",
-        title: "Discover things worth exploring.",
-        description: "Save products and services that interest you. Real transactions will be connected later.",
         items: [
-            { id: "market1", type: "Digital products", title: "Digital learning resources", detail: "Explore useful digital materials." },
-            { id: "market2", type: "Creative services", title: "Creative and professional services", detail: "Discover services offered by creators." },
-            { id: "market3", type: "Technology", title: "Technology and tools", detail: "Explore tools that help you work and create." },
+            { id: "market1", key: "resources" },
+            { id: "market2", key: "services" },
+            { id: "market3", key: "technology" },
         ],
     },
 };
 
-const quiz = [
+const fallbackQuiz = [
     {
         question: "Which activity best demonstrates critical thinking?",
         options: [
@@ -117,9 +95,138 @@ const quiz = [
     },
 ];
 
+const fallbackContent = {
+    discover: {
+        eyebrow: "YOUR PERSONAL DISCOVERY FEED",
+        title: "Something new is waiting.",
+        description:
+            "Explore different directions and decide what deserves your attention.",
+        items: {
+            learn: {
+                type: "Learning",
+                title: "Learn something useful today",
+                detail: "Turn 15 minutes into a new skill.",
+                action: "Open Learning",
+            },
+            community: {
+                type: "Community",
+                title: "Find your people",
+                detail: "Explore communities around shared interests.",
+                action: "Explore Social",
+            },
+            opportunities: {
+                type: "Opportunities",
+                title: "Take your next step",
+                detail: "Discover projects and opportunities.",
+                action: "Explore Opportunities",
+            },
+        },
+    },
+    learning: {
+        eyebrow: "YOUR LEARNING SPACE",
+        title: "Knowledge becomes ability.",
+        description:
+            "Choose a learning pathway. Complete a lesson and track your progress.",
+        items: {
+            digitalSkills: {
+                type: "Technology",
+                title: "Digital skills foundation",
+                detail: "Understand the digital world and its tools.",
+            },
+            business: {
+                type: "Business",
+                title: "Entrepreneurship basics",
+                detail: "Learn how ideas become useful products.",
+            },
+            thinking: {
+                type: "Personal growth",
+                title: "Critical thinking",
+                detail: "Practice asking better questions and solving problems.",
+            },
+        },
+    },
+    entertainment: {
+        eyebrow: "THE ENTERTAINMENT DISTRICT",
+        title: "Play. Create. Experience.",
+        description:
+            "Take on a small challenge or explore creative experiences.",
+        items: {
+            brain: {
+                type: "Quick challenge",
+                title: "The 5-question brain sprint",
+                detail: "Test your reasoning with five questions.",
+            },
+            creative: {
+                type: "Creative challenge",
+                title: "Invent something new",
+                detail:
+                    "Turn an ordinary object into an extraordinary idea.",
+            },
+            curiosity: {
+                type: "Exploration",
+                title: "The curiosity challenge",
+                detail: "Find a new topic you have never explored.",
+            },
+        },
+    },
+    social: {
+        eyebrow: "THE COMMUNITY DISTRICT",
+        title: "Ideas connect people.",
+        description:
+            "Start a conversation or share something worth discussing.",
+    },
+    opportunities: {
+        eyebrow: "YOUR OPPORTUNITY GATEWAY",
+        title: "Turn potential into progress.",
+        description:
+            "Explore possible paths and save the ones you want to pursue.",
+        items: {
+            career: {
+                type: "Career pathway",
+                title: "Explore career directions",
+                detail: "Identify roles that match your interests.",
+            },
+            project: {
+                type: "Project pathway",
+                title: "Build a portfolio project",
+                detail: "Create evidence of what you can do.",
+            },
+            volunteer: {
+                type: "Community pathway",
+                title: "Volunteer and contribute",
+                detail: "Find ways to put your abilities to use.",
+            },
+        },
+    },
+    marketplace: {
+        eyebrow: "THE DIGITAL MARKETPLACE",
+        title: "Discover things worth exploring.",
+        description:
+            "Save products and services that interest you. Real transactions will be connected later.",
+        items: {
+            resources: {
+                type: "Digital products",
+                title: "Digital learning resources",
+                detail: "Explore useful digital materials.",
+            },
+            services: {
+                type: "Creative services",
+                title: "Creative and professional services",
+                detail: "Discover services offered by creators.",
+            },
+            technology: {
+                type: "Technology",
+                title: "Technology and tools",
+                detail: "Explore tools that help you work and create.",
+            },
+        },
+    },
+};
+
 function readActivity() {
     try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
         return saved && typeof saved === "object" && !Array.isArray(saved)
             ? saved
             : {};
@@ -138,6 +245,8 @@ function readPosts() {
 }
 
 export default function DistrictExperiences({ district, onNavigate }) {
+    const { t, i18n } = useTranslation();
+
     const [activity, setActivity] = useState(readActivity);
     const [selectedQuiz, setSelectedQuiz] = useState(0);
     const [quizAnswers, setQuizAnswers] = useState({});
@@ -148,8 +257,37 @@ export default function DistrictExperiences({ district, onNavigate }) {
     const [notice, setNotice] = useState("");
 
     const data = experienceData[district];
+    const fallback = fallbackContent[district];
 
-    // Save activity progress without synchronously updating React state.
+    const completed = Array.isArray(activity[district])
+        ? activity[district]
+        : [];
+
+    const translatedQuiz = t("experiences.entertainment.quiz", {
+        returnObjects: true,
+        defaultValue: fallbackQuiz,
+    });
+
+    const quiz = Array.isArray(translatedQuiz)
+        ? translatedQuiz
+        : fallbackQuiz;
+
+    const currentQuestion = quiz[selectedQuiz] || fallbackQuiz[0];
+
+    const progressTranslation = t("experiences.progress", {
+        completed: completed.length,
+        total: data?.items.length || 0,
+        defaultValue: `${completed.length}/${data?.items.length || 0} Completed`,
+    });
+
+    const progressLabel =
+        typeof progressTranslation === "string"
+            ? progressTranslation
+            : `${completed.length}/${data?.items.length || 0} ${t(
+                "experiences.completedButton",
+                "Completed"
+            )}`;
+
     useEffect(() => {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(activity));
@@ -158,7 +296,6 @@ export default function DistrictExperiences({ district, onNavigate }) {
         }
     }, [activity]);
 
-    // Save community posts without synchronously updating React state.
     useEffect(() => {
         try {
             localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
@@ -167,17 +304,24 @@ export default function DistrictExperiences({ district, onNavigate }) {
         }
     }, [posts]);
 
-    if (!data) return null;
+    if (!data || !fallback) return null;
 
-    const completed = activity[district] || [];
+    const translate = (key, fallbackValue) =>
+        t(key, { defaultValue: fallbackValue });
+
+    const sectionText = (field) =>
+        translate(
+            `experiences.${district}.${field}`,
+            fallback[field]
+        );
 
     function markComplete(id) {
         setActivity((previous) => {
-            const current = previous[district] || [];
+            const current = Array.isArray(previous[district])
+                ? previous[district]
+                : [];
 
-            if (current.includes(id)) {
-                return previous;
-            }
+            if (current.includes(id)) return previous;
 
             return {
                 ...previous,
@@ -185,7 +329,12 @@ export default function DistrictExperiences({ district, onNavigate }) {
             };
         });
 
-        setNotice("Progress saved on this device.");
+        setNotice(
+            translate(
+                "experiences.savedNotice",
+                "Progress saved on this device."
+            )
+        );
     }
 
     function submitPost(event) {
@@ -205,7 +354,10 @@ export default function DistrictExperiences({ district, onNavigate }) {
         setPost("");
 
         setNotice(
-            "Your post has been saved on this device. It is not publicly shared."
+            translate(
+                "experiences.postSavedNotice",
+                "Your post has been saved on this device. It is not publicly shared."
+            )
         );
     }
 
@@ -243,43 +395,47 @@ export default function DistrictExperiences({ district, onNavigate }) {
 
     return (
         <section className="district-experiences">
-
             <div className="experience-heading">
                 <div>
                     <span className="experience-eyebrow">
-                        {data.eyebrow}
+                        {sectionText("eyebrow")}
                     </span>
 
-                    <h3>{data.title}</h3>
-                    <p>{data.description}</p>
+                    <h3>{sectionText("title")}</h3>
+                    <p>{sectionText("description")}</p>
                 </div>
 
                 {data.items.length > 0 && (
                     <div className="experience-progress">
-                        <strong>
-                            {completed.length}/{data.items.length}
-                        </strong>
-                        <span>Completed</span>
+                        <strong>{progressLabel}</strong>
+                        <span>
+                            {translate("experiences.completedButton", "Completed")}
+                        </span>
                     </div>
                 )}
             </div>
 
             {district === "social" ? (
                 <div className="community-workspace">
-
                     <div className="community-composer">
                         <span className="community-composer-icon">◎</span>
 
                         <form onSubmit={submitPost}>
                             <label htmlFor="community-post">
-                                What's on your mind?
+                                {translate(
+                                    "experiences.social.composerLabel",
+                                    "What's on your mind?"
+                                )}
                             </label>
 
                             <textarea
                                 id="community-post"
                                 value={post}
                                 onChange={(event) => setPost(event.target.value)}
-                                placeholder="Share an idea, question or discovery..."
+                                placeholder={translate(
+                                    "experiences.social.placeholder",
+                                    "Share an idea, question or discovery..."
+                                )}
                                 maxLength={500}
                                 rows={3}
                             />
@@ -288,22 +444,45 @@ export default function DistrictExperiences({ district, onNavigate }) {
                                 <span>{post.length}/500</span>
 
                                 <button type="submit" disabled={!post.trim()}>
-                                    Save post ↗
+                                    {translate("experiences.social.savePost", "Save post")} ↗
                                 </button>
                             </div>
                         </form>
                     </div>
 
                     <div className="community-feed-heading">
-                        <h4>Your local community board</h4>
-                        <span>Visible only in this browser</span>
+                        <h4>
+                            {translate(
+                                "experiences.social.board",
+                                "Your local community board"
+                            )}
+                        </h4>
+
+                        <span>
+                            {translate(
+                                "experiences.social.localOnly",
+                                "Visible only in this browser"
+                            )}
+                        </span>
                     </div>
 
                     {posts.length === 0 ? (
                         <div className="experience-empty">
                             <span>✧</span>
-                            <h4>Start the first conversation</h4>
-                            <p>Your saved posts will appear here.</p>
+
+                            <h4>
+                                {translate(
+                                    "experiences.social.emptyTitle",
+                                    "Start the first conversation"
+                                )}
+                            </h4>
+
+                            <p>
+                                {translate(
+                                    "experiences.social.emptyDescription",
+                                    "Your saved posts will appear here."
+                                )}
+                            </p>
                         </div>
                     ) : (
                         <div className="community-post-list">
@@ -312,10 +491,17 @@ export default function DistrictExperiences({ district, onNavigate }) {
                                     <div className="community-post-avatar">E</div>
 
                                     <div>
-                                        <strong>Your post</strong>
+                                        <strong>
+                                            {translate(
+                                                "experiences.social.yourPost",
+                                                "Your post"
+                                            )}
+                                        </strong>
 
                                         <time>
-                                            {new Date(item.createdAt).toLocaleString()}
+                                            {new Date(item.createdAt).toLocaleString(
+                                                i18n.resolvedLanguage || i18n.language
+                                            )}
                                         </time>
 
                                         <p>{item.content}</p>
@@ -325,17 +511,29 @@ export default function DistrictExperiences({ district, onNavigate }) {
                         </div>
                     )}
                 </div>
-
             ) : district === "entertainment" ? (
                 <div className="brain-challenge">
-
                     <div className="challenge-topline">
-                        <span>INTERACTIVE CHALLENGE</span>
+                        <span>
+                            {translate(
+                                "experiences.entertainment.interactive",
+                                "INTERACTIVE CHALLENGE"
+                            )}
+                        </span>
 
                         <span>
                             {quizFinished
-                                ? "COMPLETED"
-                                : `QUESTION ${selectedQuiz + 1} OF ${quiz.length}`}
+                                ? translate(
+                                    "experiences.entertainment.completedStatus",
+                                    "COMPLETED"
+                                )
+                                : `${translate(
+                                    "experiences.entertainment.question",
+                                    "QUESTION"
+                                )} ${selectedQuiz + 1} ${translate(
+                                    "common.of",
+                                    "OF"
+                                )} ${quiz.length}`}
                         </span>
                     </div>
 
@@ -343,19 +541,29 @@ export default function DistrictExperiences({ district, onNavigate }) {
                         <div className="challenge-result">
                             <span className="challenge-trophy">✦</span>
 
-                            <h4>Challenge completed!</h4>
+                            <h4>
+                                {translate(
+                                    "experiences.entertainment.challengeCompleted",
+                                    "Challenge completed!"
+                                )}
+                            </h4>
 
                             <strong>
                                 {score}/{quiz.length}
                             </strong>
 
                             <p>
-                                You completed the brain sprint.
-                                Try again to improve your score.
+                                {translate(
+                                    "experiences.entertainment.quizComplete",
+                                    "You completed the brain sprint. Try again to improve your score."
+                                )}
                             </p>
 
                             <button type="button" onClick={restartQuiz}>
-                                Play again
+                                {translate(
+                                    "experiences.entertainment.playAgain",
+                                    "Play again"
+                                )}
                             </button>
                         </div>
                     ) : (
@@ -368,33 +576,28 @@ export default function DistrictExperiences({ district, onNavigate }) {
                                 />
                             </div>
 
-                            <h4>{quiz[selectedQuiz].question}</h4>
+                            <h4>{currentQuestion.question}</h4>
 
                             <div className="challenge-options">
-                                {quiz[selectedQuiz].options.map((option, index) => {
-                                    const selected =
-                                        quizAnswers[selectedQuiz] === index;
-
-                                    const revealed =
-                                        quizAnswers[selectedQuiz] !== undefined;
-
-                                    const correct =
-                                        index === quiz[selectedQuiz].answer;
+                                {currentQuestion.options.map((option, index) => {
+                                    const selected = quizAnswers[selectedQuiz] === index;
+                                    const revealed = quizAnswers[selectedQuiz] !== undefined;
+                                    const correct = index === currentQuestion.answer;
 
                                     return (
                                         <button
                                             type="button"
-                                            key={option}
+                                            key={`${selectedQuiz}-${index}`}
                                             onClick={() => answerQuestion(index)}
                                             disabled={revealed}
                                             className={[
                                                 selected ? "selected" : "",
                                                 revealed && correct ? "correct" : "",
-                                            ].filter(Boolean).join(" ")}
+                                            ]
+                                                .filter(Boolean)
+                                                .join(" ")}
                                         >
-                                            <span>
-                                                {String.fromCharCode(65 + index)}
-                                            </span>
+                                            <span>{String.fromCharCode(65 + index)}</span>
 
                                             {option}
 
@@ -411,34 +614,46 @@ export default function DistrictExperiences({ district, onNavigate }) {
                                     onClick={nextQuestion}
                                 >
                                     {selectedQuiz === quiz.length - 1
-                                        ? "See results"
-                                        : "Next question →"}
+                                        ? translate(
+                                            "experiences.entertainment.seeResults",
+                                            "See results"
+                                        )
+                                        : translate(
+                                            "experiences.entertainment.nextQuestion",
+                                            "Next question"
+                                        ) + " →"}
                                 </button>
                             )}
                         </>
                     )}
                 </div>
-
             ) : (
                 <div className="experience-card-grid">
                     {data.items.map((item, index) => {
                         const isDone = completed.includes(item.id);
+                        const itemFallback = fallback.items[item.key];
+                        const itemPath = `experiences.${district}.items.${item.key}`;
+
+                        const itemText = (field) =>
+                            translate(
+                                `${itemPath}.${field}`,
+                                itemFallback[field]
+                            );
 
                         return (
                             <article className="experience-card" key={item.id}>
-
                                 <div className="experience-card-top">
                                     <span className="experience-card-index">
                                         0{index + 1}
                                     </span>
 
                                     <span className="experience-card-type">
-                                        {item.type}
+                                        {itemText("type")}
                                     </span>
                                 </div>
 
-                                <h4>{item.title}</h4>
-                                <p>{item.detail}</p>
+                                <h4>{itemText("title")}</h4>
+                                <p>{itemText("detail")}</p>
 
                                 {item.duration && (
                                     <span className="experience-duration">
@@ -451,22 +666,29 @@ export default function DistrictExperiences({ district, onNavigate }) {
                                         type="button"
                                         onClick={() => onNavigate?.(item.target)}
                                     >
-                                        {item.action} ↗
+                                        {itemText("action")} ↗
                                     </button>
                                 ) : (
                                     <button
                                         type="button"
-                                        className={
-                                            isDone ? "experience-completed" : ""
-                                        }
+                                        className={isDone ? "experience-completed" : ""}
                                         onClick={() => markComplete(item.id)}
                                         disabled={isDone}
                                     >
                                         {isDone
-                                            ? "✓ Completed"
+                                            ? `✓ ${translate(
+                                                "experiences.completedButton",
+                                                "Completed"
+                                            )}`
                                             : district === "learning"
-                                                ? "Mark lesson complete"
-                                                : "Save this interest"}
+                                                ? translate(
+                                                    "experiences.learning.markComplete",
+                                                    "Mark lesson complete"
+                                                )
+                                                : translate(
+                                                    "experiences.saveInterest",
+                                                    "Save this interest"
+                                                )}
                                     </button>
                                 )}
                             </article>
@@ -483,9 +705,11 @@ export default function DistrictExperiences({ district, onNavigate }) {
 
             <div className="experience-footer">
                 <span>✦</span>
-                Your journey is yours to shape. Explore at your own pace.
+                {translate(
+                    "experiences.footer",
+                    "Your journey is yours to shape. Explore at your own pace."
+                )}
             </div>
-
         </section>
     );
 }

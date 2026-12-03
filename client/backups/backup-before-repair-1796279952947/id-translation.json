@@ -1,0 +1,223 @@
+{
+    "common": {
+        "home": "Beranda",
+        "explore": "Jelajahi",
+        "learning": "Pembelajaran",
+        "entertainment": "Hiburan",
+        "social": "Sosial",
+        "opportunities": "Peluang",
+        "marketplace": "Marketplace",
+        "close": "Tutup",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "back": "Kembali",
+        "next": "Berikutnya",
+        "completed": "Selesai",
+        "continue": "Lanjutkan",
+        "search": "Cari",
+        "yourWorld": "Dunia Anda",
+        "returnToWorld": "Kembali ke Dunia",
+        "loading": "Memuat",
+        "minutes": "menit",
+        "hours": "jam"
+    },
+    "language": {
+        "label": "Bahasa",
+        "choose": "Pilih bahasa",
+        "search": "Cari bahasa",
+        "updated": "Bahasa berhasil diubah"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Cari distrik",
+        "goBack": "Kembali",
+        "goForward": "Maju",
+        "expandSidebar": "Perluas bilah sisi",
+        "collapseSidebar": "Ciutkan bilah sisi",
+        "exploreDistricts": "Jelajahi distrik dunia",
+        "noDistricts": "Tidak ada distrik yang ditemukan",
+        "worldReady": "Dunia Anda siap",
+        "returnHome": "Kembali ke beranda",
+        "categories": {
+            "discover": "Dunia Anda",
+            "learning": "Pengetahuan",
+            "entertainment": "Pengalaman",
+            "social": "Komunitas",
+            "opportunities": "Masa depan Anda",
+            "marketplace": "Perdagangan"
+        }
+    },
+    "home": {
+        "eyebrow": "Dunia digital pribadi Anda",
+        "welcome": "Selamat datang",
+        "title": "Dunia Anda dimulai di sini",
+        "description": "Jelajahi, belajar, terhubung dengan orang lain, dan temukan berbagai kemungkinan baru. Dunia ini dibentuk oleh pilihan Anda.",
+        "searchPlaceholder": "Apa yang sedang Anda cari?",
+        "districtsTitle": "Distrik Dunia",
+        "districtsDescription": "Jelajahi berbagai ruang yang menarik bagi Anda dan mulailah pengalaman baru.",
+        "possibilitiesTitle": "Kemungkinan Tanpa Batas",
+        "possibilitiesDescription": "Temukan pengalaman baru yang sesuai dengan minat dan tujuan Anda.",
+        "quickLinks": "Akses Cepat",
+        "continueExploring": "Lanjutkan Penjelajahan",
+        "ideasForYou": "Rekomendasi untuk Anda",
+        "savedSpaces": "Ruang Tersimpan",
+        "footer": "Dunia Anda. Pilihan Anda. Kemungkinan tanpa batas."
+    },
+    "districts": {
+        "discover": {
+            "name": "Distrik Penemuan",
+            "description": "Temukan minat, pengalaman, dan ruang baru untuk membangun dunia Anda sendiri."
+        },
+        "learning": {
+            "name": "Distrik Pembelajaran",
+            "description": "Pelajari pengetahuan dan keterampilan baru untuk membuka lebih banyak peluang."
+        },
+        "entertainment": {
+            "name": "Distrik Hiburan",
+            "description": "Nikmati musik, video, permainan, dan berbagai konten kreatif."
+        },
+        "social": {
+            "name": "Distrik Sosial",
+            "description": "Terhubung dengan orang lain, bangun komunitas, dan berkembang bersama."
+        },
+        "opportunities": {
+            "name": "Distrik Peluang",
+            "description": "Temukan pekerjaan, proyek, pengembangan karier, dan peluang baru."
+        },
+        "marketplace": {
+            "name": "Distrik Marketplace",
+            "description": "Temukan produk dan layanan serta lakukan transaksi dengan aman."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Temukan Sesuatu yang Baru",
+            "description": "Jelajahi ruang dan ide baru yang sesuai dengan minat Anda.",
+            "action": "Mulai Menjelajah"
+        },
+        "learning": {
+            "title": "Mulai Perjalanan Belajar Anda",
+            "description": "Kembangkan keterampilan, perluas pengetahuan, dan capai tujuan Anda.",
+            "action": "Mulai Belajar",
+            "quizTitle": "Uji Pengetahuan Anda",
+            "quizQuestion": "Apa cara terbaik untuk mempelajari sesuatu yang baru?",
+            "quizOptions": {
+                "a": "Berlatih dan menerapkannya secara langsung",
+                "b": "Tidak melakukan apa pun",
+                "c": "Mengabaikan semuanya"
+            },
+            "correct": "Benar! Latihan membantu proses belajar.",
+            "incorrect": "Coba lagi. Praktik langsung adalah cara yang efektif untuk belajar."
+        },
+        "entertainment": {
+            "title": "Temukan Hiburan",
+            "description": "Nikmati musik, video, permainan, dan konten kreatif untuk pengalaman baru.",
+            "action": "Mulai Menikmati"
+        },
+        "social": {
+            "title": "Terhubung dengan Orang Lain",
+            "description": "Temui orang-orang dengan minat yang sama dan bangun hubungan yang bermakna.",
+            "action": "Gabung Komunitas"
+        },
+        "opportunities": {
+            "title": "Bangun Masa Depan Anda",
+            "description": "Temukan peluang baru dan kembangkan keterampilan serta karier Anda.",
+            "action": "Jelajahi Peluang"
+        },
+        "marketplace": {
+            "title": "Temukan Nilai Baru",
+            "description": "Jelajahi produk dan layanan serta terhubung dengan kreator dan penjual.",
+            "action": "Jelajahi Marketplace"
+        },
+        "progress": "Kemajuan Saya",
+        "saveInterest": "Simpan Minat",
+        "completedButton": "Tandai Selesai",
+        "savedNotice": "Minat Anda berhasil disimpan.",
+        "postSavedNotice": "Postingan berhasil disimpan.",
+        "footer": "Terus jelajahi dan bangun dunia Anda sendiri."
+    },
+    "portals": {
+        "title": "Masuki Dunia Baru",
+        "subtitle": "Pilih pengalaman Anda berikutnya.",
+        "explore": "Jelajahi",
+        "enter": "Masuk",
+        "featured": "Ruang Unggulan",
+        "worlds": {
+            "knowledge": {
+                "title": "Dunia Pengetahuan",
+                "description": "Belajar, mengeksplorasi, dan berkembang.",
+                "features": {
+                    "courses": "Kursus",
+                    "skills": "Pengembangan Keterampilan",
+                    "research": "Riset dan Eksplorasi"
+                }
+            },
+            "entertainment": {
+                "title": "Dunia Hiburan",
+                "description": "Nikmati konten dan aktivitas kreatif.",
+                "features": {
+                    "music": "Musik",
+                    "videos": "Video",
+                    "games": "Permainan"
+                }
+            },
+            "community": {
+                "title": "Dunia Komunitas",
+                "description": "Terhubung dan berpartisipasi bersama orang lain.",
+                "features": {
+                    "groups": "Grup",
+                    "discussions": "Diskusi",
+                    "events": "Acara"
+                }
+            },
+            "opportunities": {
+                "title": "Dunia Peluang",
+                "description": "Temukan tantangan dan kesempatan berikutnya.",
+                "features": {
+                    "jobs": "Pekerjaan",
+                    "projects": "Proyek",
+                    "careers": "Pengembangan Karier"
+                }
+            }
+        }
+    },
+    "players": {
+        "title": "Orang-Orang di Dunia Ini",
+        "subtitle": "Temui orang-orang yang belajar, berkarya, dan berkembang bersama.",
+        "online": "Online",
+        "offline": "Offline",
+        "activeNow": "Sedang Aktif",
+        "viewProfile": "Lihat Profil",
+        "connect": "Terhubung",
+        "message": "Kirim Pesan",
+        "roles": {
+            "learner": "Pelajar",
+            "creator": "Kreator",
+            "explorer": "Penjelajah",
+            "professional": "Profesional",
+            "community": "Anggota Komunitas"
+        },
+        "activities": {
+            "learning": "Sedang mempelajari sesuatu yang baru",
+            "creating": "Sedang membuat konten",
+            "exploring": "Sedang menjelajahi ruang baru",
+            "connecting": "Sedang terhubung dengan orang lain"
+        }
+    },
+    "theme": {
+        "title": "Suasana Dunia",
+        "subtitle": "Pilih tema yang sesuai dengan ruang Anda.",
+        "choose": "Pilih Tema",
+        "current": "Tema Saat Ini",
+        "apply": "Terapkan Tema",
+        "themes": {
+            "yash": "Kosmos Dalam",
+            "anjan": "Cahaya Nebula",
+            "daniel": "Cakrawala Galaksi",
+            "emre": "Kedalaman Semesta",
+            "lidia": "Ruang Surgawi",
+            "nerd": "Dunia Bintang",
+            "tahmetler": "Mimpi Kosmik"
+        }
+    }
+}
