@@ -296,21 +296,22 @@ export default function WorldNavigation({
 
         <div className="world-header-actions">
          <label
-  htmlFor="eworld-language-selector"
-  className="world-language-control"
-  style={{
-  width: "100%",
-  minWidth: 0,
-  maxWidth: "145px",
-  padding: "9px 8px",
-  border: "none",
-  outline: "none",
-  boxShadow: "none",
-  background: "transparent",
-  color: "#f2f5fb",
-  fontSize: "12px",
-  cursor: "pointer",
-}}
+            htmlFor="eworld-language-selector"
+            className="world-language-control"
+            style={{
+              width: "100%",
+              minWidth: 0,
+              maxWidth: "145px",
+              padding: "8px 5px",
+              border: "none",
+              borderRadius: 0,
+              outline: "none",
+              boxShadow: "none",
+              background: "transparent",
+              color: "#f2f5fb",
+              fontSize: "12px",
+              cursor: "pointer",
+            }}
 >
             <WorldIcon name="globe" size={17} />
 
