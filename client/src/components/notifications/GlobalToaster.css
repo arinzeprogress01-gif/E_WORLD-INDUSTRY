@@ -1,0 +1,325 @@
+/* =========================================================
+   E-WORLD GLOBAL NOTIFICATION SYSTEM
+========================================================= */
+
+.ew-toast-region {
+    position: fixed;
+    top: 86px;
+    right: 22px;
+    z-index: 99999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+
+    width: min(390px, calc(100vw - 32px));
+    max-height: calc(100dvh - 110px);
+
+    pointer-events: none;
+}
+
+/* NOTIFICATION PANEL */
+
+.ew-toast {
+    --toast-accent: #8da8ba;
+    --toast-glow: rgba(141, 168, 186, 0.18);
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 17px 38px 18px 16px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 15px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(27, 37, 52, 0.98),
+            rgba(9, 14, 25, 0.98));
+
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.38),
+        0 5px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+
+    color: #f2f5fb;
+    pointer-events: auto;
+
+    animation: ew-toast-enter 460ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+
+    transform-origin: top right;
+}
+
+.ew-toast::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+            var(--toast-glow),
+            transparent 65%);
+
+    pointer-events: none;
+}
+
+.ew-toast-accent {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 3px;
+    background: var(--toast-accent);
+    box-shadow: 0 0 16px var(--toast-accent);
+}
+
+/* STATUS COLORS */
+
+.ew-toast-success {
+    --toast-accent: #42d6a0;
+    --toast-glow: rgba(66, 214, 160, 0.13);
+}
+
+.ew-toast-error {
+    --toast-accent: #ff6478;
+    --toast-glow: rgba(255, 100, 120, 0.14);
+}
+
+.ew-toast-warning {
+    --toast-accent: #f4bd58;
+    --toast-glow: rgba(244, 189, 88, 0.13);
+}
+
+.ew-toast-info {
+    --toast-accent: #71baff;
+    --toast-glow: rgba(113, 186, 255, 0.13);
+}
+
+.ew-toast-loading {
+    --toast-accent: #b59aff;
+    --toast-glow: rgba(181, 154, 255, 0.14);
+}
+
+/* ICON */
+
+.ew-toast-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+
+    border: 1px solid var(--toast-accent);
+    border-radius: 10px;
+
+    background: var(--toast-glow);
+    color: var(--toast-accent);
+
+    font-size: 19px;
+    font-weight: 850;
+    line-height: 1;
+}
+
+/* CONTENT */
+
+.ew-toast-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 1px;
+}
+
+.ew-toast-title {
+    display: block;
+    margin-bottom: 4px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.ew-toast-message {
+    margin: 0;
+
+    color: #b6c1d1;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.ew-toast-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 10px;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+    color: var(--toast-accent);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.ew-toast-action:hover {
+    filter: brightness(1.2);
+}
+
+/* CLOSE BUTTON */
+
+.ew-toast-close {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #8794a8;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ew-toast-close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+/* AUTO-DISMISS INDICATOR */
+
+.ew-toast-progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 2px;
+    background: var(--toast-accent);
+    transform-origin: left;
+    animation: ew-toast-countdown var(--ew-toast-duration) linear forwards;
+}
+
+/* LOADING */
+
+.ew-toast-spinner {
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid rgba(181, 154, 255, 0.2);
+    border-top-color: #c8b7ff;
+    border-radius: 50%;
+
+    animation: ew-toast-spin 750ms linear infinite;
+}
+
+/* MOTION */
+
+@keyframes ew-toast-enter {
+    0% {
+        opacity: 0;
+        transform: perspective(900px) translate3d(35px, -12px, -55px) rotateY(-9deg) scale(0.91);
+        filter: blur(5px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: perspective(900px) translate3d(-3px, 2px, 0) rotateY(1deg) scale(1.015);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(900px) translate3d(0, 0, 0) rotateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes ew-toast-countdown {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes ew-toast-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .ew-toast-region {
+        top: 74px;
+        right: 10px;
+        left: 10px;
+        align-items: stretch;
+        width: auto;
+        max-height: calc(100dvh - 90px);
+        gap: 9px;
+    }
+
+    .ew-toast {
+        padding: 14px 35px 15px 13px;
+        border-radius: 13px;
+        gap: 10px;
+    }
+
+    .ew-toast-icon {
+        flex-basis: 31px;
+        width: 31px;
+        height: 31px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ew-toast,
+    .ew-toast-spinner,
+    .ew-toast-progress {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+.ew-toast-exiting {
+    pointer-events: none;
+    animation: ew-toast-exit 240ms ease-in forwards;
+}
+
+@keyframes ew-toast-exit {
+    to {
+        opacity: 0;
+        transform: perspective(900px) translate3d(35px, -8px, -35px) rotateY(8deg) scale(0.94);
+        filter: blur(4px);
+    }
+}
