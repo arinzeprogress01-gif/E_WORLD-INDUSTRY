@@ -13,6 +13,8 @@ import WorldIcon from "./components/WorldIcon.jsx";
 
 import GlobalToaster from "./components/notifications/GlobalToaster.jsx";
 
+//import { toast } from "./components/notifications/notificationStore.js";
+
 const districts = [
   { id: "discover", icon: "discover", color: "violet" },
   { id: "learning", icon: "learning", color: "blue" },
