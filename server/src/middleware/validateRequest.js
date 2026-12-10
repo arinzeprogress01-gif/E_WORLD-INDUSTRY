@@ -7,7 +7,7 @@ export function validateRequest(schema) {
         if (!result.success) {
             return next(
                 new AppError(
-                    "The registration details are invalid.",
+                    "The submitted details are invalid.",
                     400,
                     "VALIDATION_ERROR"
                 )

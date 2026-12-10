@@ -1,4 +1,3 @@
-
 import User from "./user.model.js";
 
 export function createUser(userData) {
@@ -27,6 +26,6 @@ export function updateUserLastLogin(userId) {
     return User.findByIdAndUpdate(
         userId,
         { lastLoginAt: new Date() },
-        { new: true }
+        { returnDocument: "after" }
     );
 }
