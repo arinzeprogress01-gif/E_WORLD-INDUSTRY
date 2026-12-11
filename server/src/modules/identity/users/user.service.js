@@ -1,4 +1,3 @@
-
 import AppError from "../../../utils/AppError.js";
 
 import {
@@ -9,7 +8,17 @@ import {
 
 import { hashPassword } from "../auth/password.service.js";
 
+import {
+    assertEmailDeliveryReady,
+} from "../notifications/email/email-delivery.service.js";
+
+import {
+    resendUserVerificationEmail,
+} from "../verification/email-verification.service.js";
+
 export async function registerUser(userData) {
+    assertEmailDeliveryReady();
+
     const existingEmail = await findUserByEmail(userData.email);
 
     if (existingEmail) {
@@ -41,6 +50,8 @@ export async function registerUser(userData) {
             accountType: userData.accountType,
             status: "pending",
         });
+
+        await resendUserVerificationEmail(user.email);
 
         return user;
     } catch (error) {

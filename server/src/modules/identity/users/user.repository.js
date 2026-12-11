@@ -1,3 +1,4 @@
+
 import User from "./user.model.js";
 
 export function createUser(userData) {
@@ -27,5 +28,25 @@ export function updateUserLastLogin(userId) {
         userId,
         { lastLoginAt: new Date() },
         { returnDocument: "after" }
+    );
+}
+
+export function activateUserEmail(userId, verifiedAt = new Date()) {
+    return User.findOneAndUpdate(
+        {
+            _id: userId,
+            status: "pending",
+            emailVerifiedAt: null,
+        },
+        {
+            $set: {
+                status: "active",
+                emailVerifiedAt: verifiedAt,
+            },
+        },
+        {
+            returnDocument: "after",
+            runValidators: true,
+        }
     );
 }

@@ -14,6 +14,14 @@ const mongoUriSchema = z
         "Must be a valid MongoDB connection string"
     );
 
+const optionalEnvironmentString = z.preprocess(
+    (value) =>
+        typeof value === "string" && value.trim() === ""
+            ? undefined
+            : value,
+    z.string().optional()
+);
+
 const environmentSchema = z.object({
     NODE_ENV: z
         .enum(["development", "production", "test"])
@@ -38,13 +46,22 @@ const environmentSchema = z.object({
             "Access token secret must be base64url encoded."
         ),
 
-  ACCESS_TOKEN_TTL: z.string().default("15m"),
-  REFRESH_TOKEN_TTL_DAYS: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(90)
-    .default(30),
+    ACCESS_TOKEN_TTL: z.string().default("15m"),
+
+    REFRESH_TOKEN_TTL_DAYS: z.coerce
+        .number()
+        .int()
+        .min(1)
+        .max(90)
+        .default(30),
+
+    EMAIL_PROVIDER: z
+        .enum(["development-mailbox", "resend"])
+        .optional(),
+
+    RESEND_API_KEY: optionalEnvironmentString,
+
+    EMAIL_FROM: optionalEnvironmentString,
 });
 
 const result = environmentSchema.safeParse(process.env);

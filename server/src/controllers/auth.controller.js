@@ -6,8 +6,13 @@ import { registerUser } from "../modules/identity/users/user.service.js";
 import { loginUser } from "../modules/identity/auth/authentication.service.js";
 import { refreshUserSession } from "../modules/identity/auth/refresh.service.js";
 import { revokeRefreshToken } from "../modules/identity/sessions/session.service.js";
+import { verifyUserEmail } from "../modules/identity/verification/email-verification.service.js";
+import { resendUserVerificationEmail } from "../modules/identity/verification/resend-verification.service.js";
 
 const REFRESH_COOKIE_NAME = "eworld_refresh";
+
+const RESEND_VERIFICATION_MESSAGE =
+    "If an eligible account exists for that email, a verification link will be sent.";
 
 const refreshCookieOptions = {
     httpOnly: true,
@@ -136,6 +141,37 @@ export async function logout(req, res) {
     return res.status(200).json({
         success: true,
         message: "Logout successful.",
+        requestId: req.requestId,
+    });
+}
+
+export async function verifyEmail(req, res) {
+    const user = await verifyUserEmail(req.validatedBody.token);
+
+    return res.status(200).json({
+        success: true,
+        message: "Your email has been verified. Your E-WORLD account is now active.",
+        data: {
+            user: {
+                id: user._id,
+                email: user.email,
+                username: user.username,
+                displayName: user.displayName,
+                accountType: user.accountType,
+                status: user.status,
+                emailVerifiedAt: user.emailVerifiedAt,
+            },
+        },
+        requestId: req.requestId,
+    });
+}
+
+export async function resendVerificationEmail(req, res) {
+    await resendUserVerificationEmail(req.validatedBody.email);
+
+    return res.status(200).json({
+        success: true,
+        message: RESEND_VERIFICATION_MESSAGE,
         requestId: req.requestId,
     });
 }
