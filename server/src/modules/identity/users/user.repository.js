@@ -31,6 +31,17 @@ export function updateUserLastLogin(userId) {
     );
 }
 
+export function updateUserPassword(userId, passwordHash) {
+    return User.findByIdAndUpdate(
+        userId,
+        { $set: { passwordHash } },
+        {
+            returnDocument: "after",
+            runValidators: true,
+        }
+    );
+}
+
 export function activateUserEmail(userId, verifiedAt = new Date()) {
     return User.findOneAndUpdate(
         {
@@ -49,4 +60,12 @@ export function activateUserEmail(userId, verifiedAt = new Date()) {
             runValidators: true,
         }
     );
+}
+
+export function findEligibleUserForPasswordReset(email) {
+    return User.findOne({
+        email,
+        status: "active",
+        emailVerifiedAt: { $ne: null },
+    });
 }

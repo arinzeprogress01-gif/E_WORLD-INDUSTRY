@@ -5,14 +5,30 @@ import { config } from "../config/app.config.js";
 import { registerUser } from "../modules/identity/users/user.service.js";
 import { loginUser } from "../modules/identity/auth/authentication.service.js";
 import { refreshUserSession } from "../modules/identity/auth/refresh.service.js";
-import { revokeRefreshToken } from "../modules/identity/sessions/session.service.js";
-import { verifyUserEmail } from "../modules/identity/verification/email-verification.service.js";
-import { resendUserVerificationEmail } from "../modules/identity/verification/resend-verification.service.js";
+import {
+    revokeRefreshToken,
+} from "../modules/identity/sessions/session.service.js";
+
+import {
+    verifyUserEmail,
+} from "../modules/identity/verification/email-verification.service.js";
+
+import {
+    resendUserVerificationEmail,
+} from "../modules/identity/verification/resend-verification.service.js";
+
+import {
+    requestPasswordReset,
+    resetUserPassword,
+} from "../modules/identity/password-recovery/password-recovery.service.js";
 
 const REFRESH_COOKIE_NAME = "eworld_refresh";
 
 const RESEND_VERIFICATION_MESSAGE =
     "If an eligible account exists for that email, a verification link will be sent.";
+
+const PASSWORD_RESET_REQUEST_MESSAGE =
+    "If an eligible account exists for that email, password reset instructions will be sent.";
 
 const refreshCookieOptions = {
     httpOnly: true,
@@ -172,6 +188,39 @@ export async function resendVerificationEmail(req, res) {
     return res.status(200).json({
         success: true,
         message: RESEND_VERIFICATION_MESSAGE,
+        requestId: req.requestId,
+    });
+}
+
+export async function forgotPassword(req, res) {
+    await requestPasswordReset(req.validatedBody.email);
+
+    return res.status(200).json({
+        success: true,
+        message: PASSWORD_RESET_REQUEST_MESSAGE,
+        requestId: req.requestId,
+    });
+}
+
+export async function resetPassword(req, res) {
+    const successful = await resetUserPassword(req.validatedBody);
+
+    if (!successful) {
+        throw new AppError(
+            "The password reset link is invalid or has expired.",
+            400,
+            "INVALID_PASSWORD_RESET_TOKEN"
+        );
+    }
+
+    res.clearCookie(
+        REFRESH_COOKIE_NAME,
+        clearRefreshCookieOptions
+    );
+
+    return res.status(200).json({
+        success: true,
+        message: "Your password has been reset successfully. Please log in again.",
         requestId: req.requestId,
     });
 }
