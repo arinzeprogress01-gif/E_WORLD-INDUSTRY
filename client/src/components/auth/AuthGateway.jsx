@@ -11,6 +11,8 @@ import {
     resetPassword,
 } from "../../api/auth.api.js";
 
+import { toast } from "../notifications/notificationStore.js";
+
 function getInitialMode() {
     const path = window.location.pathname;
 
@@ -45,10 +47,34 @@ function AuthField({
     );
 }
 
-export default function AuthGateway() {
+async function runWithToast(operation, messages) {
+    const toastId = toast.loading(messages.loading);
+
+    try {
+        const result = await operation();
+
+        toast.dismiss(toastId);
+        toast.success(messages.success);
+
+        return result;
+    } catch (error) {
+        toast.dismiss(toastId);
+
+        toast.error(
+            error.message || messages.error
+        );
+
+        throw error;
+    }
+}
+
+export default function AuthGateway({ initialMode, onClose }) {
     const { login, register } = useAuth();
 
-    const [mode, setMode] = useState(getInitialMode);
+    const [mode, setMode] = useState(
+        () => initialMode || getInitialMode()
+    );
+
     const [values, setValues] = useState({
         email: "",
         username: "",
@@ -60,12 +86,15 @@ export default function AuthGateway() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
+
     const [verificationStatus, setVerificationStatus] =
         useState("checking");
 
     const verificationStarted = useRef(false);
 
-    const token = new URLSearchParams(window.location.search).get("token");
+    const token = new URLSearchParams(
+        window.location.search
+    ).get("token");
 
     const updateField = (event) => {
         const { name, value } = event.target;
@@ -82,6 +111,7 @@ export default function AuthGateway() {
         setMode(nextMode);
         setError("");
         setNotice("");
+
         setValues((current) => ({
             ...current,
             password: "",
@@ -90,27 +120,40 @@ export default function AuthGateway() {
     };
 
     useEffect(() => {
-        if (mode !== "verify" || verificationStarted.current) return;
+        if (mode !== "verify" || verificationStarted.current) {
+            return;
+        }
 
         verificationStarted.current = true;
 
         async function confirmEmail() {
             if (!token) {
                 setVerificationStatus("failed");
-                setError("The verification link is missing its token.");
+                setError(
+                    "The verification link is missing its token."
+                );
                 return;
             }
 
             try {
                 await verifyEmail(token);
+
                 setVerificationStatus("success");
-                setNotice("Your email has been verified. You can now log in.");
+
+                setNotice(
+                    "Your email has been verified. You can now log in."
+                );
+
+                toast.success("Email verified successfully.");
             } catch (verificationError) {
                 setVerificationStatus("failed");
-                setError(
+
+                const message =
                     verificationError.message ||
-                    "Email verification failed. The link may have expired or already been used."
-                );
+                    "Email verification failed. The link may have expired or already been used.";
+
+                setError(message);
+                toast.error(message);
             }
         }
 
@@ -119,16 +162,25 @@ export default function AuthGateway() {
 
     const handleLogin = async (event) => {
         event.preventDefault();
+
         setLoading(true);
         setError("");
 
         try {
-            await login({
-                email: values.email,
-                password: values.password,
-            });
-        } catch (loginError) {
-            setError(loginError.message || "Login failed. Please try again.");
+            await runWithToast(
+                () =>
+                    login({
+                        email: values.email,
+                        password: values.password,
+                    }),
+                {
+                    loading: "Signing you into E-WORLD...",
+                    success: "Welcome back to E-WORLD.",
+                    error: "Login failed. Please try again.",
+                }
+            );
+        } catch {
+            // The global toaster displays the request error.
         } finally {
             setLoading(false);
         }
@@ -136,6 +188,7 @@ export default function AuthGateway() {
 
     const handleRegister = async (event) => {
         event.preventDefault();
+
         setLoading(true);
         setError("");
 
@@ -146,23 +199,29 @@ export default function AuthGateway() {
         }
 
         try {
-            await register({
-                email: values.email,
-                username: values.username,
-                displayName: values.displayName,
-                password: values.password,
-                confirmPassword: values.confirmPassword,
-            });
+            await runWithToast(
+                () =>
+                    register({
+                        email: values.email,
+                        username: values.username,
+                        displayName: values.displayName,
+                        password: values.password,
+                        confirmPassword: values.confirmPassword,
+                    }),
+                {
+                    loading: "Creating your E-WORLD account...",
+                    success: "Your account has been created.",
+                    error: "Registration failed. Please check your details.",
+                }
+            );
 
             setNotice(
                 "Your account has been created. Check your email for the verification link before logging in."
             );
+
             setMode("registered");
-        } catch (registrationError) {
-            setError(
-                registrationError.message ||
-                "Registration failed. Please check your details."
-            );
+        } catch {
+            // The global toaster displays the request error.
         } finally {
             setLoading(false);
         }
@@ -170,19 +229,25 @@ export default function AuthGateway() {
 
     const handleForgotPassword = async (event) => {
         event.preventDefault();
+
         setLoading(true);
         setError("");
 
         try {
-            await requestPasswordReset(values.email);
+            await runWithToast(
+                () => requestPasswordReset(values.email),
+                {
+                    loading: "Processing your recovery request...",
+                    success: "Recovery request processed.",
+                    error: "Unable to process your request. Please try again.",
+                }
+            );
+
             setNotice(
                 "If an account exists with that email, password recovery instructions will be sent."
             );
-        } catch (requestError) {
-            setError(
-                requestError.message ||
-                "Unable to process your request. Please try again."
-            );
+        } catch {
+            // The global toaster displays the request error.
         } finally {
             setLoading(false);
         }
@@ -190,6 +255,7 @@ export default function AuthGateway() {
 
     const handleResetPassword = async (event) => {
         event.preventDefault();
+
         setLoading(true);
         setError("");
 
@@ -200,38 +266,61 @@ export default function AuthGateway() {
         }
 
         if (!token) {
-            setError("The password reset link is missing its token.");
+            setError(
+                "The password reset link is missing its token."
+            );
             setLoading(false);
             return;
         }
 
         try {
-            await resetPassword({
-                token,
-                password: values.password,
-                confirmPassword: values.confirmPassword,
-            });
+            await runWithToast(
+                () =>
+                    resetPassword({
+                        token,
+                        password: values.password,
+                        confirmPassword: values.confirmPassword,
+                    }),
+                {
+                    loading: "Updating your password...",
+                    success: "Your password has been updated.",
+                    error: "Password reset failed. The link may have expired.",
+                }
+            );
 
             setNotice(
                 "Your password has been updated. You can now log in with your new password."
             );
+
             setMode("reset-success");
-        } catch (resetError) {
-            setError(
-                resetError.message ||
-                "Password reset failed. The link may have expired."
-            );
+        } catch {
+            // The global toaster displays the request error.
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <main className="auth-world">
+        <main
+            className={`auth-world ${
+                onClose ? "auth-world-overlay" : ""
+            }`}
+        >
             <div className="auth-ambient auth-ambient-one" />
             <div className="auth-ambient auth-ambient-two" />
 
             <section className="auth-panel">
+                {onClose && (
+                    <button
+                        className="auth-close-button"
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Close authentication"
+                    >
+                        ×
+                    </button>
+                )}
+
                 <div className="auth-brand">
                     <span className="auth-brand-mark">E</span>
                     <span>E-WORLD</span>
@@ -244,6 +333,7 @@ export default function AuthGateway() {
                 {mode === "login" && (
                     <>
                         <h1>Welcome back.</h1>
+
                         <p className="auth-description">
                             Enter your account and continue exploring your world.
                         </p>
@@ -274,7 +364,9 @@ export default function AuthGateway() {
                                 type="submit"
                                 disabled={loading}
                             >
-                                {loading ? "Signing in..." : "Enter E-WORLD"}
+                                {loading
+                                    ? "Signing in..."
+                                    : "Enter E-WORLD"}
                             </button>
                         </form>
 
@@ -288,6 +380,7 @@ export default function AuthGateway() {
 
                         <div className="auth-switch">
                             New to E-WORLD?
+
                             <button
                                 className="auth-text-button"
                                 onClick={() => changeMode("register")}
@@ -302,6 +395,7 @@ export default function AuthGateway() {
                 {mode === "register" && (
                     <>
                         <h1>Create your world.</h1>
+
                         <p className="auth-description">
                             Start with your identity. Your personal experience
                             comes next.
@@ -361,12 +455,15 @@ export default function AuthGateway() {
                                 type="submit"
                                 disabled={loading}
                             >
-                                {loading ? "Creating account..." : "Create account"}
+                                {loading
+                                    ? "Creating account..."
+                                    : "Create account"}
                             </button>
                         </form>
 
                         <div className="auth-switch">
                             Already have an account?
+
                             <button
                                 className="auth-text-button"
                                 onClick={() => changeMode("login")}
@@ -381,6 +478,7 @@ export default function AuthGateway() {
                 {mode === "forgot" && (
                     <>
                         <h1>Recover your account.</h1>
+
                         <p className="auth-description">
                             Enter your account email. If it exists, we'll send
                             instructions to reset your password.
@@ -402,7 +500,9 @@ export default function AuthGateway() {
                                 type="submit"
                                 disabled={loading}
                             >
-                                {loading ? "Sending..." : "Send recovery instructions"}
+                                {loading
+                                    ? "Sending..."
+                                    : "Send recovery instructions"}
                             </button>
                         </form>
 
@@ -419,6 +519,7 @@ export default function AuthGateway() {
                 {mode === "reset" && (
                     <>
                         <h1>Choose a new password.</h1>
+
                         <p className="auth-description">
                             Set a new password for your E-WORLD account.
                         </p>
@@ -449,7 +550,9 @@ export default function AuthGateway() {
                                 type="submit"
                                 disabled={loading}
                             >
-                                {loading ? "Updating..." : "Update password"}
+                                {loading
+                                    ? "Updating..."
+                                    : "Update password"}
                             </button>
                         </form>
                     </>
@@ -488,7 +591,10 @@ export default function AuthGateway() {
                 {mode === "registered" && (
                     <>
                         <h1>One more step.</h1>
-                        <p className="auth-description">{notice}</p>
+
+                        <p className="auth-description">
+                            {notice}
+                        </p>
 
                         <button
                             className="auth-submit"
@@ -503,7 +609,10 @@ export default function AuthGateway() {
                 {mode === "reset-success" && (
                     <>
                         <h1>Password updated.</h1>
-                        <p className="auth-description">{notice}</p>
+
+                        <p className="auth-description">
+                            {notice}
+                        </p>
 
                         <button
                             className="auth-submit"
@@ -516,13 +625,19 @@ export default function AuthGateway() {
                 )}
 
                 {error && mode !== "verify" && (
-                    <p className="auth-error auth-message" role="alert">
+                    <p
+                        className="auth-error auth-message"
+                        role="alert"
+                    >
                         {error}
                     </p>
                 )}
 
                 {notice && mode === "forgot" && (
-                    <p className="auth-message auth-success" role="status">
+                    <p
+                        className="auth-message auth-success"
+                        role="status"
+                    >
                         {notice}
                     </p>
                 )}

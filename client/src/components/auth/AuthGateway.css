@@ -245,3 +245,33 @@
         font-size: 13px;
     }
 }
+
+.auth-world-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    min-height: 100dvh;
+    overflow-y: auto;
+}
+
+.auth-panel {
+    position: relative;
+}
+
+.auth-close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.auth-close-button:hover {
+    background: rgba(255, 255, 255, 0.13);
+}

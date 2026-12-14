@@ -1,13 +1,13 @@
-
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+
 import {
     subscribe,
     getNotifications,
     toast,
 } from "./notificationStore.js";
-import "./GlobalToaster.css";
 
-import { createPortal } from "react-dom";
+import "./GlobalToaster.css";
 
 const notificationIcons = {
     success: "✓",
@@ -18,9 +18,7 @@ const notificationIcons = {
 };
 
 export default function GlobalToaster() {
-    const [notifications, setNotifications] = useState(
-        getNotifications
-    );
+    const [notifications, setNotifications] = useState(getNotifications);
 
     useEffect(() => {
         return subscribe(() => {
@@ -30,15 +28,12 @@ export default function GlobalToaster() {
 
     return createPortal(
         <div className="ew-toast-region" aria-label="Notifications">
-            <div
-            className="ew-toast-region"
-            aria-label="Notifications"
-        >
             {notifications.map((item) => (
                 <article
                     key={item.id}
-                    className={`ew-toast ew-toast-${item.type} ${item.exiting ? "ew-toast-exiting" : ""
-                        }`}
+                    className={`ew-toast ew-toast-${item.type} ${
+                        item.exiting ? "ew-toast-exiting" : ""
+                    }`}
                     role={item.type === "error" ? "alert" : "status"}
                     aria-live={item.type === "error" ? "assertive" : "polite"}
                 >
@@ -59,9 +54,7 @@ export default function GlobalToaster() {
                             </strong>
                         )}
 
-                        <p className="ew-toast-message">
-                            {item.message}
-                        </p>
+                        <p className="ew-toast-message">{item.message}</p>
 
                         {item.action && (
                             <button
@@ -100,7 +93,6 @@ export default function GlobalToaster() {
                     )}
                 </article>
             ))}
-        </div>
         </div>,
         document.body
     );

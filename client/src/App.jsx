@@ -11,7 +11,7 @@ import WorldNavigation from "./components/WorldNavigation.jsx";
 import CosmicThemePicker from "./components/CosmicThemePicker.jsx";
 import WorldIcon from "./components/WorldIcon.jsx";
 
-import GlobalToaster from "./components/notifications/GlobalToaster.jsx";
+import AuthEntryActions from "./components/auth/AuthEntryActions.jsx";
 import { useAuth } from "./context/useAuth.js";
 import AuthGateway from "./components/auth/AuthGateway.jsx";
 //import { toast } from "./components/notifications/notificationStore.js";
@@ -381,6 +381,13 @@ const {
 } = useAuth();
   const [activeDistrict, setActiveDistrict] = useState(getInitialDistrict);
 
+  const [authMode, setAuthMode] = useState(null);
+
+const isAuthLink = [
+    "/verify-email",
+    "/reset-password",
+].includes(window.location.pathname);
+
   const [search, setSearch] = useState("");
   const [selectedCard, setSelectedCard] = useState(null);
   const [showAllDistricts, setShowAllDistricts] = useState(false);
@@ -523,15 +530,20 @@ const {
     );
 };
 
-if (!isAuthenticated) {
-    return (
-        <>
-            <AuthGateway />
-            <GlobalToaster />
-        </>
-    );
+if (isAuthLink) {
+    return <AuthGateway />;
 }
 
+if (status === "loading") {
+    return (
+        <main className="world">
+            <div className="welcome-section">
+                <h1>Entering E-WORLD...</h1>
+                <p>Restoring your account and personal world.</p>
+            </div>
+        </main>
+    );
+}
   return (
     <main className="world">
       <div className="ambient ambient-one" />
@@ -748,7 +760,6 @@ if (!isAuthenticated) {
           </footer>
         </>
       </WorldNavigation>
-      <GlobalToaster />
 
       {/* INFORMATION MODAL */}
       {selectedCard && (
@@ -807,6 +818,21 @@ if (!isAuthenticated) {
           </section>
         </div>
       )}
+
+      {!isAuthenticated && (
+    <AuthEntryActions
+        onSignIn={() => setAuthMode("login")}
+        onSignUp={() => setAuthMode("register")}
+    />
+)}
+
+{authMode && (
+    <AuthGateway
+        key={authMode}
+        initialMode={authMode}
+        onClose={() => setAuthMode(null)}
+    />
+)}
     </main>
   );
 }
