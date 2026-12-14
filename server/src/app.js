@@ -14,6 +14,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import developmentMailboxRoutes from "./routes/development-mailbox.routes.js";
+import profileRoutes from "./routes/profile.routes.js";
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/profile", profileRoutes);
 
 if (!config.isProduction) {
     app.use("/api/dev/mailbox", developmentMailboxRoutes);

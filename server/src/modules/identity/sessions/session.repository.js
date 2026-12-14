@@ -11,6 +11,19 @@ export function findSessionByTokenHash(tokenHash) {
     });
 }
 
+export function findActiveSessionByIdAndUserId(
+    sessionId,
+    userId,
+    now = new Date()
+) {
+    return Session.findOne({
+        _id: sessionId,
+        userId,
+        revokedAt: null,
+        expiresAt: { $gt: now },
+    });
+}
+
 export function rotateSession({
     sessionId,
     tokenHash,
