@@ -1,3 +1,4 @@
+
 import AppError from "../../../utils/AppError.js";
 
 import { findUserById } from "../users/user.repository.js";
@@ -35,5 +36,13 @@ export async function refreshUserSession(refreshToken) {
     return {
         accessToken,
         refreshToken: replacement.refreshToken,
+        user: {
+            id: user._id.toString(),
+            email: user.email,
+            username: user.username,
+            displayName: user.displayName,
+            accountType: user.accountType,
+            status: user.status,
+        },
     };
 }

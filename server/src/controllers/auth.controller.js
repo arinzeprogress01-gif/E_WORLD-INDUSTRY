@@ -112,6 +112,7 @@ export async function login(req, res) {
     });
 }
 
+
 export async function refresh(req, res) {
     const refreshToken = getRefreshCookie(req);
 
@@ -137,10 +138,12 @@ export async function refresh(req, res) {
         data: {
             accessToken: result.accessToken,
             tokenType: "Bearer",
+            user: result.user,
         },
         requestId: req.requestId,
     });
 }
+
 
 export async function logout(req, res) {
     const refreshToken = getRefreshCookie(req);

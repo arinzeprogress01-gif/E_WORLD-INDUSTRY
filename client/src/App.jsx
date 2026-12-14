@@ -12,7 +12,8 @@ import CosmicThemePicker from "./components/CosmicThemePicker.jsx";
 import WorldIcon from "./components/WorldIcon.jsx";
 
 import GlobalToaster from "./components/notifications/GlobalToaster.jsx";
-
+import { useAuth } from "./context/useAuth.js";
+import AuthGateway from "./components/auth/AuthGateway.jsx";
 //import { toast } from "./components/notifications/notificationStore.js";
 
 const districts = [
@@ -78,14 +79,6 @@ const perspectives = [
   "districts.discover.description",
 ];
 
-function loadSavedProfile() {
-  try {
-    const saved = localStorage.getItem("eworld-profile");
-    return saved ? JSON.parse(saved) : null;
-  } catch {
-    return null;
-  }
-}
 
 function asArray(value) {
   if (Array.isArray(value)) return value;
@@ -379,7 +372,13 @@ function LivingSpace({ onOpenSpace }) {
 function App() {
   const { t } = useTranslation();
 
-  const [profile] = useState(loadSavedProfile);
+const {
+    user,
+    profile,
+    status,
+    isAuthenticated,
+    //logout
+} = useAuth();
   const [activeDistrict, setActiveDistrict] = useState(getInitialDistrict);
 
   const [search, setSearch] = useState("");
@@ -492,25 +491,46 @@ function App() {
         </button>
 
         <button
-          className="profile-button"
-          aria-label={t("common.yourWorld")}
-          onClick={() =>
-            setSelectedCard({
-              titleKey: "common.yourWorld",
-              description: profile
-                ? `${profile.ageGroup || ""} ${profile.experienceStyle || ""
-                  }`.trim() || t("home.description")
-                : t("home.description"),
-              actionKey: "common.continue",
-            })
-          }
-          type="button"
-        >
-          {profile?.name?.[0] || "H"}
-        </button>
+    className="profile-button"
+    aria-label={user?.displayName || t("common.yourWorld")}
+    onClick={() =>
+        setSelectedCard({
+            title: user?.displayName || t("common.yourWorld"),
+            description: [
+                user?.email,
+                user?.username ? `@${user.username}` : null,
+                profile?.experienceStyle,
+            ].filter(Boolean).join(" · ") || t("home.description"),
+            action: isAuthenticated ? "Account connected" : "Preview mode",
+        })
+    }
+    type="button"
+>
+    {user?.displayName?.[0]?.toUpperCase() || "H"}
+</button>
       </div>
     </>
   );
+
+  if (status === "loading") {
+    return (
+        <main className="world">
+            <div className="welcome-section">
+                <h1>Entering E-WORLD...</h1>
+                <p>Restoring your account and personal world.</p>
+            </div>
+        </main>
+    );
+};
+
+if (!isAuthenticated) {
+    return (
+        <>
+            <AuthGateway />
+            <GlobalToaster />
+        </>
+    );
+}
 
   return (
     <main className="world">
