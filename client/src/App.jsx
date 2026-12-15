@@ -376,8 +376,10 @@ const {
     user,
     profile,
     status,
+    authError,
     isAuthenticated,
-    //logout
+    refreshProfile,
+    logout,
 } = useAuth();
   const [activeDistrict, setActiveDistrict] = useState(getInitialDistrict);
 
@@ -519,27 +521,51 @@ const isAuthLink = [
     </>
   );
 
+    if (isAuthLink) {
+    return <AuthGateway />;
+  }
+
   if (status === "loading") {
     return (
-        <main className="world">
-            <div className="welcome-section">
-                <h1>Entering E-WORLD...</h1>
-                <p>Restoring your account and personal world.</p>
-            </div>
-        </main>
+      <main className="world">
+        <div className="welcome-section">
+          <h1>Entering E-WORLD...</h1>
+          <p>Restoring your account and personal world.</p>
+        </div>
+      </main>
     );
-};
-
-if (isAuthLink) {
-    return <AuthGateway />;
-}
-
-if (status === "loading") {
+  }
+  if (status === "profile_error") {
     return (
         <main className="world">
             <div className="welcome-section">
-                <h1>Entering E-WORLD...</h1>
-                <p>Restoring your account and personal world.</p>
+                <h1>Your world is almost ready.</h1>
+
+                <p>
+                    Your account is connected, but we couldn't
+                    load your profile. Please try again.
+                </p>
+
+                {authError && (
+                    <p role="alert">
+                        {authError.message ||
+                            "Your profile could not be loaded."}
+                    </p>
+                )}
+
+                <button
+                    type="button"
+                    onClick={() => refreshProfile().catch(() => {})}
+                >
+                    Retry profile loading
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => logout().catch(() => {})}
+                >
+                    Sign out
+                </button>
             </div>
         </main>
     );

@@ -161,30 +161,32 @@ export default function AuthGateway({ initialMode, onClose }) {
     }, [mode, token]);
 
     const handleLogin = async (event) => {
-        event.preventDefault();
+    event.preventDefault();
 
-        setLoading(true);
-        setError("");
+    setLoading(true);
+    setError("");
 
-        try {
-            await runWithToast(
-                () =>
-                    login({
-                        email: values.email,
-                        password: values.password,
-                    }),
-                {
-                    loading: "Signing you into E-WORLD...",
-                    success: "Welcome back to E-WORLD.",
-                    error: "Login failed. Please try again.",
-                }
-            );
-        } catch {
-            // The global toaster displays the request error.
-        } finally {
-            setLoading(false);
-        }
-    };
+    try {
+        await runWithToast(
+            () =>
+                login({
+                    email: values.email,
+                    password: values.password,
+                }),
+            {
+                loading: "Signing you into E-WORLD...",
+                success: "Welcome back to E-WORLD.",
+                error: "Login failed. Please try again.",
+            }
+        );
+
+        onClose?.();
+    } catch {
+        // The global toaster displays the request error.
+    } finally {
+        setLoading(false);
+    }
+};
 
     const handleRegister = async (event) => {
         event.preventDefault();

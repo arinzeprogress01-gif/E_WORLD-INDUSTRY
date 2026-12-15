@@ -62,18 +62,21 @@ export function AuthProvider({ children }) {
 
                 setAccessToken(session.accessToken);
                 setUser(session.user);
-                setStatus("authenticated");
 
                 try {
                     const restoredProfile = await getMyProfile();
 
-                    if (mounted) {
-                        setProfile(restoredProfile);
-                    }
+                    if (!mounted) return;
+
+                    setProfile(restoredProfile);
+                    setAuthError(null);
+                    setStatus("authenticated");
                 } catch (error) {
-                    if (mounted) {
-                        setAuthError(error);
-                    }
+                    if (!mounted) return;
+
+                    setProfile(null);
+                    setAuthError(error);
+                    setStatus("profile_error");
                 }
             } catch {
                 if (!mounted) return;
@@ -81,6 +84,7 @@ export function AuthProvider({ children }) {
                 clearAccessToken();
                 setUser(null);
                 setProfile(null);
+                setAuthError(null);
                 setStatus("unauthenticated");
             }
         }
@@ -105,15 +109,22 @@ export function AuthProvider({ children }) {
         setAccessToken(session.accessToken);
         setUser(session.user);
         setProfile(null);
-        setStatus("authenticated");
 
         try {
-            await loadProfile();
-        } catch (error) {
-            setAuthError(error);
-        }
+            const loadedProfile = await loadProfile();
 
-        return session.user;
+            setProfile(loadedProfile);
+            setAuthError(null);
+            setStatus("authenticated");
+
+            return session.user;
+        } catch (error) {
+            setProfile(null);
+            setAuthError(error);
+            setStatus("profile_error");
+
+            throw error;
+        }
     }, [loadProfile]);
 
     const logout = useCallback(async () => {
@@ -130,7 +141,23 @@ export function AuthProvider({ children }) {
     }, []);
 
     const refreshProfile = useCallback(async () => {
-        return loadProfile();
+        setStatus("loading");
+        setAuthError(null);
+
+        try {
+            const refreshedProfile = await loadProfile();
+
+            setAuthError(null);
+            setStatus("authenticated");
+
+            return refreshedProfile;
+        } catch (error) {
+            setProfile(null);
+            setAuthError(error);
+            setStatus("profile_error");
+
+            throw error;
+        }
     }, [loadProfile]);
 
     const updateProfile = useCallback(async (input) => {
