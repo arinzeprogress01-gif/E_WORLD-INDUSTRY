@@ -1,0 +1,184 @@
+
+> e-world-server@1.0.0 test
+> node --test
+
+◇ injected env (13) from .env
+{"timestamp":"2026-12-15T06:19:08.515Z","level":"info","message":"HTTP request completed","requestId":"edaeee6b-7a01-475f-b273-eedb7a43ceff","method":"GET","path":"/","statusCode":200,"durationMs":54.21}
+▶ E-WORLD API
+  ✔ GET / returns API information (144.7876ms)
+{"timestamp":"2026-12-15T06:19:08.599Z","level":"info","message":"HTTP request completed","requestId":"4cf927b4-7613-4ba7-ac71-6db58d8e4101","method":"GET","path":"/api/health","statusCode":200,"durationMs":2.43}
+  ✔ GET /api/health returns healthy status (60.8455ms)
+{"timestamp":"2026-12-15T06:19:08.611Z","level":"info","message":"HTTP request completed","requestId":"ad823736-cc03-4f80-b262-22535c6a3af5","method":"GET","path":"/api/health/ready","statusCode":503,"durationMs":2.02}
+  ✔ GET /api/health/ready reports database readiness (11.9947ms)
+{"timestamp":"2026-12-15T06:19:08.631Z","level":"info","message":"HTTP request completed","requestId":"3efc6612-78e4-4aef-bb52-57934cb04e6d","method":"GET","path":"/api/does-not-exist","statusCode":404,"durationMs":7.7}
+  ✔ Unknown routes return structured 404 errors (20.8353ms)
+{"timestamp":"2026-12-15T06:19:08.660Z","level":"info","message":"HTTP request completed","requestId":"58d95e38-f2e5-4c5d-8664-573fb0f4a428","method":"GET","path":"/","statusCode":200,"durationMs":2}
+{"timestamp":"2026-12-15T06:19:08.668Z","level":"info","message":"HTTP request completed","requestId":"7fb5a466-0a3d-4a16-9f45-ff56648ab929","method":"GET","path":"/","statusCode":200,"durationMs":1.21}
+  ✔ Every request receives a unique request ID (39.9206ms)
+✔ E-WORLD API (285.684ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:14.405Z","level":"info","message":"HTTP request completed","requestId":"9983c24d-29ca-4faf-849f-7cea666cd62c","method":"POST","path":"/api/auth/verify-email","statusCode":200,"durationMs":418.62}
+▶ Email verification integration
+  ✔ verifies email and activates a pending account (1221.3946ms)
+{"timestamp":"2026-12-15T06:19:15.375Z","level":"info","message":"HTTP request completed","requestId":"b38de24e-a525-435c-bb48-d7bafb6018ea","method":"POST","path":"/api/auth/verify-email","statusCode":200,"durationMs":320.92}
+{"timestamp":"2026-12-15T06:19:15.541Z","level":"info","message":"HTTP request completed","requestId":"3806603a-5f33-4cce-a3d3-e516533276a4","method":"POST","path":"/api/auth/verify-email","statusCode":400,"durationMs":155.77}
+  ✔ rejects a verification token that has already been used (967.8817ms)
+{"timestamp":"2026-12-15T06:19:16.419Z","level":"info","message":"HTTP request completed","requestId":"7d94aa99-4e23-40ea-9400-fa13f5dd032d","method":"POST","path":"/api/auth/verify-email","statusCode":400,"durationMs":166.01}
+  ✔ rejects an expired verification token (1028.1038ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Email verification integration (7749.6265ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:16.856Z","level":"info","message":"HTTP request completed","requestId":"78cae9d4-9ba3-4e47-99da-72a6cb10b488","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1389.99}
+▶ Login authentication integration
+  ✔ logs in an active verified user (1807.2155ms)
+{"timestamp":"2026-12-15T06:19:18.087Z","level":"info","message":"HTTP request completed","requestId":"a7ef7240-1127-4364-afe8-96fd6c5dc450","method":"POST","path":"/api/auth/login","statusCode":401,"durationMs":851.89}
+  ✔ rejects an incorrect password (863.4888ms)
+{"timestamp":"2026-12-15T06:19:18.267Z","level":"info","message":"HTTP request completed","requestId":"80d39bc6-6029-4bc2-a99e-babbf4584b9a","method":"POST","path":"/api/auth/login","statusCode":401,"durationMs":167.93}
+  ✔ rejects an unknown email (179.0695ms)
+{"timestamp":"2026-12-15T06:19:19.139Z","level":"info","message":"HTTP request completed","requestId":"c0dd5d77-8ca0-452c-905c-257e74ec9b72","method":"POST","path":"/api/auth/login","statusCode":403,"durationMs":863.14}
+  ✔ rejects a pending account (873.3969ms)
+{"timestamp":"2026-12-15T06:19:19.981Z","level":"info","message":"HTTP request completed","requestId":"042f1603-58cd-4297-9d0e-d31e94fceb3f","method":"POST","path":"/api/auth/login","statusCode":403,"durationMs":829.06}
+  ✔ rejects an account without verified email (841.7855ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Login authentication integration (11267.5358ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:22.639Z","level":"info","message":"HTTP request completed","requestId":"ddfc6a75-4f3c-48b8-bd93-f0d8dc280fa1","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1252.77}
+{"timestamp":"2026-12-15T06:19:22.999Z","level":"info","message":"HTTP request completed","requestId":"d7c98e23-26dd-49ce-bfa8-c7cc2dd5ce33","method":"POST","path":"/api/auth/logout","statusCode":200,"durationMs":343.48}
+{"timestamp":"2026-12-15T06:19:23.391Z","level":"info","message":"HTTP request completed","requestId":"db632bca-3cb6-4237-a40b-7952a6353cc2","method":"POST","path":"/api/auth/refresh","statusCode":401,"durationMs":154.66}
+▶ Logout authentication integration
+  ✔ logs out and revokes the current session (2040.246ms)
+{"timestamp":"2026-12-15T06:19:23.426Z","level":"info","message":"HTTP request completed","requestId":"3f7feea5-298a-41ae-abe1-f9d57c4b0b3c","method":"POST","path":"/api/auth/logout","statusCode":200,"durationMs":14.27}
+  ✔ logs out successfully without a refresh cookie (32.626ms)
+{"timestamp":"2026-12-15T06:19:25.282Z","level":"info","message":"HTTP request completed","requestId":"ae1bfade-f0e2-4bdf-99b1-69c8fd0d711b","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1843.39}
+{"timestamp":"2026-12-15T06:19:25.294Z","level":"info","message":"HTTP request completed","requestId":"ea049552-63ba-4cfa-b772-0bccc8b6ca59","method":"POST","path":"/api/auth/logout","statusCode":403,"durationMs":1.9}
+  ✔ rejects logout from an untrusted origin (2399.3353ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Logout authentication integration (10171.0838ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:27.238Z","level":"info","message":"HTTP request completed","requestId":"a6cc7d47-f6c4-44b0-8b60-1a1fa0ed7f63","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":222.71}
+{"timestamp":"2026-12-15T06:19:27.404Z","level":"info","message":"HTTP request completed","requestId":"75cc6357-aa4e-438f-92b4-ed9118a1b44d","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":149.75}
+{"timestamp":"2026-12-15T06:19:27.568Z","level":"info","message":"HTTP request completed","requestId":"37601944-04a2-4687-b3e8-48d2bfbb9788","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":156.28}
+▶ Password recovery integration
+  ✔ returns the same generic response for unknown and ineligible accounts (991.3556ms)
+{"timestamp":"2026-12-15T06:19:28.218Z","level":"info","message":"HTTP request completed","requestId":"718e46e6-4c45-40f5-bbc9-fd39cea0dc48","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":486.18}
+  ✔ sends a password reset email containing a valid token (802.2065ms)
+{"timestamp":"2026-12-15T06:19:29.057Z","level":"info","message":"HTTP request completed","requestId":"da69ed5c-7de5-43c6-af85-5d1947f165a3","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":526.01}
+{"timestamp":"2026-12-15T06:19:30.367Z","level":"info","message":"HTTP request completed","requestId":"e638c34f-8cdf-4cf8-9f59-379083d0c906","method":"POST","path":"/api/auth/reset-password","statusCode":200,"durationMs":1301.65}
+{"timestamp":"2026-12-15T06:19:32.774Z","level":"info","message":"HTTP request completed","requestId":"1a15c6b7-63d3-4a64-8f4a-b131bfe6750e","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1079.96}
+{"timestamp":"2026-12-15T06:19:33.581Z","level":"info","message":"HTTP request completed","requestId":"225372e8-c57a-47a4-b544-3e3229ed5880","method":"POST","path":"/api/auth/login","statusCode":401,"durationMs":796.46}
+  ✔ resets the password and allows login with the new password (5207.2337ms)
+{"timestamp":"2026-12-15T06:19:34.314Z","level":"info","message":"HTTP request completed","requestId":"3a5b3625-fe8d-4004-98ab-53f6fdb3e061","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":564.11}
+{"timestamp":"2026-12-15T06:19:35.501Z","level":"info","message":"HTTP request completed","requestId":"81e123b3-af4f-4c10-b559-0f3bd3447be3","method":"POST","path":"/api/auth/reset-password","statusCode":200,"durationMs":1178.47}
+{"timestamp":"2026-12-15T06:19:35.660Z","level":"info","message":"HTTP request completed","requestId":"b9eab5c6-1228-4c44-b759-04651b04ae38","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":152.04}
+  ✔ rejects a previously consumed reset token (2077.9237ms)
+{"timestamp":"2026-12-15T06:19:36.295Z","level":"info","message":"HTTP request completed","requestId":"59f3df8f-61d2-4213-bc84-b3f65f5fdaa1","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":471.43}
+{"timestamp":"2026-12-15T06:19:36.613Z","level":"info","message":"HTTP request completed","requestId":"4156fed8-461f-4639-a567-e8bbb77c655c","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":145.92}
+  ✔ rejects an expired reset token (1838.0638ms)
+{"timestamp":"2026-12-15T06:19:38.720Z","level":"info","message":"HTTP request completed","requestId":"3f51aca9-32c9-436e-9519-9ebc69278e66","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1054.73}
+{"timestamp":"2026-12-15T06:19:39.993Z","level":"info","message":"HTTP request completed","requestId":"24848366-a9a3-43e0-addb-474adfad263e","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1259.66}
+{"timestamp":"2026-12-15T06:19:40.610Z","level":"info","message":"HTTP request completed","requestId":"f7ce25ac-7844-4c53-b7dc-fe1e36ce2bac","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":612.06}
+{"timestamp":"2026-12-15T06:19:41.650Z","level":"info","message":"HTTP request completed","requestId":"f109e4e5-ca63-4624-a79c-cd8ade1d46c0","method":"POST","path":"/api/auth/reset-password","statusCode":200,"durationMs":1033.68}
+{"timestamp":"2026-12-15T06:19:41.959Z","level":"info","message":"HTTP request completed","requestId":"566fdf95-8ee8-4275-a357-203389d66c45","method":"POST","path":"/api/auth/refresh","statusCode":401,"durationMs":148.44}
+{"timestamp":"2026-12-15T06:19:42.117Z","level":"info","message":"HTTP request completed","requestId":"3d8992e4-9b8c-4bfc-aae3-23367e17061e","method":"POST","path":"/api/auth/refresh","statusCode":401,"durationMs":151.79}
+  ✔ revokes all existing sessions and clears the refresh cookie (4618.8212ms)
+{"timestamp":"2026-12-15T06:19:42.757Z","level":"info","message":"HTTP request completed","requestId":"4481ba6a-1343-4f91-bf3d-1fb52d91d457","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":480.52}
+{"timestamp":"2026-12-15T06:19:42.766Z","level":"info","message":"HTTP request completed","requestId":"4cc36ae8-874c-4783-b0e0-3ee71bfa83da","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":2.34}
+  ✔ rejects mismatched password confirmation (1432.3729ms)
+{"timestamp":"2026-12-15T06:19:43.709Z","level":"info","message":"HTTP request completed","requestId":"89f66ae3-fda3-404d-b24f-6d8ecc2ea894","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":148.32}
+{"timestamp":"2026-12-15T06:19:43.863Z","level":"info","message":"HTTP request completed","requestId":"63e4f854-9857-4399-99ba-86f8a5103715","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":148.67}
+{"timestamp":"2026-12-15T06:19:44.015Z","level":"info","message":"HTTP request completed","requestId":"33db1dee-79a0-4b6a-92c3-b17a5c57ca13","method":"POST","path":"/api/auth/forgot-password","statusCode":200,"durationMs":145.78}
+{"timestamp":"2026-12-15T06:19:44.022Z","level":"info","message":"HTTP request completed","requestId":"214390f6-811d-4707-90ea-36fdb3cc981e","method":"POST","path":"/api/auth/forgot-password","statusCode":429,"durationMs":2.02}
+  ✔ rate limits repeated password recovery requests (473.3312ms)
+{"timestamp":"2026-12-15T06:19:44.198Z","level":"info","message":"HTTP request completed","requestId":"d469ddb0-6af4-408b-9382-06c645ca4be0","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":165.36}
+{"timestamp":"2026-12-15T06:19:44.367Z","level":"info","message":"HTTP request completed","requestId":"92fbef60-35b6-4d14-817c-111de658e37e","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":159.41}
+{"timestamp":"2026-12-15T06:19:44.528Z","level":"info","message":"HTTP request completed","requestId":"2a2b81bf-99cd-4a42-b4bb-426e48a338ba","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":154.04}
+{"timestamp":"2026-12-15T06:19:44.679Z","level":"info","message":"HTTP request completed","requestId":"e1d22317-a6bc-46e1-9a69-f0c6d58a8971","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":146.21}
+{"timestamp":"2026-12-15T06:19:44.837Z","level":"info","message":"HTTP request completed","requestId":"9113402b-9fd0-437f-9118-e83903c88a54","method":"POST","path":"/api/auth/reset-password","statusCode":400,"durationMs":152.1}
+{"timestamp":"2026-12-15T06:19:44.844Z","level":"info","message":"HTTP request completed","requestId":"d4dbad88-a532-4754-a63a-ac4e7c956407","method":"POST","path":"/api/auth/reset-password","statusCode":429,"durationMs":1.23}
+  ✔ rate limits repeated password reset attempts (819.3778ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Password recovery integration (24504.3794ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:31.231Z","level":"info","message":"HTTP request completed","requestId":"aad0029a-fe0a-4396-a3fa-d8529bb9aa90","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1329.64}
+{"timestamp":"2026-12-15T06:19:31.915Z","level":"info","message":"HTTP request completed","requestId":"1ea1f66b-1fb5-4f20-ba3a-242c8cd1c059","method":"POST","path":"/api/auth/refresh","statusCode":200,"durationMs":670.28}
+▶ Refresh authentication integration
+  ✔ refreshes access token and rotates refresh cookie (2238.4703ms)
+{"timestamp":"2026-12-15T06:19:32.118Z","level":"info","message":"HTTP request completed","requestId":"b3d3a44f-1869-4c78-8ca6-f7c36d325946","method":"POST","path":"/api/auth/refresh","statusCode":401,"durationMs":3.86}
+  ✔ rejects refresh without a cookie (14.0435ms)
+{"timestamp":"2026-12-15T06:19:33.153Z","level":"info","message":"HTTP request completed","requestId":"11d65413-ab40-442b-b080-4485ad3e2548","method":"POST","path":"/api/auth/login","statusCode":200,"durationMs":1025.2}
+{"timestamp":"2026-12-15T06:19:33.167Z","level":"info","message":"HTTP request completed","requestId":"2efea89c-75e0-41d1-9141-9bae4040b1a4","method":"POST","path":"/api/auth/refresh","statusCode":403,"durationMs":2.8}
+  ✔ rejects refresh from an untrusted origin (1051.0835ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Refresh authentication integration (8585.6077ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:36.649Z","level":"info","message":"HTTP request completed","requestId":"c11a3510-976a-463f-b331-6e7a09b04d16","method":"POST","path":"/api/auth/register","statusCode":201,"durationMs":1808.78}
+▶ Registration database integration
+  ✔ Creates a personal account with pending status (1900.2079ms)
+{"timestamp":"2026-12-15T06:19:38.333Z","level":"info","message":"HTTP request completed","requestId":"232e2d72-1a29-445a-8b8f-f867c24a2023","method":"POST","path":"/api/auth/register","statusCode":201,"durationMs":1665.45}
+  ✔ Creates an organization account (1676.4902ms)
+{"timestamp":"2026-12-15T06:19:40.264Z","level":"info","message":"HTTP request completed","requestId":"524d9e7f-e3ca-4bbe-837f-b4292fe2b1ab","method":"POST","path":"/api/auth/register","statusCode":201,"durationMs":1921.23}
+  ✔ Stores a password hash instead of the original password (2683.4769ms)
+{"timestamp":"2026-12-15T06:19:42.689Z","level":"info","message":"HTTP request completed","requestId":"1e87b8e3-b4ea-4679-8bf8-c488b2c96231","method":"POST","path":"/api/auth/register","statusCode":201,"durationMs":1661.89}
+{"timestamp":"2026-12-15T06:19:42.850Z","level":"info","message":"HTTP request completed","requestId":"0b9e4642-07b6-4f49-a011-204c6b5dc61b","method":"POST","path":"/api/auth/register","statusCode":409,"durationMs":152.9}
+  ✔ Rejects an email address already registered (1832.4934ms)
+{"timestamp":"2026-12-15T06:19:44.377Z","level":"info","message":"HTTP request completed","requestId":"d9ac793d-3283-4750-a7c0-28b37848457f","method":"POST","path":"/api/auth/register","statusCode":201,"durationMs":1517.4}
+{"timestamp":"2026-12-15T06:19:44.686Z","level":"info","message":"HTTP request completed","requestId":"051eaf16-3131-478e-a09f-85bff9e850f9","method":"POST","path":"/api/auth/register","statusCode":409,"durationMs":300.07}
+  ✔ Rejects a username already registered (1835.6312ms)
+{"timestamp":"2026-12-15T06:19:46.589Z","level":"info","message":"HTTP request completed","requestId":"ebf5c5f0-f78a-4638-bd44-83df059916c7","method":"POST","path":"/api/auth/register","statusCode":201,"durationMs":1894.38}
+  ✔ Normalizes email and username before saving (1902.7139ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Registration database integration (16269.4364ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+{"timestamp":"2026-12-15T06:19:42.509Z","level":"info","message":"HTTP request completed","requestId":"9fa1a97f-ccd4-43c7-9466-1338cb803812","method":"POST","path":"/api/auth/resend-verification","statusCode":200,"durationMs":595.83}
+{"timestamp":"2026-12-15T06:19:42.675Z","level":"info","message":"HTTP request completed","requestId":"68c0aab6-5269-4013-a079-ea2849f518e0","method":"POST","path":"/api/auth/verify-email","statusCode":400,"durationMs":150.78}
+{"timestamp":"2026-12-15T06:19:42.990Z","level":"info","message":"HTTP request completed","requestId":"2c7385a7-d700-458c-8070-2b7b4ec0d490","method":"POST","path":"/api/auth/verify-email","statusCode":200,"durationMs":306.93}
+▶ Resend verification integration
+  ✔ resends verification and invalidates the previous token (1606.6871ms)
+{"timestamp":"2026-12-15T06:19:43.154Z","level":"info","message":"HTTP request completed","requestId":"a43153cc-c5e7-4455-abcc-313ba202b284","method":"POST","path":"/api/auth/resend-verification","statusCode":200,"durationMs":152.71}
+  ✔ returns the generic response for an unknown email (161.8933ms)
+{"timestamp":"2026-12-15T06:19:43.456Z","level":"info","message":"HTTP request completed","requestId":"41c208c9-13f2-4e88-8e94-ad1ac8c8786f","method":"POST","path":"/api/auth/resend-verification","statusCode":200,"durationMs":144.98}
+  ✔ does not send another email for an already verified account (302.1018ms)
+{"timestamp":"2026-12-15T06:19:43.467Z","level":"info","message":"HTTP request completed","requestId":"dbfab962-8f6c-4025-80c2-ee41dbc32331","method":"POST","path":"/api/auth/resend-verification","statusCode":400,"durationMs":3.08}
+  ✔ rejects an invalid email address (11.405ms)
+{"timestamp":"2026-12-15T06:19:43.647Z","level":"info","message":"HTTP request completed","requestId":"f68a58dc-d94b-4df2-9c8d-bb1d7a5cd8a0","method":"POST","path":"/api/auth/resend-verification","statusCode":200,"durationMs":170.98}
+{"timestamp":"2026-12-15T06:19:43.801Z","level":"info","message":"HTTP request completed","requestId":"51544543-9e7e-4591-aa88-12a2255a726b","method":"POST","path":"/api/auth/resend-verification","statusCode":200,"durationMs":147.45}
+{"timestamp":"2026-12-15T06:19:43.955Z","level":"info","message":"HTTP request completed","requestId":"3def75f1-0a18-4c0d-ba90-da9e74e8785d","method":"POST","path":"/api/auth/resend-verification","statusCode":200,"durationMs":147.12}
+{"timestamp":"2026-12-15T06:19:43.964Z","level":"info","message":"HTTP request completed","requestId":"9487f148-112d-4788-8f8b-009750dcb36f","method":"POST","path":"/api/auth/resend-verification","statusCode":429,"durationMs":2.16}
+  ✔ limits excessive resend requests (495.9809ms)
+MongoDB connection lost
+Test database disconnected.
+✔ Resend verification integration (6672.2963ms)
+◇ injected env (13) from .env
+{"timestamp":"2026-12-15T06:19:49.188Z","level":"info","message":"HTTP request completed","requestId":"20d085b8-f155-45c1-b8e9-cdb4825cd51b","method":"POST","path":"/api/auth/register","statusCode":400,"durationMs":180.73}
+▶ Authentication registration endpoint
+  ✔ Rejects registration with missing fields (281.7431ms)
+{"timestamp":"2026-12-15T06:19:49.275Z","level":"info","message":"HTTP request completed","requestId":"b052db8e-8712-4eec-af98-37591981f030","method":"POST","path":"/api/auth/register","statusCode":400,"durationMs":3.87}
+  ✔ Rejects registration with mismatched passwords (53.1968ms)
+{"timestamp":"2026-12-15T06:19:49.302Z","level":"info","message":"HTTP request completed","requestId":"df614f04-4ef3-4bfa-991e-f3309278e676","method":"POST","path":"/api/auth/register","statusCode":400,"durationMs":8.69}
+  ✔ Rejects registration with an invalid username (32.0712ms)
+{"timestamp":"2026-12-15T06:19:49.378Z","level":"info","message":"HTTP request completed","requestId":"9f2bfb84-76cd-4d5e-8de9-e6980e455eed","method":"POST","path":"/api/auth/register","statusCode":400,"durationMs":2.81}
+  ✔ Rejects registration with an invalid account type (75.016ms)
+✔ Authentication registration endpoint (447.0591ms)
+◇ injected env (13) from .env
+Test database connected: GreenGigAfrica
+▶ Access-token authentication middleware integration
+  ✔ rejects a request without an access token (57.7899ms)
+  ✔ rejects a malformed access token (43.0656ms)
+  ✔ rejects an expired access token (428.2734ms)
+  ✔ accepts a valid token with an active session (723.3671ms)
+  ✔ rejects a token belonging to a revoked session (927.8643ms)
+  ✔ rejects a token belonging to an expired session (661.4967ms)
+  ✔ rejects a token paired with another user's session (989.9967ms)

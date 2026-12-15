@@ -59,7 +59,7 @@ function createTestApp() {
 async function createTestUser(label, options = {}) {
     const user = await User.create({
         email: `${label}.${runId}@example.com`,
-        username: `ew_${runId}_${label}`,
+        username: `ew_${runId}_${label.slice(0, 12)}`,
         displayName: "Authentication Middleware Test",
         passwordHash: "test-password-hash",
         accountType: options.accountType ?? "personal",

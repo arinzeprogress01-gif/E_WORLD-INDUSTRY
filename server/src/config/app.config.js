@@ -1,6 +1,8 @@
 
 import { environment } from "./environment.js";
 
+const isTest = environment.NODE_ENV === "test";
+
 export const config = {
     port: environment.PORT,
     nodeEnv: environment.NODE_ENV,
@@ -25,12 +27,19 @@ export const config = {
 
     refreshTokenTtlDays: environment.REFRESH_TOKEN_TTL_DAYS,
 
-    emailProvider:
-        environment.EMAIL_PROVIDER ??
-        (environment.NODE_ENV === "production"
-            ? "resend"
-            : "development-mailbox"),
+    emailProvider: isTest
+        ? "development-mailbox"
+        : environment.EMAIL_PROVIDER ??
+          (environment.NODE_ENV === "production"
+              ? "mailtrap"
+              : "development-mailbox"),
 
     resendApiKey: environment.RESEND_API_KEY,
+
+    mailtrapHost: environment.SANDBOX_HOST,
+    mailtrapPort: environment.SANDBOX_PORT ?? 2525,
+    mailtrapUsername: environment.SANDBOX_USERNAME,
+    mailtrapPassword: environment.SANDBOX_PASSWORD,
+
     emailFrom: environment.EMAIL_FROM,
 };

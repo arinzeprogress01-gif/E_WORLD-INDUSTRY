@@ -56,10 +56,24 @@ const environmentSchema = z.object({
         .default(30),
 
     EMAIL_PROVIDER: z
-        .enum(["development-mailbox", "resend"])
+        .enum(["development-mailbox", "mailtrap", "resend"])
         .optional(),
 
     RESEND_API_KEY: optionalEnvironmentString,
+
+    SANDBOX_HOST: optionalEnvironmentString,
+
+    SANDBOX_PORT: z.preprocess(
+        (value) =>
+            typeof value === "string" && value.trim() === ""
+                ? undefined
+                : value,
+        z.coerce.number().int().min(1).max(65535).optional()
+    ),
+
+    SANDBOX_USERNAME: optionalEnvironmentString,
+
+    SANDBOX_PASSWORD: optionalEnvironmentString,
 
     EMAIL_FROM: optionalEnvironmentString,
 });
