@@ -31,36 +31,6 @@
   background-attachment: scroll;
 }
 
-/* EARTH — ONE IMAGE, NO REPETITION */
-.world::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-
-  background-image: url("/images/earth/earth.jpg");
-  background-repeat: no-repeat;
-  background-position: center 42%;
-  background-size: auto min(85vh, 900px);
-
-  -webkit-mask-image: radial-gradient(
-    ellipse 48% 43% at 50% 43%,
-    #000 42%,
-    rgba(0, 0, 0, 0.92) 65%,
-    transparent 100%
-  );
-
-  mask-image: radial-gradient(
-    ellipse 48% 43% at 50% 43%,
-    #000 42%,
-    rgba(0, 0, 0, 0.92) 65%,
-    transparent 100%
-  );
-
-  opacity: 0.96;
-}
-
 /* COSMIC ATMOSPHERE */
 .world::after {
   content: "";
@@ -146,11 +116,6 @@
     background-position: center, center center;
     background-size: cover, cover;
     background-repeat: no-repeat, no-repeat;
-  }
-
-  .world::before {
-    background-position: center 38%;
-    background-size: auto min(65vh, 650px);
   }
 }
 

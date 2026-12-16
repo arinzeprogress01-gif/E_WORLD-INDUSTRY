@@ -15,6 +15,7 @@ import AuthEntryActions from "./components/auth/AuthEntryActions.jsx";
 import { useAuth } from "./context/useAuth.js";
 import AuthGateway from "./components/auth/AuthGateway.jsx";
 //import { toast } from "./components/notifications/notificationStore.js";
+import CosmicReturnExperience from "./components/cosmic/CosmicReturnExperience.jsx";
 
 const districts = [
   { id: "discover", icon: "discover", color: "violet" },
@@ -381,6 +382,19 @@ const {
     refreshProfile,
     logout,
 } = useAuth();
+const handleLogout = async () => {
+    const userKey =
+        user?.id || user?._id || user?.email || "current-user";
+
+    await logout();
+
+    try {
+        localStorage.removeItem(`eworld:last-active:${userKey}`);
+        sessionStorage.removeItem(`eworld:entry-handled:${userKey}`);
+    } catch {
+        console.warn("Could not clear cosmic return session.");
+    }
+};
   const [activeDistrict, setActiveDistrict] = useState(getInitialDistrict);
 
   const [authMode, setAuthMode] = useState(null);
@@ -562,7 +576,7 @@ const isAuthLink = [
 
                 <button
                     type="button"
-                    onClick={() => logout().catch(() => {})}
+                    onClick={() => handleLogout().catch(() => {})}
                 >
                     Sign out
                 </button>
@@ -572,6 +586,9 @@ const isAuthLink = [
 }
   return (
     <main className="world">
+      {isAuthenticated && (
+    <CosmicReturnExperience user={user} />
+)}
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="ambient ambient-three" />

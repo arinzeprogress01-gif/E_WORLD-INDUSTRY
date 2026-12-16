@@ -1,0 +1,123 @@
+
+.cosmic-return-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    background: #02040d;
+    color: #f2f5fb;
+    animation: cosmic-return-appear 1s ease both;
+}
+
+.cosmic-return-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.cosmic-return-copy {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 760px);
+    text-align: center;
+    pointer-events: none;
+    animation: cosmic-copy-reveal 1.4s 1.1s ease both;
+}
+
+.cosmic-return-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #9ecbff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+}
+
+.cosmic-return-copy h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    text-shadow: 0 4px 35px rgba(65, 145, 255, 0.35);
+}
+
+.cosmic-return-copy p {
+    margin: 22px auto 0;
+    max-width: 520px;
+    color: rgba(225, 235, 255, 0.8);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    line-height: 1.7;
+}
+
+.cosmic-return-skip {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: max(40px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    min-width: 190px;
+    padding: 15px 23px;
+    border: 1px solid rgba(158, 203, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(12, 28, 55, 0.65);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(18px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cosmic-return-skip span {
+    margin-left: 9px;
+}
+
+.cosmic-return-skip:hover {
+    background: rgba(39, 92, 155, 0.8);
+    border-color: #b9dcff;
+}
+
+@keyframes cosmic-return-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes cosmic-copy-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .cosmic-return-copy {
+        width: calc(100% - 36px);
+    }
+
+    .cosmic-return-copy p {
+        max-width: 330px;
+    }
+
+    .cosmic-return-skip {
+        bottom: max(28px, env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cosmic-return-scene,
+    .cosmic-return-copy {
+        animation: none;
+    }
+}
