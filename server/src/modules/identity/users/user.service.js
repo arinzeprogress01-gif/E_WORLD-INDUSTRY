@@ -41,6 +41,13 @@ export async function registerUser(userData) {
 
     const passwordHash = await hashPassword(userData.password);
 
+    const legalAcceptance = {
+        accepted: true,
+        termsVersion: userData.legalAcceptance.termsVersion,
+        privacyVersion: userData.legalAcceptance.privacyVersion,
+        acceptedAt: new Date(),
+    };
+
     try {
         const user = await createUser({
             email: userData.email,
@@ -49,6 +56,7 @@ export async function registerUser(userData) {
             passwordHash,
             accountType: userData.accountType,
             status: "pending",
+            legalAcceptance,
         });
 
         await resendUserVerificationEmail(user.email);

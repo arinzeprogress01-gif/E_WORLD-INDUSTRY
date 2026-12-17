@@ -34,6 +34,11 @@ function makeUser(label) {
         password: "SecurePassword123",
         confirmPassword: "SecurePassword123",
         accountType: "personal",
+        legalAcceptance: {
+    accepted: true,
+    termsVersion: "1.0.0",
+    privacyVersion: "1.0.0",
+},
     };
 }
 

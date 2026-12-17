@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useAuth } from '../context/useAuth.js';
+import { useAuth } from '../context/useAuth.js';;
 import { buildMemberIntelligence } from './profile-intelligence.js';
 import CosmicReturnExperience from '../components/cosmic/CosmicReturnExperience.jsx';
 import './adaptive-dashboard.css';
+import LanguageSwitcher from "./LanguageSwitcher.jsx";
+import InstallAppButton from "./InstallAppButton.jsx";
+import "./dashboard-tools.css";
 
 const FEED = [
   { type: 'WORLD SIGNAL', title: 'Your universe is taking shape', body: 'Your interests and goals are now shaping the worlds surfaced in your personal command layer.', tag: 'PROFILE INTELLIGENCE', icon: '✧' },
@@ -68,10 +71,10 @@ export default function AdaptiveDashboard() {
       <header className="adaptive-topbar">
         <a className="adaptive-brand" href="#world-home" onClick={() => setActiveWorld(intelligence.worlds[0]?.id || 'discover')}><span className="adaptive-brand-mark">E</span><span>E-WORLD<small>YOUR UNIVERSE. YOUR RULES.</small></span></a>
         <div className="adaptive-top-status"><i /> PERSONAL WORLD ACTIVE <span>·</span> {clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
-        <div className="adaptive-account"><button className="adaptive-avatar" onClick={() => setMenuOpen((v) => !v)} aria-expanded={menuOpen}>{initials}</button>{menuOpen && <div className="adaptive-account-menu"><strong>{user?.displayName || intelligence.firstName}</strong><span>{user?.email}</span><button onClick={() => logout()}>Sign out ↗</button></div>}</div>
+        <div className="adaptive-dashboard-tools"><LanguageSwitcher /><InstallAppButton /></div><div className="adaptive-account"><button className="adaptive-avatar" onClick={() => setMenuOpen((v) => !v)} aria-expanded={menuOpen}>{initials}</button>{menuOpen && <div className="adaptive-account-menu"><strong>{user?.displayName || intelligence.firstName}</strong><span>{user?.email}</span><button onClick={() => logout()}>Sign out ↗</button></div>}</div>
       </header>
       <div className="adaptive-layout">
-        <aside className="adaptive-rail"><span className="adaptive-rail-label">YOUR WORLDS</span><button className="adaptive-rail-home active" title="Overview" onClick={() => setActiveWorld(intelligence.worlds[0]?.id || 'discover')}>⌂</button>{intelligence.worlds.slice(0, 7).map((world) => <button key={world.id} className={`adaptive-rail-link ${activeWorld === world.id ? 'active' : ''}`} title={world.title} onClick={() => setActiveWorld(world.id)}>{world.icon}</button>)}<span className="adaptive-rail-bottom">✧</span></aside>
+        <aside className="adaptive-rail"><span className="adaptive-rail-label">YOUR WORLDS</span><button className="active adaptive-rail-home" title="Overview" onClick={() => setActiveWorld(intelligence.worlds[0]?.id || 'discover')}>⌂</button>{intelligence.worlds.slice(0, 7).map((world) => <button key={world.id} className={`adaptive-rail-link ${activeWorld === world.id ? 'active' : ''}`} title={world.title} onClick={() => setActiveWorld(world.id)}>{world.icon}</button>)}<span className="adaptive-rail-bottom">✧</span></aside>
         <section className="adaptive-main" id="world-home">
           <div className="adaptive-hero">
             <div className="adaptive-hero-copy"><div className="adaptive-eyebrow"><span /> YOUR PERSONALIZED DIGITAL UNIVERSE</div><p className="adaptive-date">{clock.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>Welcome into<br /><em>your world, {intelligence.firstName}.</em></h1><p className="adaptive-intro">Your world is arranged around what moves you. Explore the signals, people, knowledge and opportunities that matter to your journey.</p><div className="adaptive-persona"><span className="adaptive-persona-glyph">✧</span><span><small>YOUR WORLD IDENTITY</small><strong>{intelligence.archetype}</strong></span><i>{intelligence.experienceMode}</i></div></div>

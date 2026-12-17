@@ -1,5 +1,36 @@
-
 import mongoose from "mongoose";
+import {
+    TERMS_VERSION,
+    PRIVACY_POLICY_VERSION,
+} from "../../legal/legal-versions.js";
+
+const legalAcceptanceSchema = new mongoose.Schema(
+    {
+        accepted: {
+            type: Boolean,
+            required: true,
+            enum: [true],
+        },
+        termsVersion: {
+            type: String,
+            required: true,
+            enum: [TERMS_VERSION],
+        },
+        privacyVersion: {
+            type: String,
+            required: true,
+            enum: [PRIVACY_POLICY_VERSION],
+        },
+        acceptedAt: {
+            type: Date,
+            required: true,
+        },
+    },
+    {
+        _id: false,
+        versionKey: false,
+    }
+);
 
 const userSchema = new mongoose.Schema(
     {
@@ -49,6 +80,11 @@ const userSchema = new mongoose.Schema(
             enum: ["pending", "active", "suspended", "deleted"],
             default: "pending",
             required: true,
+        },
+
+        legalAcceptance: {
+            type: legalAcceptanceSchema,
+            default: undefined,
         },
 
         emailVerifiedAt: {

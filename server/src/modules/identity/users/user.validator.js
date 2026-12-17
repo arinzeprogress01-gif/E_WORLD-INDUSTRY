@@ -1,5 +1,16 @@
-
 import { z } from "zod";
+import {
+    TERMS_VERSION,
+    PRIVACY_POLICY_VERSION,
+} from "../../legal/legal-versions.js";
+
+const legalAcceptanceSchema = z.object({
+    accepted: z.literal(true),
+
+    termsVersion: z.literal(TERMS_VERSION),
+
+    privacyVersion: z.literal(PRIVACY_POLICY_VERSION),
+});
 
 export const registerUserSchema = z
     .object({
@@ -40,6 +51,8 @@ export const registerUserSchema = z
         accountType: z
             .enum(["personal", "organization"])
             .default("personal"),
+
+        legalAcceptance: legalAcceptanceSchema,
     })
     .refine(
         (data) => data.password === data.confirmPassword,

@@ -8,6 +8,9 @@ import { AuthProvider } from "./context/AuthContext.jsx";
 import GlobalToaster from "./components/notifications/GlobalToaster.jsx";
 import ApplicationReturnExperience from "./components/cosmic/ApplicationReturnExperience.jsx";
 import App from "./App.jsx";
+import { registerServiceWorker } from "./pwa/registerServiceWorker.js";
+
+registerServiceWorker();
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
