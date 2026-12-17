@@ -1,0 +1,223 @@
+{
+    "common": {
+        "home": "Nyumbani",
+        "explore": "Gundua",
+        "learning": "Kujifunza",
+        "entertainment": "Burudani",
+        "social": "Kijamii",
+        "opportunities": "Fursa",
+        "marketplace": "Soko",
+        "close": "Funga",
+        "save": "Hifadhi",
+        "cancel": "Ghairi",
+        "back": "Rudi",
+        "next": "Endelea",
+        "completed": "Imekamilika",
+        "continue": "Endelea",
+        "search": "Tafuta",
+        "yourWorld": "Dunia Yako",
+        "returnToWorld": "Rudi kwenye Dunia",
+        "loading": "Inapakia",
+        "minutes": "dakika",
+        "hours": "saa"
+    },
+    "language": {
+        "label": "Lugha",
+        "choose": "Chagua lugha",
+        "search": "Tafuta lugha",
+        "updated": "Lugha imebadilishwa"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Tafuta maeneo",
+        "goBack": "Rudi nyuma",
+        "goForward": "Songa mbele",
+        "expandSidebar": "Panua menyu ya pembeni",
+        "collapseSidebar": "Funga menyu ya pembeni",
+        "exploreDistricts": "Gundua maeneo ya dunia",
+        "noDistricts": "Hakuna maeneo yaliyopatikana",
+        "worldReady": "Dunia yako iko tayari",
+        "returnHome": "Rudi nyumbani",
+        "categories": {
+            "discover": "Dunia Yako",
+            "learning": "Maarifa",
+            "entertainment": "Matukio",
+            "social": "Jumuiya",
+            "opportunities": "Mustakabali Wako",
+            "marketplace": "Biashara"
+        }
+    },
+    "home": {
+        "eyebrow": "Dunia yako binafsi ya kidijitali",
+        "welcome": "Karibu",
+        "title": "Dunia Yako inaanzia Hapa",
+        "description": "Gundua, jifunze, ungana na watu wengine, na upate fursa mpya. Hii ni dunia inayoundwa na chaguo zako.",
+        "searchPlaceholder": "Unatafuta nini?",
+        "districtsTitle": "Maeneo ya Dunia",
+        "districtsDescription": "Gundua sehemu zinazokuvutia na uanze matukio mapya.",
+        "possibilitiesTitle": "Uwezekano Usio na Kikomo",
+        "possibilitiesDescription": "Gundua matukio mapya yanayolingana na maslahi na malengo yako.",
+        "quickLinks": "Viungo vya Haraka",
+        "continueExploring": "Endelea Kugundua",
+        "ideasForYou": "Mapendekezo Yako",
+        "savedSpaces": "Sehemu Zilizohifadhiwa",
+        "footer": "Dunia Yako. Chaguo Zako. Uwezekano Usio na Kikomo."
+    },
+    "districts": {
+        "discover": {
+            "name": "Eneo la Ugunduzi",
+            "description": "Gundua mambo yanayokuvutia, matukio mapya, na sehemu za kujenga dunia yako."
+        },
+        "learning": {
+            "name": "Eneo la Kujifunza",
+            "description": "Jifunze maarifa na ujuzi mpya ili kufungua fursa zaidi."
+        },
+        "entertainment": {
+            "name": "Eneo la Burudani",
+            "description": "Furahia muziki, video, michezo, na maudhui mbalimbali ya ubunifu."
+        },
+        "social": {
+            "name": "Eneo la Kijamii",
+            "description": "Ungana na watu, jenga jumuiya, na ukue pamoja."
+        },
+        "opportunities": {
+            "name": "Eneo la Fursa",
+            "description": "Gundua kazi, miradi, maendeleo ya taaluma, na fursa mpya."
+        },
+        "marketplace": {
+            "name": "Eneo la Soko",
+            "description": "Gundua bidhaa na huduma na ufanye biashara kwa usalama."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Gundua Kitu Kipya",
+            "description": "Chunguza sehemu na mawazo mapya yanayolingana na mambo yanayokuvutia.",
+            "action": "Anza Kugundua"
+        },
+        "learning": {
+            "title": "Anza Safari Yako ya Kujifunza",
+            "description": "Jenga ujuzi mpya, panua maarifa yako, na ufikie malengo yako.",
+            "action": "Anza Kujifunza",
+            "quizTitle": "Pima Maarifa Yako",
+            "quizQuestion": "Ni njia gani bora ya kujifunza jambo jipya?",
+            "quizOptions": {
+                "a": "Kufanya mazoezi na kulitumia moja kwa moja",
+                "b": "Kutofanya chochote",
+                "c": "Kupuuza kila kitu"
+            },
+            "correct": "Sahihi! Mazoezi husaidia kujifunza.",
+            "incorrect": "Jaribu tena. Kufanya mazoezi ni njia bora ya kujifunza."
+        },
+        "entertainment": {
+            "title": "Gundua Burudani",
+            "description": "Furahia muziki, video, michezo, na maudhui ya ubunifu.",
+            "action": "Furahia"
+        },
+        "social": {
+            "title": "Ungana na Watu",
+            "description": "Kutana na watu wenye maslahi sawa na ujenge mahusiano yenye maana.",
+            "action": "Jiunge na Jumuiya"
+        },
+        "opportunities": {
+            "title": "Jenga Mustakabali Wako",
+            "description": "Gundua fursa mpya na uendeleze ujuzi pamoja na taaluma yako.",
+            "action": "Gundua Fursa"
+        },
+        "marketplace": {
+            "title": "Gundua Thamani Mpya",
+            "description": "Chunguza bidhaa na huduma na ungana na wabunifu pamoja na wauzaji.",
+            "action": "Tembelea Soko"
+        },
+        "progress": "Maendeleo Yangu",
+        "saveInterest": "Hifadhi Unachokipenda",
+        "completedButton": "Weka Alama ya Kukamilika",
+        "savedNotice": "Unachokipenda kimehifadhiwa.",
+        "postSavedNotice": "Chapisho limehifadhiwa.",
+        "footer": "Endelea kugundua na kujenga dunia yako."
+    },
+    "portals": {
+        "title": "Ingia Katika Dunia Mpya",
+        "subtitle": "Chagua tukio lako linalofuata.",
+        "explore": "Gundua",
+        "enter": "Ingia",
+        "featured": "Sehemu Maalum",
+        "worlds": {
+            "knowledge": {
+                "title": "Dunia ya Maarifa",
+                "description": "Jifunze, chunguza, na ukue.",
+                "features": {
+                    "courses": "Kozi",
+                    "skills": "Ukuzaji wa Ujuzi",
+                    "research": "Utafiti na Ugunduzi"
+                }
+            },
+            "entertainment": {
+                "title": "Dunia ya Burudani",
+                "description": "Furahia maudhui na shughuli za ubunifu.",
+                "features": {
+                    "music": "Muziki",
+                    "videos": "Video",
+                    "games": "Michezo"
+                }
+            },
+            "community": {
+                "title": "Dunia ya Jumuiya",
+                "description": "Ungana na wengine na ushiriki pamoja nao.",
+                "features": {
+                    "groups": "Vikundi",
+                    "discussions": "Majadiliano",
+                    "events": "Matukio"
+                }
+            },
+            "opportunities": {
+                "title": "Dunia ya Fursa",
+                "description": "Gundua changamoto na nafasi yako inayofuata.",
+                "features": {
+                    "jobs": "Kazi",
+                    "projects": "Miradi",
+                    "careers": "Maendeleo ya Taaluma"
+                }
+            }
+        }
+    },
+    "players": {
+        "title": "Watu wa Dunia Hii",
+        "subtitle": "Kutana na watu wanaojifunza, kuunda, na kukua pamoja.",
+        "online": "Mtandaoni",
+        "offline": "Nje ya Mtandao",
+        "activeNow": "Wanaoshiriki Sasa",
+        "viewProfile": "Tazama Wasifu",
+        "connect": "Ungana",
+        "message": "Tuma Ujumbe",
+        "roles": {
+            "learner": "Mwanafunzi",
+            "creator": "Mbunifu",
+            "explorer": "Mvumbuzi",
+            "professional": "Mtaalamu",
+            "community": "Mwanajumuiya"
+        },
+        "activities": {
+            "learning": "Anajifunza jambo jipya",
+            "creating": "Anaunda maudhui",
+            "exploring": "Anachunguza sehemu mpya",
+            "connecting": "Anaungana na watu wengine"
+        }
+    },
+    "theme": {
+        "title": "Muonekano wa Dunia",
+        "subtitle": "Chagua mandhari inayofaa sehemu yako.",
+        "choose": "Chagua Mandhari",
+        "current": "Mandhari ya Sasa",
+        "apply": "Tumia Mandhari",
+        "themes": {
+            "yash": "Ulimwengu wa Kina",
+            "anjan": "Mwanga wa Nebula",
+            "daniel": "Upeo wa Galaksi",
+            "emre": "Kina cha Ulimwengu",
+            "lidia": "Anga la Kipekee",
+            "nerd": "Dunia ya Nyota",
+            "tahmetler": "Ndoto za Ulimwengu"
+        }
+    }
+}

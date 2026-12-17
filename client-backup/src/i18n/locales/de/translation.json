@@ -1,0 +1,462 @@
+{
+    "common": {
+        "home": "Startseite",
+        "explore": "Entdecken",
+        "learning": "Lernen",
+        "entertainment": "Unterhaltung",
+        "social": "Soziales",
+        "opportunities": "Möglichkeiten",
+        "marketplace": "Marktplatz",
+        "close": "Schließen",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "back": "Zurück",
+        "next": "Weiter",
+        "completed": "Abgeschlossen",
+        "continue": "Fortfahren",
+        "search": "Suchen",
+        "yourWorld": "Deine Welt",
+        "returnToWorld": "Zurück zu deiner Welt",
+        "loading": "Wird geladen",
+        "minutes": "Minuten",
+        "hours": "Stunden"
+    },
+    "language": {
+        "label": "Sprache",
+        "choose": "Sprache auswählen",
+        "search": "Sprache suchen",
+        "updated": "Sprache aktualisiert"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Bezirke durchsuchen",
+        "goBack": "Zurück zur vorherigen Seite",
+        "goForward": "Weiter zur nächsten Seite",
+        "expandSidebar": "Seitenleiste erweitern",
+        "collapseSidebar": "Seitenleiste einklappen",
+        "exploreDistricts": "Bezirke entdecken",
+        "noDistricts": "Keine Bezirke gefunden",
+        "worldReady": "Deine Welt ist bereit",
+        "returnHome": "Zur Startseite",
+        "categories": {
+            "discover": "Deine Welt",
+            "learning": "Wissen",
+            "entertainment": "Erlebnisse",
+            "social": "Gemeinschaft",
+            "opportunities": "Deine Zukunft",
+            "marketplace": "Handel"
+        }
+    },
+    "home": {
+        "eyebrow": "EINE WELT. UNENDLICHE MÖGLICHKEITEN.",
+        "welcome": "Willkommen in deiner Welt",
+        "title": "Entdecke jenseits aller Grenzen.",
+        "description": "Entdecke ein personalisiertes digitales Universum, das auf deinen Interessen, Zielen und Möglichkeiten aufbaut.",
+        "searchPlaceholder": "Was möchtest du heute entdecken?",
+        "districtsTitle": "Entdecke die Bezirke",
+        "districtsDescription": "Jeder Bezirk eröffnet dir neue Erlebnisse, Wissen und Möglichkeiten.",
+        "possibilitiesTitle": "Eine Welt voller Möglichkeiten",
+        "possibilitiesDescription": "Lerne, erschaffe, teile und vernetze dich mit Menschen auf der ganzen Welt.",
+        "quickLinks": "Schnellzugriffe",
+        "continueExploring": "Weiter entdecken",
+        "ideasForYou": "Ideen für dich",
+        "savedSpaces": "Deine gespeicherten Bereiche",
+        "footer": "Deine Welt. Dein Weg. Deine Möglichkeiten."
+    },
+    "districts": {
+        "discover": {
+            "name": "Entdecken",
+            "description": "Erkunde neue Orte, Ideen, Trends und Erlebnisse."
+        },
+        "learning": {
+            "name": "Lernen",
+            "description": "Erweitere dein Wissen und entwickle neue Fähigkeiten."
+        },
+        "entertainment": {
+            "name": "Unterhaltung",
+            "description": "Entdecke Geschichten, Spiele, Musik und fesselnde Erlebnisse."
+        },
+        "social": {
+            "name": "Gemeinschaft",
+            "description": "Lerne Menschen kennen, teile Ideen und knüpfe Kontakte."
+        },
+        "opportunities": {
+            "name": "Möglichkeiten",
+            "description": "Entdecke Jobs, Aufträge, Projekte und Karrierechancen."
+        },
+        "marketplace": {
+            "name": "Handel",
+            "description": "Entdecke Produkte, Dienstleistungen und neue Handelsmöglichkeiten."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Entdecke deine Welt",
+            "description": "Erkunde Inhalte und Erlebnisse, die zu deinen Interessen passen.",
+            "featured": "Empfohlen",
+            "trending": "Im Trend",
+            "recommended": "Für dich empfohlen",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "Lerne etwas Neues",
+            "description": "Verwandle deine Neugier in Wissen und Fähigkeiten.",
+            "startLearning": "Mit dem Lernen beginnen",
+            "courses": "Kurse",
+            "skills": "Fähigkeiten",
+            "quizTitle": "Teste dein Wissen",
+            "quizQuestion": "Welcher Planet ist als roter Planet bekannt?",
+            "quizOption1": "Venus",
+            "quizOption2": "Mars",
+            "quizOption3": "Jupiter",
+            "quizOption4": "Merkur",
+            "quizCorrect": "Richtige Antwort!",
+            "quizIncorrect": "Nicht ganz. Versuche es noch einmal!",
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "Entdecke Unterhaltung",
+            "description": "Genieße Geschichten, Spiele, Musik und kreative Momente.",
+            "watch": "Ansehen",
+            "play": "Spielen",
+            "listen": "Anhören",
+            "explore": "Entdecken",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "Verbinde dich mit der Welt",
+            "description": "Teile Ideen, entdecke Gemeinschaften und knüpfe Kontakte.",
+            "communities": "Gemeinschaften",
+            "discussions": "Diskussionen",
+            "connect": "Verbinden",
+            "share": "Teilen",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "Gestalte deine Zukunft",
+            "description": "Entdecke Möglichkeiten, deine Karriere voranzubringen und deine Pläne umzusetzen.",
+            "jobs": "Jobs",
+            "gigs": "Aufträge",
+            "careers": "Karrieren",
+            "createPortfolio": "Portfolio erstellen",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "Entdecke den Handel",
+            "description": "Entdecke Produkte, Dienstleistungen und neue Austauschmöglichkeiten.",
+            "products": "Produkte",
+            "services": "Dienstleistungen",
+            "discover": "Entdecken",
+            "trustedExchange": "Sicherer Handel",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "Dieses Interesse speichern",
+        "completedButton": "Als abgeschlossen markieren",
+        "savedNotice": "Dein Interesse wurde gespeichert.",
+        "postSavedNotice": "Dein Beitrag wurde gespeichert.",
+        "footer": "Entdecke weiter. Deine Welt entwickelt sich mit dir."
+    },
+    "portals": {
+        "title": "Weltportale",
+        "description": "Greife auf digitale Bereiche zu, die für deine Interessen gestaltet wurden.",
+        "open": "Portal öffnen",
+        "discover": {
+            "name": "Entdeckerportal",
+            "description": "Erkunde neue Ideen und Horizonte.",
+            "feature1": "Personalisierte Entdeckungen",
+            "feature2": "Aktuelle Trends",
+            "feature3": "Neue Erlebnisse"
+        },
+        "learning": {
+            "name": "Lernportal",
+            "description": "Erweitere dein Wissen in deinem eigenen Tempo.",
+            "feature1": "Interaktive Kurse",
+            "feature2": "Kompetenzentwicklung",
+            "feature3": "Lernpfade"
+        },
+        "entertainment": {
+            "name": "Unterhaltungsportal",
+            "description": "Entdecke kreative und unterhaltsame Erlebnisse.",
+            "feature1": "Spiele und Aktivitäten",
+            "feature2": "Musik und Videos",
+            "feature3": "Geschichten und Kreativität"
+        },
+        "social": {
+            "name": "Gemeinschaftsportal",
+            "description": "Lerne Menschen kennen und werde Teil von Gemeinschaften.",
+            "feature1": "Gemeinschaften",
+            "feature2": "Gespräche",
+            "feature3": "Gemeinsame Interessen"
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED",
+        "worlds": {
+            "learning": {
+                "name": "Learning Universe",
+                "category": "KNOWLEDGE",
+                "description": "Explore skills, ideas, courses and new ways to understand the world.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ]
+            },
+            "entertainment": {
+                "name": "Entertainment City",
+                "category": "EXPERIENCES",
+                "description": "Discover stories, games, creators, music and experiences.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ]
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            },
+            "opportunities": {
+                "name": "Opportunity Gateway",
+                "category": "POSSIBILITIES",
+                "description": "Discover careers, gigs, projects and opportunities around the world.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ]
+            }
+        }
+    },
+    "players": {
+        "title": "Die Entdecker der Welt",
+        "description": "Lerne die Menschen und Gemeinschaften kennen, die E-WORLD lebendig machen.",
+        "online": "Online",
+        "offline": "Offline",
+        "activeNow": "Jetzt aktiv",
+        "viewProfile": "Profil ansehen",
+        "connect": "Verbinden",
+        "message": "Nachricht senden",
+        "roles": {
+            "explorer": "Entdecker",
+            "learner": "Lernender",
+            "creator": "Kreativer",
+            "professional": "Fachkraft",
+            "community": "Gemeinschaftsmitglied"
+        },
+        "activities": {
+            "exploring": "Erkundet die Welt",
+            "learning": "Lernt neue Fähigkeiten",
+            "creating": "Erschafft etwas",
+            "connecting": "Tauscht sich mit der Gemeinschaft aus",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "displayName": "Display name",
+        "namePlaceholder": "Enter your world name",
+        "chooseAvatar": "Choose your avatar",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "Gestalte dein Universum",
+        "description": "Wähle die visuelle Atmosphäre deiner Welt.",
+        "chooseTheme": "Design auswählen",
+        "apply": "Design anwenden",
+        "active": "Aktives Design",
+        "themes": {
+            "yash": "Tiefer Kosmos",
+            "anjan": "Leuchtender Nebel",
+            "daniel": "Unendliche Galaxie",
+            "emre": "Kosmischer Horizont",
+            "lidia": "Himmlischer Traum",
+            "nerd": "Geheimnisvoller Weltraum",
+            "tahmetler": "Sternenuniversum"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

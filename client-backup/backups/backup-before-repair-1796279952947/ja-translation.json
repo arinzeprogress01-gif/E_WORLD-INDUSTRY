@@ -1,0 +1,227 @@
+{
+    "common": {
+        "home": "ホーム",
+        "explore": "探索",
+        "learning": "学習",
+        "entertainment": "エンターテインメント",
+        "social": "ソーシャル",
+        "opportunities": "チャンス",
+        "marketplace": "マーケットプレイス",
+        "close": "閉じる",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "back": "戻る",
+        "next": "次へ",
+        "completed": "完了",
+        "continue": "続ける",
+        "search": "検索",
+        "yourWorld": "あなたの世界",
+        "returnToWorld": "あなたの世界に戻る",
+        "loading": "読み込み中",
+        "minutes": "分",
+        "hours": "時間"
+    },
+    "language": {
+        "label": "言語",
+        "choose": "言語を選択",
+        "search": "言語を検索",
+        "updated": "言語を変更しました"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "エリアを検索",
+        "goBack": "前に戻る",
+        "goForward": "次に進む",
+        "expandSidebar": "サイドバーを展開",
+        "collapseSidebar": "サイドバーを折りたたむ",
+        "exploreDistricts": "エリアを探索",
+        "noDistricts": "エリアが見つかりません",
+        "worldReady": "あなたの世界の準備ができました",
+        "returnHome": "ホームに戻る",
+        "categories": {
+            "discover": "あなたの世界",
+            "learning": "知識",
+            "entertainment": "体験",
+            "social": "コミュニティ",
+            "opportunities": "あなたの未来",
+            "marketplace": "ビジネス"
+        }
+    },
+    "home": {
+        "eyebrow": "あなたのデジタル宇宙",
+        "welcome": "あなたの世界へようこそ",
+        "title": "無限の可能性が広がる世界",
+        "description": "あなたの興味に合わせて作られたデジタル世界で、探索し、学び、つながり、新しいチャンスを見つけましょう。",
+        "searchPlaceholder": "今日は何を見つけたいですか？",
+        "districtsTitle": "エリアを探索",
+        "districtsDescription": "新しい場所、コミュニティ、チャンスを発見しましょう。",
+        "possibilitiesTitle": "無限の可能性",
+        "possibilitiesDescription": "あなたの興味が進む道を決めます。あなたの世界はあなたとともに成長します。",
+        "quickLinks": "クイックアクセス",
+        "continueExploring": "探索を続ける",
+        "ideasForYou": "あなたへのおすすめ",
+        "savedSpaces": "保存したスペース",
+        "footer": "ひとつの世界。無限の可能性。"
+    },
+    "districts": {
+        "discover": {
+            "name": "発見",
+            "description": "新しい場所、アイデア、テーマ、チャンスを探索しましょう。"
+        },
+        "learning": {
+            "name": "学習",
+            "description": "知識を身につけ、スキルを伸ばし、新しい学び方を発見しましょう。"
+        },
+        "entertainment": {
+            "name": "エンターテインメント",
+            "description": "映画、音楽、ゲーム、創作活動、魅力的な体験を楽しみましょう。"
+        },
+        "social": {
+            "name": "コミュニティ",
+            "description": "新しい人々と出会い、交流し、コミュニティを作りましょう。"
+        },
+        "opportunities": {
+            "name": "チャンス",
+            "description": "仕事、プロジェクト、キャリアの道筋、成長の機会を見つけましょう。"
+        },
+        "marketplace": {
+            "name": "マーケットプレイス",
+            "description": "商品、サービス、信頼できる取引の機会を見つけましょう。"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "新しいことを発見",
+            "description": "あなたの興味に合ったテーマ、場所、アイデアを見つけましょう。",
+            "action": "探索を始める"
+        },
+        "learning": {
+            "title": "毎日新しいことを学ぶ",
+            "description": "インタラクティブな学習体験を通じて、知識とスキルを伸ばしましょう。",
+            "action": "学習を始める",
+            "quizTitle": "知識を試してみましょう",
+            "quizDescription": "質問に答えて、どれだけ知っているか確認しましょう。",
+            "question": "質問",
+            "correct": "正解です！",
+            "incorrect": "少し違います。もう一度試してください。",
+            "nextQuestion": "次の質問",
+            "finishQuiz": "クイズを終了",
+            "quizComplete": "クイズが完了しました",
+            "score": "あなたのスコア",
+            "questions": {
+                "q1": "人々が知識を身につけるために役立つものは何ですか？",
+                "q1Options": {
+                    "a": "学習",
+                    "b": "情報を無視すること",
+                    "c": "実践を避けること"
+                },
+                "q2": "問題解決に役立つスキルはどれですか？",
+                "q2Options": {
+                    "a": "批判的思考",
+                    "b": "推測",
+                    "c": "事実を無視すること"
+                }
+            }
+        },
+        "entertainment": {
+            "title": "エンターテインメントの世界を探索",
+            "description": "音楽、動画、ゲーム、クリエイティブなコンテンツを楽しみましょう。",
+            "action": "エンターテインメントを探索"
+        },
+        "social": {
+            "title": "世界とつながる",
+            "description": "同じ興味を持つ人々を見つけ、アイデアを共有し、コミュニティを作りましょう。",
+            "action": "コミュニティに参加"
+        },
+        "opportunities": {
+            "title": "自分の未来を築く",
+            "description": "求人、プロジェクト、協業、キャリアアップの機会を見つけましょう。",
+            "action": "チャンスを探す"
+        },
+        "marketplace": {
+            "title": "安心して取引する",
+            "description": "商品、サービス、安全な取引の機会を見つけましょう。",
+            "action": "マーケットプレイスへ"
+        },
+        "progress": {
+            "title": "あなたの進捗",
+            "description": "成果を確認しながら、成長を続けましょう。",
+            "empty": "あなたの成果がここに表示されます。"
+        },
+        "saveInterest": "興味を保存",
+        "completedButton": "完了としてマーク",
+        "savedNotice": "興味を保存しました。",
+        "postSavedNotice": "投稿を保存しました。",
+        "footer": "探索を続けましょう。あなたの世界はあなたとともに成長します。"
+    },
+    "portals": {
+        "title": "あなたのポータル",
+        "description": "お気に入りのスペースにすばやく移動できます。",
+        "open": "ポータルを開く",
+        "worlds": {
+            "learning": {
+                "name": "知識の世界",
+                "description": "学び、探索し、新しいスキルを身につけましょう。",
+                "features": "コース、レッスン、クイズ、学習コミュニティ"
+            },
+            "entertainment": {
+                "name": "エンターテインメントの世界",
+                "description": "娯楽、創造性、魅力的なコンテンツを発見しましょう。",
+                "features": "音楽、動画、ゲーム、創作活動"
+            },
+            "social": {
+                "name": "コミュニティの世界",
+                "description": "交流し、アイデアを共有し、新しい人々と出会いましょう。",
+                "features": "コミュニティ、ディスカッション、つながり"
+            },
+            "opportunities": {
+                "name": "チャンスの世界",
+                "description": "キャリアを発展させ、新しい機会を見つけましょう。",
+                "features": "仕事、プロジェクト、スキル、協業"
+            }
+        }
+    },
+    "players": {
+        "title": "世界の探検者",
+        "description": "学び、創造し、交流し、探索する人々。",
+        "online": "オンライン",
+        "offline": "オフライン",
+        "viewProfile": "プロフィールを見る",
+        "editProfile": "プロフィールを編集",
+        "saveProfile": "プロフィールを保存",
+        "avatar": "アバター",
+        "chooseAvatar": "アバターを選択",
+        "displayName": "表示名",
+        "role": "役割",
+        "roles": {
+            "explorer": "探検者",
+            "learner": "学習者",
+            "creator": "クリエイター",
+            "professional": "専門家",
+            "community": "コミュニティメンバー"
+        },
+        "activity": "最近のアクティビティ",
+        "activities": {
+            "learning": "学習中",
+            "exploring": "探索中",
+            "creating": "制作中",
+            "connecting": "交流中",
+            "working": "作業中"
+        }
+    },
+    "theme": {
+        "title": "あなたの宇宙を選ぶ",
+        "description": "気分に合わせて世界の外観をカスタマイズしましょう。",
+        "choose": "テーマを選択",
+        "active": "現在のテーマ",
+        "themes": {
+            "yash": "ディープスペース",
+            "anjan": "宇宙の旅",
+            "daniel": "天空の地平線",
+            "emre": "銀河の輝き",
+            "lidia": "宇宙の夢",
+            "nerd": "無限の宇宙",
+            "tahmetler": "星空の宇宙"
+        }
+    }
+}

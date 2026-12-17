@@ -1,0 +1,230 @@
+
+{
+  "common": {
+    "home": "Accueil",
+    "explore": "Explorer",
+    "learning": "Apprentissage",
+    "entertainment": "Divertissement",
+    "social": "Social",
+    "opportunities": "Opportunités",
+    "marketplace": "Place de marché",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "next": "Suivant",
+    "completed": "Terminé",
+    "continue": "Continuer",
+    "search": "Rechercher",
+    "yourWorld": "Votre monde",
+    "returnToWorld": "Retourner à votre monde",
+    "loading": "Chargement",
+    "minutes": "minutes",
+    "hours": "heures"
+  },
+  "language": {
+    "label": "Langue",
+    "choose": "Choisir une langue",
+    "search": "Rechercher une langue",
+    "updated": "Langue mise à jour"
+  },
+  "navigation": {
+    "brand": "E-WORLD",
+    "searchDistricts": "Rechercher des districts",
+    "goBack": "Page précédente",
+    "goForward": "Page suivante",
+    "expandSidebar": "Développer la barre latérale",
+    "collapseSidebar": "Réduire la barre latérale",
+    "exploreDistricts": "Explorer les districts",
+    "noDistricts": "Aucun district trouvé",
+    "worldReady": "Votre monde est prêt",
+    "returnHome": "Retour à l'accueil",
+    "categories": {
+      "discover": "Votre monde",
+      "learning": "Connaissances",
+      "entertainment": "Expériences",
+      "social": "Communauté",
+      "opportunities": "Votre avenir",
+      "marketplace": "Commerce"
+    }
+  },
+  "home": {
+    "eyebrow": "UN MONDE. DES POSSIBILITÉS INFINIES.",
+    "welcome": "Bienvenue dans votre monde",
+    "title": "Explorez au-delà des limites.",
+    "description": "Découvrez un univers numérique personnalisé, conçu autour de vos intérêts, de vos ambitions et de vos possibilités.",
+    "searchPlaceholder": "Que souhaitez-vous découvrir aujourd'hui ?",
+    "districtsTitle": "Explorez les districts",
+    "districtsDescription": "Chaque district ouvre la porte à de nouvelles expériences, connaissances et opportunités.",
+    "possibilitiesTitle": "Un monde de possibilités",
+    "possibilitiesDescription": "Apprenez, créez, échangez et connectez-vous avec le monde entier.",
+    "quickLinks": "Accès rapides",
+    "continueExploring": "Continuer l'exploration",
+    "ideasForYou": "Des idées pour vous",
+    "savedSpaces": "Vos espaces enregistrés",
+    "footer": "Votre monde. Votre chemin. Vos possibilités."
+  },
+  "districts": {
+    "discover": {
+      "name": "Découverte",
+      "description": "Explorez de nouveaux lieux, idées, tendances et expériences."
+    },
+    "learning": {
+      "name": "Apprentissage",
+      "description": "Développez vos connaissances et acquérez de nouvelles compétences."
+    },
+    "entertainment": {
+      "name": "Divertissement",
+      "description": "Découvrez des histoires, des jeux, de la musique et des expériences captivantes."
+    },
+    "social": {
+      "name": "Communauté",
+      "description": "Rencontrez des personnes, partagez des idées et créez des liens."
+    },
+    "opportunities": {
+      "name": "Opportunités",
+      "description": "Découvrez des emplois, des missions, des projets et des possibilités de carrière."
+    },
+    "marketplace": {
+      "name": "Commerce",
+      "description": "Découvrez des produits, des services et de nouvelles façons d'échanger."
+    }
+  },
+  "experiences": {
+    "discover": {
+      "title": "Découvrez votre monde",
+      "description": "Explorez des contenus et des expériences adaptés à vos centres d'intérêt.",
+      "featured": "À la une",
+      "trending": "Tendances",
+      "recommended": "Recommandé pour vous"
+    },
+    "learning": {
+      "title": "Apprenez quelque chose de nouveau",
+      "description": "Transformez votre curiosité en connaissances et en compétences.",
+      "startLearning": "Commencer à apprendre",
+      "courses": "Cours",
+      "skills": "Compétences",
+      "quizTitle": "Testez vos connaissances",
+      "quizQuestion": "Quelle planète est connue sous le nom de planète rouge ?",
+      "quizOption1": "Vénus",
+      "quizOption2": "Mars",
+      "quizOption3": "Jupiter",
+      "quizOption4": "Mercure",
+      "quizCorrect": "Bonne réponse !",
+      "quizIncorrect": "Pas tout à fait. Réessayez !"
+    },
+    "entertainment": {
+      "title": "Découvrez le divertissement",
+      "description": "Profitez d'histoires, de jeux, de musique et de moments créatifs.",
+      "watch": "Regarder",
+      "play": "Jouer",
+      "listen": "Écouter",
+      "explore": "Explorer"
+    },
+    "social": {
+      "title": "Connectez-vous au monde",
+      "description": "Partagez vos idées, découvrez des communautés et créez des liens.",
+      "communities": "Communautés",
+      "discussions": "Discussions",
+      "connect": "Se connecter",
+      "share": "Partager"
+    },
+    "opportunities": {
+      "title": "Construisez votre avenir",
+      "description": "Découvrez des opportunités pour développer votre carrière et concrétiser vos projets.",
+      "jobs": "Emplois",
+      "gigs": "Missions",
+      "careers": "Carrières",
+      "createPortfolio": "Créer un portfolio"
+    },
+    "marketplace": {
+      "title": "Explorez le commerce",
+      "description": "Découvrez des produits, des services et des possibilités d'échange.",
+      "products": "Produits",
+      "services": "Services",
+      "discover": "Découvrir",
+      "trustedExchange": "Échanges de confiance"
+    },
+    "progress": {
+      "title": "Votre progression",
+      "description": "Suivez vos découvertes et vos activités."
+    },
+    "saveInterest": "Enregistrer cet intérêt",
+    "completedButton": "Marquer comme terminé",
+    "savedNotice": "Votre intérêt a été enregistré.",
+    "postSavedNotice": "Votre publication a été enregistrée.",
+    "footer": "Continuez à explorer. Votre monde évolue avec vous."
+  },
+  "portals": {
+    "title": "Portails du monde",
+    "description": "Accédez à des espaces numériques conçus pour vos intérêts.",
+    "open": "Ouvrir le portail",
+    "discover": {
+      "name": "Portail Découverte",
+      "description": "Explorez de nouvelles idées et de nouveaux horizons.",
+      "feature1": "Découvertes personnalisées",
+      "feature2": "Sujets tendance",
+      "feature3": "Nouvelles expériences"
+    },
+    "learning": {
+      "name": "Portail Apprentissage",
+      "description": "Développez vos connaissances à votre rythme.",
+      "feature1": "Cours interactifs",
+      "feature2": "Développement des compétences",
+      "feature3": "Parcours d'apprentissage"
+    },
+    "entertainment": {
+      "name": "Portail Divertissement",
+      "description": "Découvrez des expériences créatives et divertissantes.",
+      "feature1": "Jeux et activités",
+      "feature2": "Musique et vidéos",
+      "feature3": "Histoires et créativité"
+    },
+    "social": {
+      "name": "Portail Communauté",
+      "description": "Rencontrez des personnes et participez à des communautés.",
+      "feature1": "Communautés",
+      "feature2": "Conversations",
+      "feature3": "Centres d'intérêt partagés"
+    }
+  },
+  "players": {
+    "title": "Les explorateurs du monde",
+    "description": "Découvrez les personnes et les communautés qui donnent vie à E-WORLD.",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "activeNow": "Actifs maintenant",
+    "viewProfile": "Voir le profil",
+    "connect": "Se connecter",
+    "message": "Envoyer un message",
+    "roles": {
+      "explorer": "Explorateur",
+      "learner": "Apprenant",
+      "creator": "Créateur",
+      "professional": "Professionnel",
+      "community": "Membre de la communauté"
+    },
+    "activities": {
+      "exploring": "Explore le monde",
+      "learning": "Apprend de nouvelles compétences",
+      "creating": "Crée quelque chose",
+      "connecting": "Échange avec la communauté"
+    }
+  },
+  "theme": {
+    "title": "Personnalisez votre univers",
+    "description": "Choisissez l'ambiance visuelle de votre monde.",
+    "chooseTheme": "Choisir un thème",
+    "apply": "Appliquer le thème",
+    "active": "Thème actif",
+    "themes": {
+      "yash": "Cosmos profond",
+      "anjan": "Nébuleuse lumineuse",
+      "daniel": "Galaxie infinie",
+      "emre": "Horizon cosmique",
+      "lidia": "Rêve céleste",
+      "nerd": "Espace mystérieux",
+      "tahmetler": "Univers étoilé"
+    }
+  }
+}

@@ -1,0 +1,383 @@
+{
+    "common": {
+        "home": "Inicio",
+        "explore": "Explorar",
+        "learning": "Aprendizaje",
+        "entertainment": "Entretenimiento",
+        "social": "Social",
+        "opportunities": "Oportunidades",
+        "marketplace": "Mercado",
+        "close": "Cerrar",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "back": "Atrás",
+        "next": "Siguiente",
+        "completed": "Completado",
+        "continue": "Continuar",
+        "search": "Buscar",
+        "yourWorld": "Tu mundo",
+        "returnToWorld": "Volver a mi mundo",
+        "loading": "Cargando",
+        "minutes": "{{count}} min",
+        "hours": "{{count}} horas"
+    },
+    "language": {
+        "label": "Idioma",
+        "choose": "Elige tu idioma",
+        "search": "Buscar idiomas",
+        "updated": "Idioma actualizado"
+    },
+    "navigation": {
+        "brand": "Explora tus posibilidades",
+        "searchDistricts": "Buscar distritos",
+        "goBack": "Ir atrás",
+        "goForward": "Ir adelante",
+        "expandSidebar": "Expandir barra lateral",
+        "collapseSidebar": "Contraer barra lateral",
+        "exploreDistricts": "Explorar distritos",
+        "noDistricts": "Ningún distrito coincide con tu búsqueda",
+        "worldReady": "Tu mundo está listo para explorar",
+        "returnHome": "Volver a tu mundo",
+        "categories": {
+            "discover": "Tu mundo",
+            "learning": "Conocimiento",
+            "entertainment": "Experiencias",
+            "social": "Comunidad",
+            "opportunities": "Tu futuro",
+            "marketplace": "Comercio"
+        }
+    },
+    "home": {
+        "eyebrow": "TU MUNDO, SIN LÍMITES",
+        "welcome": "Bienvenido a tu mundo",
+        "title": "¿Adónde quieres ir?",
+        "description": "Descubre ideas, personas, experiencias y oportunidades más allá de tu mundo cotidiano.",
+        "searchPlaceholder": "¿Qué te gustaría explorar?",
+        "districtsTitle": "Explora tus distritos",
+        "districtsDescription": "Cada distrito abre una nueva posibilidad.",
+        "possibilitiesTitle": "El mundo es más grande que tu rutina.",
+        "possibilitiesDescription": "Descubre algo nuevo, aprende algo útil y encuentra tu próxima oportunidad.",
+        "quickLinks": "Tus accesos directos",
+        "continueExploring": "Seguir explorando",
+        "ideasForYou": "Ideas para ti",
+        "savedSpaces": "Tus espacios guardados",
+        "footer": "Un mundo de posibilidades, conectado."
+    },
+    "districts": {
+        "discover": {
+            "name": "Descubrir",
+            "description": "Encuentra nuevas ideas, experiencias y posibilidades."
+        },
+        "learning": {
+            "name": "Aprendizaje",
+            "description": "Desarrolla habilidades y amplía tus conocimientos."
+        },
+        "entertainment": {
+            "name": "Entretenimiento",
+            "description": "Disfruta de historias, juegos y experiencias creativas."
+        },
+        "social": {
+            "name": "Social",
+            "description": "Conecta con personas e intereses compartidos."
+        },
+        "opportunities": {
+            "name": "Carreras y proyectos",
+            "description": "Explora carreras, proyectos y oportunidades."
+        },
+        "marketplace": {
+            "name": "Mercado",
+            "description": "Descubre productos, servicios y recursos útiles."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "eyebrow": "TU FEED PERSONAL DE DESCUBRIMIENTOS",
+            "title": "Algo nuevo te está esperando.",
+            "description": "Explora diferentes caminos y decide qué merece tu atención.",
+            "items": {
+                "learn": {
+                    "type": "Aprendizaje",
+                    "title": "Aprende algo útil hoy",
+                    "detail": "Convierte 15 minutos en una nueva habilidad.",
+                    "action": "Abrir Aprendizaje"
+                },
+                "community": {
+                    "type": "Comunidad",
+                    "title": "Encuentra a tu gente",
+                    "detail": "Explora comunidades con intereses compartidos.",
+                    "action": "Explorar Social"
+                },
+                "opportunities": {
+                    "type": "Oportunidades",
+                    "title": "Da tu próximo paso",
+                    "detail": "Descubre proyectos y oportunidades.",
+                    "action": "Explorar oportunidades"
+                }
+            }
+        },
+        "learning": {
+            "eyebrow": "TU ESPACIO DE APRENDIZAJE",
+            "title": "El conocimiento se convierte en capacidad.",
+            "description": "Elige una ruta de aprendizaje. Completa una lección y sigue tu progreso.",
+            "items": {
+                "digitalSkills": {
+                    "type": "Tecnología",
+                    "title": "Fundamentos de habilidades digitales",
+                    "detail": "Comprende el mundo digital y sus herramientas."
+                },
+                "business": {
+                    "type": "Negocios",
+                    "title": "Fundamentos del emprendimiento",
+                    "detail": "Aprende cómo las ideas se convierten en productos útiles."
+                },
+                "thinking": {
+                    "type": "Crecimiento personal",
+                    "title": "Pensamiento crítico",
+                    "detail": "Practica cómo hacer mejores preguntas y resolver problemas."
+                }
+            },
+            "markComplete": "Marcar lección como completada"
+        },
+        "entertainment": {
+            "eyebrow": "EL DISTRITO DEL ENTRETENIMIENTO",
+            "title": "Juega. Crea. Experimenta.",
+            "description": "Acepta un pequeño reto o explora experiencias creativas.",
+            "interactive": "RETO INTERACTIVO",
+            "question": "PREGUNTA {{current}} DE {{total}}",
+            "completedStatus": "COMPLETADO",
+            "challengeCompleted": "¡Reto completado!",
+            "brainSprint": "Has completado el desafío mental. Inténtalo de nuevo para mejorar tu puntuación.",
+            "playAgain": "Jugar de nuevo",
+            "seeResults": "Ver resultados",
+            "nextQuestion": "Siguiente pregunta",
+            "items": {
+                "brain": {
+                    "type": "Reto rápido",
+                    "title": "El desafío mental de 5 preguntas",
+                    "detail": "Pon a prueba tu razonamiento con cinco preguntas."
+                },
+                "creative": {
+                    "type": "Reto creativo",
+                    "title": "Inventa algo nuevo",
+                    "detail": "Convierte un objeto cotidiano en una idea extraordinaria."
+                },
+                "curiosity": {
+                    "type": "Exploración",
+                    "title": "El desafío de la curiosidad",
+                    "detail": "Encuentra un tema nuevo que nunca hayas explorado."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "¿Qué actividad demuestra mejor el pensamiento crítico?",
+                    "options": [
+                        "Aceptar todas las afirmaciones inmediatamente",
+                        "Examinar las pruebas antes de decidir",
+                        "Evitar las preguntas difíciles"
+                    ]
+                },
+                {
+                    "question": "¿Cuál es un primer paso útil para resolver un problema?",
+                    "options": [
+                        "Comprender el problema",
+                        "Ignorar los detalles",
+                        "Elegir una solución al azar"
+                    ]
+                },
+                {
+                    "question": "¿Qué ayuda a convertir una idea en un producto útil?",
+                    "options": [
+                        "No probarlo nunca",
+                        "Mantenerlo en secreto para siempre",
+                        "Comprender las necesidades de las personas y ponerlo a prueba"
+                    ]
+                },
+                {
+                    "question": "¿Cuál es una buena manera de mejorar una habilidad?",
+                    "options": [
+                        "Practicar y recibir comentarios",
+                        "Evitar cometer errores",
+                        "Solo leer sobre ella"
+                    ]
+                },
+                {
+                    "question": "¿Qué debes hacer cuando una información parece dudosa?",
+                    "options": [
+                        "Compartirla inmediatamente",
+                        "Comprobar fuentes fiables",
+                        "Suponer que es verdadera"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "eyebrow": "EL DISTRITO DE LA COMUNIDAD",
+            "title": "Las ideas conectan a las personas.",
+            "description": "Inicia una conversación o comparte algo que merezca debatirse.",
+            "composerLabel": "¿Qué tienes en mente?",
+            "placeholder": "Comparte una idea, pregunta o descubrimiento...",
+            "savePost": "Guardar publicación",
+            "board": "Tu tablón de la comunidad local",
+            "localOnly": "Visible solo en este navegador",
+            "emptyTitle": "Inicia la primera conversación",
+            "emptyDescription": "Tus publicaciones guardadas aparecerán aquí.",
+            "yourPost": "Tu publicación"
+        },
+        "opportunities": {
+            "eyebrow": "TU PUERTA A LAS OPORTUNIDADES",
+            "title": "Convierte tu potencial en progreso.",
+            "description": "Explora posibles caminos y guarda los que quieras seguir.",
+            "items": {
+                "career": {
+                    "type": "Ruta profesional",
+                    "title": "Explora opciones profesionales",
+                    "detail": "Identifica puestos que coincidan con tus intereses."
+                },
+                "project": {
+                    "type": "Ruta de proyectos",
+                    "title": "Crea un proyecto para tu portafolio",
+                    "detail": "Demuestra lo que eres capaz de hacer."
+                },
+                "volunteer": {
+                    "type": "Ruta comunitaria",
+                    "title": "Haz voluntariado y contribuye",
+                    "detail": "Encuentra formas de poner tus habilidades en práctica."
+                }
+            }
+        },
+        "marketplace": {
+            "eyebrow": "EL MERCADO DIGITAL",
+            "title": "Descubre cosas que merecen explorarse.",
+            "description": "Guarda productos y servicios que te interesen. Las transacciones reales se conectarán más adelante.",
+            "items": {
+                "resources": {
+                    "type": "Productos digitales",
+                    "title": "Recursos digitales de aprendizaje",
+                    "detail": "Explora materiales digitales útiles."
+                },
+                "services": {
+                    "type": "Servicios creativos",
+                    "title": "Servicios creativos y profesionales",
+                    "detail": "Descubre los servicios que ofrecen los creadores."
+                },
+                "technology": {
+                    "type": "Tecnología",
+                    "title": "Tecnología y herramientas",
+                    "detail": "Explora herramientas que te ayudan a trabajar y crear."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completados",
+        "saveInterest": "Guardar este interés",
+        "completedButton": "Completado",
+        "savedNotice": "Progreso guardado en este dispositivo.",
+        "postSavedNotice": "Tu publicación se ha guardado en este dispositivo. No se ha compartido públicamente.",
+        "footer": "Tú decides cómo dar forma a tu camino. Explora a tu propio ritmo."
+    },
+    "portals": {
+        "eyebrow": "TU MUNDO SE ESTÁ EXPANDIENDO",
+        "title": "Elige un mundo para explorar.",
+        "description": "Cada puerta conduce a una posibilidad diferente.",
+        "available": "{{count}} MUNDOS DISPONIBLES",
+        "explore": "EXPLORAR",
+        "enter": "Entrar en este mundo",
+        "welcome": "BIENVENIDO A TU PRÓXIMA EXPERIENCIA",
+        "initialized": "ESPACIO DE EXPERIENCIA INICIALIZADO",
+        "worlds": {
+            "learning": {
+                "name": "Universo del Aprendizaje",
+                "category": "CONOCIMIENTO",
+                "description": "Explora habilidades, ideas, cursos y nuevas formas de comprender el mundo.",
+                "features": [
+                    "Rutas de habilidades",
+                    "Lecciones interactivas",
+                    "Comunidades de aprendizaje"
+                ]
+            },
+            "entertainment": {
+                "name": "Ciudad del Entretenimiento",
+                "category": "EXPERIENCIAS",
+                "description": "Descubre historias, juegos, creadores, música y experiencias.",
+                "features": [
+                    "Historias interactivas",
+                    "Juegos y diversión",
+                    "Espacios para creadores"
+                ]
+            },
+            "community": {
+                "name": "Universo Social",
+                "category": "CONEXIÓN",
+                "description": "Conoce personas, crea comunidades y explora intereses compartidos.",
+                "features": [
+                    "Comunidades de intereses",
+                    "Espacios compartidos",
+                    "Conversaciones globales"
+                ]
+            },
+            "opportunities": {
+                "name": "Puerta de las Oportunidades",
+                "category": "POSIBILIDADES",
+                "description": "Descubre carreras, trabajos, proyectos y oportunidades en todo el mundo.",
+                "features": [
+                    "Descubrimiento profesional",
+                    "Proyectos y trabajos",
+                    "Portafolio personal"
+                ]
+            }
+        }
+    },
+    "players": {
+        "eyebrow": "LAS PERSONAS DE E-WORLD",
+        "title": "Un mundo cobra vida gracias a su gente.",
+        "description": "Crea tu identidad y descubre quién más habita este universo.",
+        "preview": "VISTA PREVIA DEL MUNDO",
+        "yourAvatar": "Tu avatar",
+        "digitalUniverse": "TU UNIVERSO DIGITAL",
+        "identity": "TU IDENTIDAD EN EL MUNDO",
+        "customize": "Personalizar avatar",
+        "otherInhabitants": "Otros habitantes",
+        "illustrative": "Personajes ilustrativos del mundo",
+        "makeYours": "HAZ TUYO ESTE MUNDO",
+        "createIdentity": "Crea tu identidad",
+        "chooseAppearance": "Elige cómo quieres aparecer en E-World.",
+        "displayName": "Nombre visible",
+        "namePlaceholder": "Introduce tu nombre en el mundo",
+        "chooseAvatar": "Elige tu avatar",
+        "saveIdentity": "Guardar mi identidad",
+        "nameRequired": "Elige un nombre para tu avatar.",
+        "updated": "Tu identidad en el mundo se ha actualizado.",
+        "saveFailed": "Tu identidad se ha actualizado durante esta sesión, pero no se pudo guardar en este dispositivo.",
+        "avatarRoles": {
+            "explorer": "Explorador",
+            "creator": "Creador",
+            "thinker": "Pensador",
+            "athlete": "Aventurero",
+            "dreamer": "Soñador",
+            "robot": "Digital"
+        },
+        "activities": {
+            "exploringLearning": "Explorando Aprendizaje",
+            "creating": "Creando algo",
+            "discovering": "Descubriendo el mundo",
+            "visitingEntertainment": "Visitando Entretenimiento"
+        }
+    },
+    "theme": {
+        "trigger": "Tema",
+        "change": "Cambiar fondo cósmico",
+        "changeTitle": "Cambiar fondo",
+        "closeSelector": "Cerrar selector de temas",
+        "chooseBackground": "Elige tu fondo cósmico",
+        "atmosphere": "Tu atmósfera",
+        "description": "Elige el espacio que mejor se adapte a ti.",
+        "themes": {
+            "yash": "Cosmos profundo",
+            "anjan": "Nebulosa",
+            "daniel": "Materia oscura",
+            "emre": "Horizonte azul",
+            "lidia": "Deriva estelar",
+            "nerd": "Horizonte de sucesos",
+            "tahmetler": "Espacio exterior"
+        }
+    }
+}

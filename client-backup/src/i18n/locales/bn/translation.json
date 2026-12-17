@@ -1,0 +1,440 @@
+{
+    "common": {
+        "home": "হোম",
+        "explore": "অন্বেষণ করুন",
+        "learning": "শিক্ষা",
+        "entertainment": "বিনোদন",
+        "social": "সামাজিক",
+        "opportunities": "সুযোগ",
+        "marketplace": "বাজার",
+        "close": "বন্ধ করুন",
+        "save": "সংরক্ষণ করুন",
+        "cancel": "বাতিল করুন",
+        "back": "পেছনে",
+        "next": "পরবর্তী",
+        "completed": "সম্পন্ন",
+        "continue": "চালিয়ে যান",
+        "search": "খুঁজুন",
+        "yourWorld": "আপনার জগৎ",
+        "returnToWorld": "আপনার জগতে ফিরে যান",
+        "loading": "লোড হচ্ছে",
+        "minutes": "মিনিট",
+        "hours": "ঘণ্টা"
+    },
+    "language": {
+        "label": "ভাষা",
+        "choose": "ভাষা নির্বাচন করুন",
+        "search": "ভাষা খুঁজুন",
+        "updated": "ভাষা সফলভাবে পরিবর্তন করা হয়েছে"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "এলাকা খুঁজুন",
+        "goBack": "পেছনে যান",
+        "goForward": "সামনে যান",
+        "expandSidebar": "সাইডবার প্রসারিত করুন",
+        "collapseSidebar": "সাইডবার সংকুচিত করুন",
+        "exploreDistricts": "এলাকাগুলো ঘুরে দেখুন",
+        "noDistricts": "কোনো এলাকা পাওয়া যায়নি",
+        "worldReady": "আপনার জগৎ প্রস্তুত",
+        "returnHome": "হোমে ফিরে যান",
+        "categories": {
+            "discover": "আপনার জগৎ",
+            "learning": "জ্ঞান",
+            "entertainment": "অভিজ্ঞতা",
+            "social": "সম্প্রদায়",
+            "opportunities": "আপনার ভবিষ্যৎ",
+            "marketplace": "বাণিজ্য"
+        }
+    },
+    "home": {
+        "eyebrow": "আপনার ডিজিটাল মহাবিশ্ব",
+        "welcome": "আপনার জগতে স্বাগতম",
+        "title": "সীমাহীন সম্ভাবনার জগৎ",
+        "description": "আপনার আগ্রহকে কেন্দ্র করে তৈরি ডিজিটাল জগতে অন্বেষণ করুন, শিখুন, যোগাযোগ গড়ে তুলুন এবং নতুন সুযোগ আবিষ্কার করুন।",
+        "searchPlaceholder": "আজ আপনি কী আবিষ্কার করতে চান?",
+        "districtsTitle": "এলাকাগুলো ঘুরে দেখুন",
+        "districtsDescription": "নতুন স্থান, সম্প্রদায় এবং সুযোগ আবিষ্কার করুন।",
+        "possibilitiesTitle": "সীমাহীন সম্ভাবনা",
+        "possibilitiesDescription": "আপনার আগ্রহ আপনার পথ নির্ধারণ করে। আপনার জগৎ আপনার সঙ্গে এগিয়ে যায়।",
+        "quickLinks": "দ্রুত প্রবেশ",
+        "continueExploring": "অন্বেষণ চালিয়ে যান",
+        "ideasForYou": "আপনার জন্য কিছু ধারণা",
+        "savedSpaces": "সংরক্ষিত স্থান",
+        "footer": "একটি জগৎ। অসংখ্য সম্ভাবনা।"
+    },
+    "districts": {
+        "discover": {
+            "name": "আবিষ্কার",
+            "description": "নতুন স্থান, ধারণা, বিষয় এবং সুযোগ অন্বেষণ করুন।"
+        },
+        "learning": {
+            "name": "শিক্ষা",
+            "description": "জ্ঞান অর্জন করুন, দক্ষতা বাড়ান এবং শেখার নতুন পদ্ধতি আবিষ্কার করুন।"
+        },
+        "entertainment": {
+            "name": "বিনোদন",
+            "description": "চলচ্চিত্র, সংগীত, গেম, সৃজনশীলতা এবং আকর্ষণীয় অভিজ্ঞতা উপভোগ করুন।"
+        },
+        "social": {
+            "name": "সম্প্রদায়",
+            "description": "নতুন মানুষের সঙ্গে পরিচিত হন, যোগাযোগ করুন এবং সম্প্রদায় গড়ে তুলুন।"
+        },
+        "opportunities": {
+            "name": "সুযোগ",
+            "description": "চাকরি, প্রকল্প, পেশাগত পথ এবং উন্নতির সুযোগ খুঁজুন।"
+        },
+        "marketplace": {
+            "name": "বাজার",
+            "description": "পণ্য, পরিষেবা এবং নির্ভরযোগ্য বাণিজ্যিক সুযোগ আবিষ্কার করুন।"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "নতুন কিছু আবিষ্কার করুন",
+            "description": "আপনার আগ্রহের সঙ্গে মেলে এমন বিষয়, স্থান এবং ধারণা খুঁজে নিন।",
+            "action": "অন্বেষণ শুরু করুন",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "প্রতিদিন নতুন কিছু শিখুন",
+            "description": "ইন্টারঅ্যাকটিভ শিক্ষার অভিজ্ঞতার মাধ্যমে আপনার জ্ঞান ও দক্ষতা বাড়ান।",
+            "action": "শেখা শুরু করুন",
+            "quizTitle": "আপনার জ্ঞান যাচাই করুন",
+            "quizDescription": "প্রশ্নগুলোর উত্তর দিন এবং আপনার জ্ঞান পরীক্ষা করুন।",
+            "question": "প্রশ্ন",
+            "correct": "সঠিক উত্তর!",
+            "incorrect": "পুরোপুরি সঠিক নয়। আবার চেষ্টা করুন।",
+            "nextQuestion": "পরবর্তী প্রশ্ন",
+            "finishQuiz": "কুইজ শেষ করুন",
+            "quizComplete": "কুইজ সম্পন্ন হয়েছে",
+            "score": "আপনার স্কোর",
+            "questions": {
+                "q1": "মানুষকে জ্ঞান অর্জনে কী সাহায্য করে?",
+                "q1Options": {
+                    "a": "শেখা",
+                    "b": "তথ্য উপেক্ষা করা",
+                    "c": "অনুশীলন এড়িয়ে চলা"
+                },
+                "q2": "কোন দক্ষতা সমস্যা সমাধানে সাহায্য করে?",
+                "q2Options": {
+                    "a": "সমালোচনামূলক চিন্তাভাবনা",
+                    "b": "অনুমান করা",
+                    "c": "তথ্য উপেক্ষা করা"
+                }
+            },
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "বিনোদনের জগৎ আবিষ্কার করুন",
+            "description": "সংগীত, ভিডিও, গেম এবং সৃজনশীল বিষয়বস্তু উপভোগ করুন।",
+            "action": "বিনোদন অন্বেষণ করুন",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "বিশ্বের সঙ্গে সংযুক্ত হন",
+            "description": "সমমনা মানুষ খুঁজুন, ধারণা বিনিময় করুন এবং সম্প্রদায় গড়ে তুলুন।",
+            "action": "সম্প্রদায়ে যোগ দিন",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "আপনার ভবিষ্যৎ গড়ুন",
+            "description": "চাকরি, প্রকল্প, সহযোগিতা এবং পেশাগত উন্নতির সুযোগ আবিষ্কার করুন।",
+            "action": "সুযোগ খুঁজুন",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "আস্থার সঙ্গে কেনাকাটা করুন",
+            "description": "পণ্য, পরিষেবা এবং নিরাপদ বাণিজ্যের সুযোগ আবিষ্কার করুন।",
+            "action": "বাজারে যান",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "আগ্রহ সংরক্ষণ করুন",
+        "completedButton": "সম্পন্ন হিসেবে চিহ্নিত করুন",
+        "savedNotice": "আপনার আগ্রহ সংরক্ষণ করা হয়েছে।",
+        "postSavedNotice": "আপনার পোস্ট সফলভাবে সংরক্ষণ করা হয়েছে।",
+        "footer": "অন্বেষণ চালিয়ে যান। আপনার জগৎ আপনার সঙ্গে এগিয়ে যায়।"
+    },
+    "portals": {
+        "title": "আপনার পোর্টাল",
+        "description": "আপনার পছন্দের স্থানগুলোতে দ্রুত প্রবেশ করুন।",
+        "open": "পোর্টাল খুলুন",
+        "worlds": {
+            "learning": {
+                "name": "জ্ঞানের জগৎ",
+                "description": "শিখুন, অন্বেষণ করুন এবং নতুন দক্ষতা অর্জন করুন।",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ],
+                "category": "KNOWLEDGE"
+            },
+            "entertainment": {
+                "name": "বিনোদনের জগৎ",
+                "description": "বিনোদন, সৃজনশীলতা এবং আকর্ষণীয় বিষয়বস্তু আবিষ্কার করুন।",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "category": "EXPERIENCES"
+            },
+            "social": {
+                "name": "সম্প্রদায়ের জগৎ",
+                "description": "যোগাযোগ করুন, ধারণা ভাগ করুন এবং নতুন মানুষের সঙ্গে পরিচিত হন।",
+                "features": "সম্প্রদায়, আলোচনা এবং সামাজিক সংযোগ"
+            },
+            "opportunities": {
+                "name": "সুযোগের জগৎ",
+                "description": "আপনার কর্মজীবন এগিয়ে নিন এবং নতুন সুযোগ খুঁজুন।",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "category": "POSSIBILITIES"
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "জগতের অনুসন্ধানকারীরা",
+        "description": "যারা শেখে, সৃষ্টি করে, যোগাযোগ গড়ে তোলে এবং নতুন কিছু আবিষ্কার করে।",
+        "online": "অনলাইনে",
+        "offline": "অফলাইনে",
+        "viewProfile": "প্রোফাইল দেখুন",
+        "editProfile": "প্রোফাইল সম্পাদনা করুন",
+        "saveProfile": "প্রোফাইল সংরক্ষণ করুন",
+        "avatar": "অ্যাভাটার",
+        "chooseAvatar": "অ্যাভাটার নির্বাচন করুন",
+        "displayName": "প্রদর্শিত নাম",
+        "role": "ভূমিকা",
+        "roles": {
+            "explorer": "অনুসন্ধানকারী",
+            "learner": "শিক্ষার্থী",
+            "creator": "স্রষ্টা",
+            "professional": "পেশাজীবী",
+            "community": "সম্প্রদায়ের সদস্য"
+        },
+        "activity": "সাম্প্রতিক কার্যকলাপ",
+        "activities": {
+            "learning": "শিখছে",
+            "exploring": "অন্বেষণ করছে",
+            "creating": "সৃষ্টি করছে",
+            "connecting": "যোগাযোগ করছে",
+            "working": "কাজ করছে",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "namePlaceholder": "Enter your world name",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "আপনার মহাবিশ্ব বেছে নিন",
+        "description": "আপনার মেজাজ অনুযায়ী আপনার জগতের চেহারা সাজান।",
+        "choose": "থিম নির্বাচন করুন",
+        "active": "বর্তমান থিম",
+        "themes": {
+            "yash": "গভীর মহাকাশ",
+            "anjan": "মহাজাগতিক যাত্রা",
+            "daniel": "স্বর্গীয় দিগন্ত",
+            "emre": "ছায়াপথের আলো",
+            "lidia": "মহাজাগতিক স্বপ্ন",
+            "nerd": "অসীম মহাবিশ্ব",
+            "tahmetler": "তারাভরা মহাকাশ"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

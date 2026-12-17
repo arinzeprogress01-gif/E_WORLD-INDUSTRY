@@ -1,0 +1,462 @@
+{
+    "common": {
+        "home": "Главная",
+        "explore": "Исследовать",
+        "learning": "Обучение",
+        "entertainment": "Развлечения",
+        "social": "Общение",
+        "opportunities": "Возможности",
+        "marketplace": "Маркетплейс",
+        "close": "Закрыть",
+        "save": "Сохранить",
+        "cancel": "Отмена",
+        "back": "Назад",
+        "next": "Далее",
+        "completed": "Завершено",
+        "continue": "Продолжить",
+        "search": "Поиск",
+        "yourWorld": "Ваш мир",
+        "returnToWorld": "Вернуться в свой мир",
+        "loading": "Загрузка",
+        "minutes": "минут",
+        "hours": "часов"
+    },
+    "language": {
+        "label": "Язык",
+        "choose": "Выберите язык",
+        "search": "Поиск языка",
+        "updated": "Язык обновлён"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "Поиск районов",
+        "goBack": "Предыдущая страница",
+        "goForward": "Следующая страница",
+        "expandSidebar": "Развернуть боковую панель",
+        "collapseSidebar": "Свернуть боковую панель",
+        "exploreDistricts": "Исследовать районы",
+        "noDistricts": "Районы не найдены",
+        "worldReady": "Ваш мир готов",
+        "returnHome": "Вернуться на главную",
+        "categories": {
+            "discover": "Ваш мир",
+            "learning": "Знания",
+            "entertainment": "Впечатления",
+            "social": "Сообщество",
+            "opportunities": "Ваше будущее",
+            "marketplace": "Торговля"
+        }
+    },
+    "home": {
+        "eyebrow": "ОДИН МИР. БЕЗГРАНИЧНЫЕ ВОЗМОЖНОСТИ.",
+        "welcome": "Добро пожаловать в ваш мир",
+        "title": "Откройте мир без границ.",
+        "description": "Откройте персонализированную цифровую вселенную, созданную с учётом ваших интересов, амбиций и возможностей.",
+        "searchPlaceholder": "Что вы хотите открыть сегодня?",
+        "districtsTitle": "Исследуйте районы",
+        "districtsDescription": "Каждый район открывает путь к новым впечатлениям, знаниям и возможностям.",
+        "possibilitiesTitle": "Мир возможностей",
+        "possibilitiesDescription": "Учитесь, создавайте, делитесь и общайтесь с людьми по всему миру.",
+        "quickLinks": "Быстрые ссылки",
+        "continueExploring": "Продолжить исследование",
+        "ideasForYou": "Идеи для вас",
+        "savedSpaces": "Ваши сохранённые пространства",
+        "footer": "Ваш мир. Ваш путь. Ваши возможности."
+    },
+    "districts": {
+        "discover": {
+            "name": "Открытия",
+            "description": "Исследуйте новые места, идеи, тенденции и впечатления."
+        },
+        "learning": {
+            "name": "Обучение",
+            "description": "Расширяйте свои знания и развивайте новые навыки."
+        },
+        "entertainment": {
+            "name": "Развлечения",
+            "description": "Открывайте истории, игры, музыку и захватывающие впечатления."
+        },
+        "social": {
+            "name": "Сообщество",
+            "description": "Знакомьтесь с людьми, делитесь идеями и устанавливайте связи."
+        },
+        "opportunities": {
+            "name": "Возможности",
+            "description": "Находите работу, проекты, задания и карьерные перспективы."
+        },
+        "marketplace": {
+            "name": "Торговля",
+            "description": "Открывайте товары, услуги и новые возможности для обмена."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "Откройте свой мир",
+            "description": "Исследуйте материалы и впечатления, соответствующие вашим интересам.",
+            "featured": "Рекомендуемое",
+            "trending": "В тренде",
+            "recommended": "Рекомендовано для вас",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "Узнайте что-то новое",
+            "description": "Превратите любознательность в знания и навыки.",
+            "startLearning": "Начать обучение",
+            "courses": "Курсы",
+            "skills": "Навыки",
+            "quizTitle": "Проверьте свои знания",
+            "quizQuestion": "Какая планета известна как Красная планета?",
+            "quizOption1": "Венера",
+            "quizOption2": "Марс",
+            "quizOption3": "Юпитер",
+            "quizOption4": "Меркурий",
+            "quizCorrect": "Правильный ответ!",
+            "quizIncorrect": "Не совсем. Попробуйте ещё раз!",
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "Откройте мир развлечений",
+            "description": "Наслаждайтесь историями, играми, музыкой и творчеством.",
+            "watch": "Смотреть",
+            "play": "Играть",
+            "listen": "Слушать",
+            "explore": "Исследовать",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "Общайтесь с миром",
+            "description": "Делитесь идеями, находите сообщества и устанавливайте связи.",
+            "communities": "Сообщества",
+            "discussions": "Обсуждения",
+            "connect": "Присоединиться",
+            "share": "Поделиться",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "Создавайте своё будущее",
+            "description": "Находите возможности для карьерного роста и реализации своих планов.",
+            "jobs": "Вакансии",
+            "gigs": "Разовые задания",
+            "careers": "Карьера",
+            "createPortfolio": "Создать портфолио",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "Откройте мир торговли",
+            "description": "Находите товары, услуги и новые возможности для обмена.",
+            "products": "Товары",
+            "services": "Услуги",
+            "discover": "Открыть",
+            "trustedExchange": "Надёжные сделки",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "Сохранить этот интерес",
+        "completedButton": "Отметить как завершённое",
+        "savedNotice": "Ваш интерес сохранён.",
+        "postSavedNotice": "Ваша публикация сохранена.",
+        "footer": "Продолжайте исследовать. Ваш мир развивается вместе с вами."
+    },
+    "portals": {
+        "title": "Порталы мира",
+        "description": "Получите доступ к цифровым пространствам, созданным с учётом ваших интересов.",
+        "open": "Открыть портал",
+        "discover": {
+            "name": "Портал открытий",
+            "description": "Исследуйте новые идеи и горизонты.",
+            "feature1": "Персонализированные открытия",
+            "feature2": "Популярные темы",
+            "feature3": "Новые впечатления"
+        },
+        "learning": {
+            "name": "Образовательный портал",
+            "description": "Развивайте свои знания в удобном для вас темпе.",
+            "feature1": "Интерактивные курсы",
+            "feature2": "Развитие навыков",
+            "feature3": "Образовательные маршруты"
+        },
+        "entertainment": {
+            "name": "Портал развлечений",
+            "description": "Откройте для себя творческие и развлекательные впечатления.",
+            "feature1": "Игры и занятия",
+            "feature2": "Музыка и видео",
+            "feature3": "Истории и творчество"
+        },
+        "social": {
+            "name": "Портал сообщества",
+            "description": "Знакомьтесь с людьми и присоединяйтесь к сообществам.",
+            "feature1": "Сообщества",
+            "feature2": "Общение",
+            "feature3": "Общие интересы"
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED",
+        "worlds": {
+            "learning": {
+                "name": "Learning Universe",
+                "category": "KNOWLEDGE",
+                "description": "Explore skills, ideas, courses and new ways to understand the world.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ]
+            },
+            "entertainment": {
+                "name": "Entertainment City",
+                "category": "EXPERIENCES",
+                "description": "Discover stories, games, creators, music and experiences.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ]
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            },
+            "opportunities": {
+                "name": "Opportunity Gateway",
+                "category": "POSSIBILITIES",
+                "description": "Discover careers, gigs, projects and opportunities around the world.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ]
+            }
+        }
+    },
+    "players": {
+        "title": "Исследователи мира",
+        "description": "Познакомьтесь с людьми и сообществами, которые делают E-WORLD живым.",
+        "online": "В сети",
+        "offline": "Не в сети",
+        "activeNow": "Сейчас активны",
+        "viewProfile": "Посмотреть профиль",
+        "connect": "Связаться",
+        "message": "Отправить сообщение",
+        "roles": {
+            "explorer": "Исследователь",
+            "learner": "Ученик",
+            "creator": "Создатель",
+            "professional": "Специалист",
+            "community": "Участник сообщества"
+        },
+        "activities": {
+            "exploring": "Исследует мир",
+            "learning": "Изучает новые навыки",
+            "creating": "Создаёт что-то новое",
+            "connecting": "Общается с сообществом",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "displayName": "Display name",
+        "namePlaceholder": "Enter your world name",
+        "chooseAvatar": "Choose your avatar",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "Настройте свою вселенную",
+        "description": "Выберите визуальную атмосферу своего мира.",
+        "chooseTheme": "Выбрать тему",
+        "apply": "Применить тему",
+        "active": "Активная тема",
+        "themes": {
+            "yash": "Глубокий космос",
+            "anjan": "Светящаяся туманность",
+            "daniel": "Бесконечная галактика",
+            "emre": "Космический горизонт",
+            "lidia": "Небесная мечта",
+            "nerd": "Таинственный космос",
+            "tahmetler": "Звёздная вселенная"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

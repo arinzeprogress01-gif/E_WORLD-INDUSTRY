@@ -1,0 +1,440 @@
+{
+    "common": {
+        "home": "الرئيسية",
+        "explore": "استكشف",
+        "learning": "التعلّم",
+        "entertainment": "الترفيه",
+        "social": "المجتمع",
+        "opportunities": "الفرص",
+        "marketplace": "السوق",
+        "close": "إغلاق",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "back": "رجوع",
+        "next": "التالي",
+        "completed": "مكتمل",
+        "continue": "متابعة",
+        "search": "بحث",
+        "yourWorld": "عالمك",
+        "returnToWorld": "العودة إلى عالمك",
+        "loading": "جارٍ التحميل",
+        "minutes": "دقائق",
+        "hours": "ساعات"
+    },
+    "language": {
+        "label": "اللغة",
+        "choose": "اختر اللغة",
+        "search": "ابحث عن لغة",
+        "updated": "تم تغيير اللغة بنجاح"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "searchDistricts": "ابحث عن المناطق",
+        "goBack": "العودة للخلف",
+        "goForward": "التقدم للأمام",
+        "expandSidebar": "توسيع الشريط الجانبي",
+        "collapseSidebar": "طي الشريط الجانبي",
+        "exploreDistricts": "استكشف المناطق",
+        "noDistricts": "لم يتم العثور على مناطق",
+        "worldReady": "عالمك جاهز",
+        "returnHome": "العودة إلى الرئيسية",
+        "categories": {
+            "discover": "عالمك",
+            "learning": "المعرفة",
+            "entertainment": "التجارب",
+            "social": "المجتمع",
+            "opportunities": "مستقبلك",
+            "marketplace": "التجارة"
+        }
+    },
+    "home": {
+        "eyebrow": "كونك الرقمي",
+        "welcome": "مرحباً بك في عالمك",
+        "title": "عالم من الفرص بلا حدود",
+        "description": "استكشف وتعلّم وتواصل واكتشف فرصاً جديدة في عالم رقمي مصمم حول اهتماماتك.",
+        "searchPlaceholder": "ماذا تريد أن تكتشف اليوم؟",
+        "districtsTitle": "استكشف المناطق",
+        "districtsDescription": "اكتشف مساحات ومجتمعات وفرصاً جديدة.",
+        "possibilitiesTitle": "إمكانات بلا حدود",
+        "possibilitiesDescription": "اهتماماتك ترسم طريقك، وعالمك ينمو معك.",
+        "quickLinks": "وصول سريع",
+        "continueExploring": "واصل الاستكشاف",
+        "ideasForYou": "أفكار من أجلك",
+        "savedSpaces": "المساحات المحفوظة",
+        "footer": "عالم واحد. إمكانات لا حصر لها."
+    },
+    "districts": {
+        "discover": {
+            "name": "الاكتشاف",
+            "description": "استكشف أماكن وأفكاراً وموضوعات وفرصاً جديدة."
+        },
+        "learning": {
+            "name": "التعلّم",
+            "description": "اكتسب المعرفة وطوّر مهاراتك واكتشف طرقاً جديدة للتعلّم."
+        },
+        "entertainment": {
+            "name": "الترفيه",
+            "description": "اكتشف الأفلام والموسيقى والألعاب والإبداع والتجارب الممتعة."
+        },
+        "social": {
+            "name": "المجتمع",
+            "description": "تعرّف على أشخاص جدد وتواصل معهم وأنشئ مجتمعات."
+        },
+        "opportunities": {
+            "name": "الفرص",
+            "description": "اكتشف الوظائف والمشاريع والمسارات المهنية وفرص التطور."
+        },
+        "marketplace": {
+            "name": "السوق",
+            "description": "اكتشف المنتجات والخدمات وفرص التجارة الموثوقة."
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "اكتشف أشياء جديدة",
+            "description": "اعثر على موضوعات وأماكن وأفكار تتناسب مع اهتماماتك.",
+            "action": "ابدأ الاستكشاف",
+            "eyebrow": "YOUR PERSONAL DISCOVERY FEED",
+            "items": {
+                "learn": {
+                    "type": "Learning",
+                    "title": "Learn something useful today",
+                    "detail": "Turn 15 minutes into a new skill.",
+                    "action": "Open Learning"
+                },
+                "community": {
+                    "type": "Community",
+                    "title": "Find your people",
+                    "detail": "Explore communities around shared interests.",
+                    "action": "Explore Social"
+                },
+                "opportunities": {
+                    "type": "Opportunities",
+                    "title": "Take your next step",
+                    "detail": "Discover projects and opportunities.",
+                    "action": "Explore Opportunities"
+                }
+            }
+        },
+        "learning": {
+            "title": "تعلّم كل يوم",
+            "description": "طوّر معرفتك ومهاراتك من خلال تجارب تعليمية تفاعلية.",
+            "action": "ابدأ التعلّم",
+            "quizTitle": "اختبر معرفتك",
+            "quizDescription": "أجب عن الأسئلة واكتشف ما تعرفه.",
+            "question": "السؤال",
+            "correct": "إجابة صحيحة!",
+            "incorrect": "ليس تماماً. حاول مرة أخرى.",
+            "nextQuestion": "السؤال التالي",
+            "finishQuiz": "إنهاء الاختبار",
+            "quizComplete": "اكتمل الاختبار",
+            "score": "نتيجتك",
+            "questions": {
+                "q1": "ما الذي يساعد الناس على اكتساب المعرفة؟",
+                "q1Options": {
+                    "a": "التعلّم",
+                    "b": "تجاهل المعلومات",
+                    "c": "تجنّب التطبيق العملي"
+                },
+                "q2": "أي مهارة تساعد على حل المشكلات؟",
+                "q2Options": {
+                    "a": "التفكير النقدي",
+                    "b": "التخمين",
+                    "c": "تجاهل الحقائق"
+                }
+            },
+            "eyebrow": "YOUR LEARNING SPACE",
+            "items": {
+                "digitalSkills": {
+                    "type": "Technology",
+                    "title": "Digital skills foundation",
+                    "detail": "Understand the digital world and its tools."
+                },
+                "business": {
+                    "type": "Business",
+                    "title": "Entrepreneurship basics",
+                    "detail": "Learn how ideas become useful products."
+                },
+                "thinking": {
+                    "type": "Personal growth",
+                    "title": "Critical thinking",
+                    "detail": "Practice asking better questions and solving problems."
+                }
+            },
+            "markComplete": "Mark lesson complete"
+        },
+        "entertainment": {
+            "title": "اكتشف عالم الترفيه",
+            "description": "استمتع بالموسيقى ومقاطع الفيديو والألعاب والمحتوى الإبداعي.",
+            "action": "استكشف الترفيه",
+            "eyebrow": "THE ENTERTAINMENT DISTRICT",
+            "interactive": "INTERACTIVE CHALLENGE",
+            "question": "QUESTION {{current}} OF {{total}}",
+            "completedStatus": "COMPLETED",
+            "challengeCompleted": "Challenge completed!",
+            "brainSprint": "You completed the brain sprint. Try again to improve your score.",
+            "playAgain": "Play again",
+            "seeResults": "See results",
+            "nextQuestion": "Next question",
+            "items": {
+                "brain": {
+                    "type": "Quick challenge",
+                    "title": "The 5-question brain sprint",
+                    "detail": "Test your reasoning with five questions."
+                },
+                "creative": {
+                    "type": "Creative challenge",
+                    "title": "Invent something new",
+                    "detail": "Turn an ordinary object into an extraordinary idea."
+                },
+                "curiosity": {
+                    "type": "Exploration",
+                    "title": "The curiosity challenge",
+                    "detail": "Find a new topic you have never explored."
+                }
+            },
+            "quiz": [
+                {
+                    "question": "Which activity best demonstrates critical thinking?",
+                    "options": [
+                        "Accepting every claim immediately",
+                        "Examining evidence before deciding",
+                        "Avoiding difficult questions"
+                    ]
+                },
+                {
+                    "question": "What is a useful first step when solving a problem?",
+                    "options": [
+                        "Understand the problem",
+                        "Ignore the details",
+                        "Choose a random solution"
+                    ]
+                },
+                {
+                    "question": "What helps an idea become a useful product?",
+                    "options": [
+                        "Never testing it",
+                        "Keeping it secret forever",
+                        "Understanding people's needs and testing it"
+                    ]
+                },
+                {
+                    "question": "Which is a good way to improve a skill?",
+                    "options": [
+                        "Practice and get feedback",
+                        "Avoid making mistakes",
+                        "Only read about it"
+                    ]
+                },
+                {
+                    "question": "What should you do when information seems questionable?",
+                    "options": [
+                        "Share it immediately",
+                        "Check reliable evidence",
+                        "Assume it is true"
+                    ]
+                }
+            ]
+        },
+        "social": {
+            "title": "تواصل مع العالم",
+            "description": "اعثر على أشخاص يشاركونك اهتماماتك وتبادل الأفكار وأنشئ مجتمعات.",
+            "action": "انضم إلى المجتمع",
+            "eyebrow": "THE COMMUNITY DISTRICT",
+            "composerLabel": "What's on your mind?",
+            "placeholder": "Share an idea, question or discovery...",
+            "savePost": "Save post",
+            "board": "Your local community board",
+            "localOnly": "Visible only in this browser",
+            "emptyTitle": "Start the first conversation",
+            "emptyDescription": "Your saved posts will appear here.",
+            "yourPost": "Your post"
+        },
+        "opportunities": {
+            "title": "اصنع مستقبلك",
+            "description": "اكتشف الوظائف والمشاريع والتعاون وفرص التطور المهني.",
+            "action": "اعثر على الفرص",
+            "eyebrow": "YOUR OPPORTUNITY GATEWAY",
+            "items": {
+                "career": {
+                    "type": "Career pathway",
+                    "title": "Explore career directions",
+                    "detail": "Identify roles that match your interests."
+                },
+                "project": {
+                    "type": "Project pathway",
+                    "title": "Build a portfolio project",
+                    "detail": "Create evidence of what you can do."
+                },
+                "volunteer": {
+                    "type": "Community pathway",
+                    "title": "Volunteer and contribute",
+                    "detail": "Find ways to put your abilities to use."
+                }
+            }
+        },
+        "marketplace": {
+            "title": "تسوّق بثقة",
+            "description": "اكتشف المنتجات والخدمات وفرص التجارة الآمنة.",
+            "action": "انتقل إلى السوق",
+            "eyebrow": "THE DIGITAL MARKETPLACE",
+            "items": {
+                "resources": {
+                    "type": "Digital products",
+                    "title": "Digital learning resources",
+                    "detail": "Explore useful digital materials."
+                },
+                "services": {
+                    "type": "Creative services",
+                    "title": "Creative and professional services",
+                    "detail": "Discover services offered by creators."
+                },
+                "technology": {
+                    "type": "Technology",
+                    "title": "Technology and tools",
+                    "detail": "Explore tools that help you work and create."
+                }
+            }
+        },
+        "progress": "{{completed}}/{{total}} Completed",
+        "saveInterest": "حفظ الاهتمام",
+        "completedButton": "وضع علامة كمكتمل",
+        "savedNotice": "تم حفظ اهتمامك.",
+        "postSavedNotice": "تم حفظ منشورك بنجاح.",
+        "footer": "واصل الاستكشاف. عالمك ينمو معك."
+    },
+    "portals": {
+        "title": "بواباتك",
+        "description": "انتقل بسرعة إلى المساحات التي تحبها.",
+        "open": "افتح البوابة",
+        "worlds": {
+            "learning": {
+                "name": "عالم المعرفة",
+                "description": "تعلّم واستكشف وطوّر مهارات جديدة.",
+                "features": [
+                    "Skill journeys",
+                    "Interactive lessons",
+                    "Learning communities"
+                ],
+                "category": "KNOWLEDGE"
+            },
+            "entertainment": {
+                "name": "عالم الترفيه",
+                "description": "اكتشف الترفيه والإبداع والمحتوى الممتع.",
+                "features": [
+                    "Interactive stories",
+                    "Games and play",
+                    "Creator spaces"
+                ],
+                "category": "EXPERIENCES"
+            },
+            "social": {
+                "name": "عالم المجتمع",
+                "description": "تواصل وشارك أفكارك وتعرّف على أشخاص جدد.",
+                "features": "مجتمعات ونقاشات وعلاقات"
+            },
+            "opportunities": {
+                "name": "عالم الفرص",
+                "description": "طوّر مسيرتك المهنية واكتشف فرصاً جديدة.",
+                "features": [
+                    "Career discovery",
+                    "Projects and gigs",
+                    "Personal portfolio"
+                ],
+                "category": "POSSIBILITIES"
+            },
+            "community": {
+                "name": "Social Universe",
+                "category": "CONNECTION",
+                "description": "Meet people, build communities and explore shared interests.",
+                "features": [
+                    "Interest communities",
+                    "Shared spaces",
+                    "Global conversations"
+                ]
+            }
+        },
+        "eyebrow": "YOUR WORLD IS EXPANDING",
+        "available": "{{count}} WORLDS AVAILABLE",
+        "explore": "EXPLORE",
+        "enter": "Enter this world",
+        "welcome": "WELCOME TO YOUR NEXT EXPERIENCE",
+        "initialized": "EXPERIENCE SPACE INITIALIZED"
+    },
+    "players": {
+        "title": "مستكشفو العالم",
+        "description": "أشخاص يتعلّمون ويبدعون ويتواصلون ويستكشفون.",
+        "online": "متصل",
+        "offline": "غير متصل",
+        "viewProfile": "عرض الملف الشخصي",
+        "editProfile": "تعديل الملف الشخصي",
+        "saveProfile": "حفظ الملف الشخصي",
+        "avatar": "الصورة الرمزية",
+        "chooseAvatar": "اختر صورة رمزية",
+        "displayName": "اسم العرض",
+        "role": "الدور",
+        "roles": {
+            "explorer": "مستكشف",
+            "learner": "متعلّم",
+            "creator": "مبدع",
+            "professional": "محترف",
+            "community": "عضو مجتمع"
+        },
+        "activity": "النشاط الأخير",
+        "activities": {
+            "learning": "يتعلّم",
+            "exploring": "يستكشف",
+            "creating": "يبدع",
+            "connecting": "يتواصل",
+            "working": "يعمل",
+            "exploringLearning": "Exploring Learning",
+            "discovering": "Discovering the world",
+            "visitingEntertainment": "Visiting Entertainment"
+        },
+        "eyebrow": "THE PEOPLE OF E-WORLD",
+        "preview": "WORLD PREVIEW",
+        "yourAvatar": "Your avatar",
+        "digitalUniverse": "YOUR DIGITAL UNIVERSE",
+        "identity": "YOUR WORLD IDENTITY",
+        "customize": "Customize avatar",
+        "otherInhabitants": "Other inhabitants",
+        "illustrative": "Illustrative world characters",
+        "makeYours": "MAKE THIS WORLD YOURS",
+        "createIdentity": "Create your identity",
+        "chooseAppearance": "Choose how you want to appear in E-World.",
+        "namePlaceholder": "Enter your world name",
+        "saveIdentity": "Save my identity",
+        "nameRequired": "Choose a name for your avatar.",
+        "updated": "Your world identity has been updated.",
+        "saveFailed": "Your identity is updated for this session, but could not be saved on this device.",
+        "avatarRoles": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Adventurer",
+            "dreamer": "Dreamer",
+            "robot": "Digital"
+        }
+    },
+    "theme": {
+        "title": "اختر كونك",
+        "description": "خصّص مظهر عالمك بما يناسب حالتك المزاجية.",
+        "choose": "اختر سمة",
+        "active": "السمة النشطة",
+        "themes": {
+            "yash": "الفضاء العميق",
+            "anjan": "رحلة كونية",
+            "daniel": "الأفق السماوي",
+            "emre": "التوهج المجرّي",
+            "lidia": "حلم كوني",
+            "nerd": "الكون اللامتناهي",
+            "tahmetler": "الفضاء المرصّع بالنجوم"
+        },
+        "trigger": "Theme",
+        "change": "Change cosmic background",
+        "changeTitle": "Change background",
+        "closeSelector": "Close theme selector",
+        "chooseBackground": "Choose your cosmic background",
+        "atmosphere": "Your atmosphere"
+    }
+}

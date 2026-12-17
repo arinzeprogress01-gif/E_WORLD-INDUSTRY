@@ -1,0 +1,133 @@
+{
+    "common": {
+        "search": "खोजें",
+        "explore": "खोजें",
+        "discover": "जानें",
+        "learnMore": "और जानें",
+        "viewAll": "सभी देखें",
+        "seeMore": "और देखें",
+        "close": "बंद करें",
+        "cancel": "रद्द करें",
+        "save": "सहेजें",
+        "continue": "जारी रखें",
+        "back": "वापस",
+        "next": "अगला",
+        "loading": "लोड हो रहा है...",
+        "error": "कुछ गलत हो गया",
+        "yourWorld": "आपकी दुनिया",
+        "open": "खोलें",
+        "remove": "हटाएँ",
+        "reset": "रीसेट करें",
+        "done": "हो गया"
+    },
+    "language": {
+        "label": "भाषा",
+        "select": "अपनी भाषा चुनें",
+        "current": "वर्तमान भाषा"
+    },
+    "navigation": {
+        "brand": "E-WORLD",
+        "home": "होम",
+        "yourWorld": "आपकी दुनिया",
+        "explore": "खोजें",
+        "discover": "खोजें",
+        "learning": "सीखना",
+        "entertainment": "मनोरंजन",
+        "social": "समुदाय",
+        "opportunities": "अवसर",
+        "marketplace": "बाज़ार",
+        "searchDistricts": "जिले खोजें",
+        "categories": {
+            "discover": "आपकी दुनिया",
+            "learning": "ज्ञान",
+            "entertainment": "अनुभव",
+            "social": "समुदाय",
+            "opportunities": "आपका भविष्य",
+            "marketplace": "व्यापार"
+        }
+    },
+    "home": {
+        "title": "आपकी दुनिया यहाँ से शुरू होती है",
+        "welcome": "आपका स्वागत है",
+        "subtitle": "एक ऐसी दुनिया जहाँ आपकी पसंद आपकी यात्रा तय करती है।",
+        "description": "नई जगहों की खोज करें, कुछ नया सीखें और दुनिया भर के लोगों से जुड़ें।",
+        "exploreWorld": "अपनी दुनिया खोजें",
+        "continueExploring": "खोज जारी रखें",
+        "districtsTitle": "अपनी दुनिया के क्षेत्र",
+        "districtsSubtitle": "अपनी रुचियों के अनुसार अलग-अलग दुनिया में जाएँ।",
+        "possibilitiesTitle": "संभावनाओं की दुनिया",
+        "possibilitiesDescription": "सीखने, जुड़ने, बनाने और आगे बढ़ने के नए रास्ते खोजें।",
+        "ideasForYou": "आपके लिए सुझाव",
+        "savedSpaces": "सहेजे गए स्थान",
+        "quickLinks": "त्वरित लिंक",
+        "footer": "आपकी दुनिया। आपकी पसंद। आपकी यात्रा।",
+        "myWorld": "मेरी दुनिया",
+        "opportunities": "अवसर खोजें",
+        "notifications": "सूचनाएँ",
+        "profile": "प्रोफ़ाइल",
+        "viewAllSpaces": "सभी स्थान देखें",
+        "showLess": "कम दिखाएँ"
+    },
+    "districts": {
+        "discover": {
+            "name": "खोज की दुनिया",
+            "description": "नए विचारों, स्थानों और अनुभवों की खोज करें।"
+        },
+        "learning": {
+            "name": "ज्ञान की दुनिया",
+            "description": "नए कौशल सीखें और अपने ज्ञान को बढ़ाएँ।"
+        },
+        "entertainment": {
+            "name": "मनोरंजन की दुनिया",
+            "description": "फिल्मों, संगीत, खेल और रचनात्मक अनुभवों का आनंद लें।"
+        },
+        "social": {
+            "name": "समुदाय की दुनिया",
+            "description": "लोगों से जुड़ें और अपने विचार साझा करें।"
+        },
+        "opportunities": {
+            "name": "अवसरों की दुनिया",
+            "description": "करियर, काम और नए अवसर खोजें।"
+        },
+        "marketplace": {
+            "name": "व्यापार की दुनिया",
+            "description": "उत्पादों और सेवाओं को खोजें और साझा करें।"
+        }
+    },
+    "experiences": {
+        "discover": {
+            "title": "नई चीज़ें खोजें",
+            "description": "दुनिया भर के नए विचारों और अनुभवों से परिचित हों।",
+            "action": "खोज शुरू करें"
+        },
+        "learning": {
+            "title": "ज्ञान बढ़ाएँ",
+            "description": "अपनी गति से सीखें और नए कौशल विकसित करें।",
+            "action": "सीखना शुरू करें"
+        },
+        "opportunities": {
+            "title": "अपने अवसर बनाएँ",
+            "description": "अपने लक्ष्यों तक पहुँचने के लिए नए रास्ते खोजें।",
+            "action": "अवसर देखें"
+        }
+    },
+    "portals": {
+        "title": "दुनिया के प्रवेश द्वार",
+        "subtitle": "अपनी पसंद की दुनिया में कदम रखें",
+        "explore": "दुनिया में प्रवेश करें"
+    },
+    "players": {
+        "title": "दुनिया के लोग",
+        "subtitle": "अपनी यात्रा में दूसरों से जुड़ें",
+        "createProfile": "अपनी प्रोफ़ाइल बनाएँ",
+        "editProfile": "प्रोफ़ाइल संपादित करें",
+        "saveProfile": "प्रोफ़ाइल सहेजें"
+    },
+    "theme": {
+        "title": "अपनी दुनिया का रूप बदलें",
+        "subtitle": "ऐसा वातावरण चुनें जो आपको पसंद हो",
+        "select": "थीम चुनें",
+        "apply": "थीम लागू करें",
+        "reset": "डिफ़ॉल्ट थीम पर लौटें"
+    }
+}

@@ -1,0 +1,91 @@
+
+.auth-entry-actions {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 9000;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+
+    background: rgba(9, 14, 29, 0.94);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.auth-entry-actions button {
+    min-height: 46px;
+    padding: 0 19px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 160ms ease, filter 160ms ease;
+}
+
+.auth-entry-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.auth-entry-signin {
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f4f5ff;
+}
+
+.auth-entry-signup {
+    border: 0;
+    background: linear-gradient(110deg, #7567ef, #497fe9);
+    color: white;
+}
+
+.auth-entry-signup span {
+    margin-left: 8px;
+}
+
+/* Mobile: float above E-WORLD bottom navigation */
+@media (max-width: 768px) {
+    .auth-entry-actions {
+        right: 12px;
+        bottom: calc(66px + 28px + env(safe-area-inset-bottom, 0px));
+        left: 12px;
+
+        justify-content: stretch;
+        gap: 8px;
+        padding: 7px;
+    }
+
+    .auth-entry-actions button {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .auth-entry-actions {
+        gap: 6px;
+    }
+
+    .auth-entry-actions button {
+        padding: 0 7px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-entry-actions button {
+        transition: none;
+    }
+}

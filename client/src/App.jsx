@@ -17,7 +17,7 @@ import AuthGateway from "./components/auth/AuthGateway.jsx";
 //import { toast } from "./components/notifications/notificationStore.js";
 import CosmicReturnExperience from "./components/cosmic/CosmicReturnExperience.jsx";
 import OnboardingExperience from "./components/onboarding/OnboardingExperience.jsx";
-import ProfileReadyScreen from "./components/onboarding/ProfileReadyScreen.jsx";
+import AdaptiveDashboard from "./dashboard/AdaptiveDashboard.jsx";
 
 const districts = [
   { id: "discover", icon: "discover", color: "violet" },
@@ -595,7 +595,7 @@ const isAuthLink = [
     );
 
     return onboardingFinished
-      ? <ProfileReadyScreen />
+      ? <AdaptiveDashboard />
       : <OnboardingExperience />;
   }
   return (

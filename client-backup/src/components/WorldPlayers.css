@@ -1,0 +1,532 @@
+
+.world-players {
+  position: relative;
+  margin: 55px 0;
+  padding: clamp(20px, 4vw, 42px);
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, .14);
+  border-radius: 28px;
+  color: #f8fafc;
+  background: linear-gradient(145deg, #081b20, #0b1021 65%, #15112a);
+}
+
+.players-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.players-eyebrow,
+.identity-overline {
+  color: #5eead4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.players-heading h2 {
+  max-width: 600px;
+  margin: 10px 0;
+  font-size: clamp(24px, 4vw, 39px);
+  letter-spacing: -1.2px;
+}
+
+.players-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.players-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(94, 234, 212, .2);
+  border-radius: 30px;
+  color: #99f6e4;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.players-status-dot,
+.inhabitant-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, .7);
+}
+
+.players-world-stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(290px, 42vw, 440px);
+  margin: 30px 0 20px;
+  overflow: hidden;
+  border: 1px solid rgba(94, 234, 212, .12);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(45, 212, 191, .13), transparent 45%),
+    linear-gradient(180deg, #101c36, #102d32 70%, #071c23);
+}
+
+.players-world-grid {
+  position: absolute;
+  inset: 35% -20% -50%;
+  opacity: .3;
+  transform: perspective(300px) rotateX(58deg);
+  transform-origin: top;
+  background-image:
+    linear-gradient(rgba(94, 234, 212, .2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 234, 212, .2) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.players-world-sun {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(94, 234, 212, .35), rgba(94, 234, 212, .03) 70%);
+  filter: blur(5px);
+  animation: playerSunPulse 5s ease-in-out infinite;
+}
+
+.players-world-platform {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  width: 210px;
+  height: 75px;
+  border: 1px solid rgba(94, 234, 212, .28);
+  border-radius: 50%;
+  transform: translateX(-50%) rotateX(65deg);
+  background: rgba(45, 212, 191, .07);
+  box-shadow: 0 0 30px rgba(45, 212, 191, .12);
+}
+
+.platform-two {
+  bottom: 11%;
+  left: 23%;
+  width: 145px;
+  height: 55px;
+  opacity: .55;
+}
+
+.platform-three {
+  bottom: 12%;
+  left: 78%;
+  width: 155px;
+  height: 58px;
+  opacity: .55;
+}
+
+.player-character {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  text-align: center;
+  animation: playerHover 4s ease-in-out infinite;
+}
+
+.player-you {
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.inhabitant-1 {
+  top: 44%;
+  left: 16%;
+  animation-delay: -.8s;
+}
+
+.inhabitant-2 {
+  top: 27%;
+  right: 14%;
+  animation-delay: -1.5s;
+}
+
+.inhabitant-3 {
+  top: 57%;
+  left: 36%;
+  animation-delay: -2s;
+}
+
+.inhabitant-4 {
+  top: 55%;
+  right: 30%;
+  animation-delay: -2.7s;
+}
+
+.player-character-avatar {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border: 1px solid rgba(94, 234, 212, .35);
+  border-radius: 50%;
+  background: rgba(8, 30, 39, .92);
+  box-shadow: 0 0 25px rgba(45, 212, 191, .15);
+  font-size: 39px;
+  transition: transform .3s ease;
+}
+
+.player-character:hover .player-character-avatar {
+  transform: scale(1.18) rotate(-5deg);
+}
+
+.player-name-tag {
+  margin-bottom: 7px;
+  padding: 5px 9px;
+  border: 1px solid rgba(94, 234, 212, .25);
+  border-radius: 20px;
+  color: #ccfbf1;
+  background: rgba(3, 15, 24, .8);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.player-shadow {
+  width: 40px;
+  height: 9px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .5);
+  filter: blur(4px);
+}
+
+.player-character-label {
+  max-width: 120px;
+  margin-top: 7px;
+  color: #a5f3fc;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.world-stage-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 14px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(204, 251, 241, .6);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.stage-caption-line {
+  width: 30px;
+  height: 1px;
+  background: rgba(94, 234, 212, .25);
+}
+
+.players-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, .13);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .55);
+}
+
+.your-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.identity-avatar {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  border-radius: 16px;
+  background: rgba(45, 212, 191, .12);
+  font-size: 30px;
+}
+
+.your-identity > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.your-identity strong {
+  font-size: 15px;
+}
+
+.identity-role {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.customize-avatar-button,
+.avatar-save-button {
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 25px;
+  color: #04251d;
+  background: #5eead4;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.customize-avatar-button span {
+  margin-left: 8px;
+}
+
+.inhabitants-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 13px;
+}
+
+.inhabitants-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.inhabitants-heading > span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.inhabitants-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inhabitant-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, .12);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, .55);
+}
+
+.inhabitant-card-avatar {
+  font-size: 25px;
+}
+
+.inhabitant-card > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.inhabitant-card strong {
+  font-size: 11px;
+}
+
+.inhabitant-card > div span {
+  overflow: hidden;
+  color: #94a3b8;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar-notice {
+  color: #5eead4;
+  font-size: 12px;
+}
+
+.avatar-modal-backdrop {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(2, 6, 23, .85);
+  backdrop-filter: blur(15px);
+}
+
+.avatar-modal {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid rgba(94, 234, 212, .22);
+  border-radius: 24px;
+  color: #f8fafc;
+  background: #0b1721;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, .5);
+}
+
+.avatar-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  border: 0;
+  color: #cbd5e1;
+  background: transparent;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.avatar-modal h3 {
+  margin: 12px 0 5px;
+  font-size: 25px;
+}
+
+.avatar-modal p {
+  margin-bottom: 22px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.avatar-name-label {
+  display: block;
+  margin: 17px 0 9px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.avatar-modal input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid rgba(148, 163, 184, .25);
+  border-radius: 11px;
+  outline: none;
+  color: white;
+  background: #111f2b;
+  font: inherit;
+}
+
+.avatar-modal input:focus {
+  border-color: #5eead4;
+}
+
+.avatar-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.avatar-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 5px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 13px;
+  color: white;
+  background: #111f2b;
+  cursor: pointer;
+}
+
+.avatar-choice > span {
+  font-size: 31px;
+}
+
+.avatar-choice small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.avatar-choice-active {
+  border-color: #5eead4;
+  background: rgba(45, 212, 191, .12);
+}
+
+.avatar-save-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+}
+
+@keyframes playerHover {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+
+@keyframes playerSunPulse {
+  0%, 100% { opacity: .65; scale: 1; }
+  50% { opacity: 1; scale: 1.2; }
+}
+
+@media (max-width: 700px) {
+  .inhabitants-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inhabitant-1 { left: 3%; }
+  .inhabitant-2 { right: 2%; }
+  .inhabitant-3 { left: 25%; }
+  .inhabitant-4 { right: 14%; }
+
+  .player-character {
+    scale: .85;
+  }
+}
+
+@media (max-width: 420px) {
+  .world-players {
+    padding: 18px 13px;
+  }
+
+  .players-world-stage {
+    height: 310px;
+  }
+
+  .player-character-avatar {
+    width: 49px;
+    height: 49px;
+    font-size: 29px;
+  }
+
+  .player-character {
+    width: 75px;
+  }
+
+  .player-character-label {
+    font-size: 8px;
+  }
+
+  .inhabitant-card {
+    padding: 9px 7px;
+  }
+
+  .avatar-modal {
+    padding: 24px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-character,
+  .players-world-sun {
+    animation: none !important;
+  }
+}

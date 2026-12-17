@@ -1,0 +1,230 @@
+
+{
+  "common": {
+    "home": "Início",
+    "explore": "Explorar",
+    "learning": "Aprendizagem",
+    "entertainment": "Entretenimento",
+    "social": "Social",
+    "opportunities": "Oportunidades",
+    "marketplace": "Mercado",
+    "close": "Fechar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "completed": "Concluído",
+    "continue": "Continuar",
+    "search": "Pesquisar",
+    "yourWorld": "O seu mundo",
+    "returnToWorld": "Regressar ao seu mundo",
+    "loading": "A carregar",
+    "minutes": "minutos",
+    "hours": "horas"
+  },
+  "language": {
+    "label": "Idioma",
+    "choose": "Escolher idioma",
+    "search": "Pesquisar idioma",
+    "updated": "Idioma atualizado"
+  },
+  "navigation": {
+    "brand": "E-WORLD",
+    "searchDistricts": "Pesquisar distritos",
+    "goBack": "Página anterior",
+    "goForward": "Página seguinte",
+    "expandSidebar": "Expandir barra lateral",
+    "collapseSidebar": "Recolher barra lateral",
+    "exploreDistricts": "Explorar distritos",
+    "noDistricts": "Nenhum distrito encontrado",
+    "worldReady": "O seu mundo está pronto",
+    "returnHome": "Voltar ao início",
+    "categories": {
+      "discover": "O seu mundo",
+      "learning": "Conhecimento",
+      "entertainment": "Experiências",
+      "social": "Comunidade",
+      "opportunities": "O seu futuro",
+      "marketplace": "Comércio"
+    }
+  },
+  "home": {
+    "eyebrow": "UM MUNDO. POSSIBILIDADES INFINITAS.",
+    "welcome": "Bem-vindo ao seu mundo",
+    "title": "Explore para além dos limites.",
+    "description": "Descubra um universo digital personalizado, criado em torno dos seus interesses, ambições e possibilidades.",
+    "searchPlaceholder": "O que gostaria de descobrir hoje?",
+    "districtsTitle": "Explore os distritos",
+    "districtsDescription": "Cada distrito abre a porta a novas experiências, conhecimentos e oportunidades.",
+    "possibilitiesTitle": "Um mundo de possibilidades",
+    "possibilitiesDescription": "Aprenda, crie, partilhe e conecte-se com pessoas de todo o mundo.",
+    "quickLinks": "Acessos rápidos",
+    "continueExploring": "Continuar a explorar",
+    "ideasForYou": "Ideias para si",
+    "savedSpaces": "Os seus espaços guardados",
+    "footer": "O seu mundo. O seu caminho. As suas possibilidades."
+  },
+  "districts": {
+    "discover": {
+      "name": "Descoberta",
+      "description": "Explore novos lugares, ideias, tendências e experiências."
+    },
+    "learning": {
+      "name": "Aprendizagem",
+      "description": "Amplie os seus conhecimentos e desenvolva novas competências."
+    },
+    "entertainment": {
+      "name": "Entretenimento",
+      "description": "Descubra histórias, jogos, música e experiências envolventes."
+    },
+    "social": {
+      "name": "Comunidade",
+      "description": "Conheça pessoas, partilhe ideias e crie ligações."
+    },
+    "opportunities": {
+      "name": "Oportunidades",
+      "description": "Descubra empregos, trabalhos, projetos e oportunidades de carreira."
+    },
+    "marketplace": {
+      "name": "Comércio",
+      "description": "Descubra produtos, serviços e novas formas de fazer negócios."
+    }
+  },
+  "experiences": {
+    "discover": {
+      "title": "Descubra o seu mundo",
+      "description": "Explore conteúdos e experiências adaptados aos seus interesses.",
+      "featured": "Em destaque",
+      "trending": "Em tendência",
+      "recommended": "Recomendado para si"
+    },
+    "learning": {
+      "title": "Aprenda algo novo",
+      "description": "Transforme a sua curiosidade em conhecimento e competências.",
+      "startLearning": "Começar a aprender",
+      "courses": "Cursos",
+      "skills": "Competências",
+      "quizTitle": "Teste os seus conhecimentos",
+      "quizQuestion": "Qual é o planeta conhecido como planeta vermelho?",
+      "quizOption1": "Vénus",
+      "quizOption2": "Marte",
+      "quizOption3": "Júpiter",
+      "quizOption4": "Mercúrio",
+      "quizCorrect": "Resposta correta!",
+      "quizIncorrect": "Não exatamente. Tente novamente!"
+    },
+    "entertainment": {
+      "title": "Explore o entretenimento",
+      "description": "Desfrute de histórias, jogos, música e momentos criativos.",
+      "watch": "Ver",
+      "play": "Jogar",
+      "listen": "Ouvir",
+      "explore": "Explorar"
+    },
+    "social": {
+      "title": "Conecte-se com o mundo",
+      "description": "Partilhe ideias, descubra comunidades e crie ligações.",
+      "communities": "Comunidades",
+      "discussions": "Discussões",
+      "connect": "Conectar",
+      "share": "Partilhar"
+    },
+    "opportunities": {
+      "title": "Construa o seu futuro",
+      "description": "Descubra oportunidades para desenvolver a sua carreira e concretizar os seus planos.",
+      "jobs": "Empregos",
+      "gigs": "Trabalhos",
+      "careers": "Carreiras",
+      "createPortfolio": "Criar portefólio"
+    },
+    "marketplace": {
+      "title": "Explore o comércio",
+      "description": "Descubra produtos, serviços e oportunidades de troca.",
+      "products": "Produtos",
+      "services": "Serviços",
+      "discover": "Descobrir",
+      "trustedExchange": "Transações de confiança"
+    },
+    "progress": {
+      "title": "O seu progresso",
+      "description": "Acompanhe as suas descobertas e atividades."
+    },
+    "saveInterest": "Guardar este interesse",
+    "completedButton": "Marcar como concluído",
+    "savedNotice": "O seu interesse foi guardado.",
+    "postSavedNotice": "A sua publicação foi guardada.",
+    "footer": "Continue a explorar. O seu mundo evolui consigo."
+  },
+  "portals": {
+    "title": "Portais do mundo",
+    "description": "Aceda a espaços digitais criados em torno dos seus interesses.",
+    "open": "Abrir portal",
+    "discover": {
+      "name": "Portal de Descoberta",
+      "description": "Explore novas ideias e novos horizontes.",
+      "feature1": "Descobertas personalizadas",
+      "feature2": "Tópicos em tendência",
+      "feature3": "Novas experiências"
+    },
+    "learning": {
+      "name": "Portal de Aprendizagem",
+      "description": "Desenvolva os seus conhecimentos ao seu próprio ritmo.",
+      "feature1": "Cursos interativos",
+      "feature2": "Desenvolvimento de competências",
+      "feature3": "Percursos de aprendizagem"
+    },
+    "entertainment": {
+      "name": "Portal de Entretenimento",
+      "description": "Descubra experiências criativas e divertidas.",
+      "feature1": "Jogos e atividades",
+      "feature2": "Música e vídeos",
+      "feature3": "Histórias e criatividade"
+    },
+    "social": {
+      "name": "Portal da Comunidade",
+      "description": "Conheça pessoas e participe em comunidades.",
+      "feature1": "Comunidades",
+      "feature2": "Conversas",
+      "feature3": "Interesses partilhados"
+    }
+  },
+  "players": {
+    "title": "Exploradores do mundo",
+    "description": "Conheça as pessoas e comunidades que dão vida ao E-WORLD.",
+    "online": "Online",
+    "offline": "Offline",
+    "activeNow": "Ativos agora",
+    "viewProfile": "Ver perfil",
+    "connect": "Conectar",
+    "message": "Enviar mensagem",
+    "roles": {
+      "explorer": "Explorador",
+      "learner": "Estudante",
+      "creator": "Criador",
+      "professional": "Profissional",
+      "community": "Membro da comunidade"
+    },
+    "activities": {
+      "exploring": "A explorar o mundo",
+      "learning": "A aprender novas competências",
+      "creating": "A criar algo",
+      "connecting": "A interagir com a comunidade"
+    }
+  },
+  "theme": {
+    "title": "Personalize o seu universo",
+    "description": "Escolha o ambiente visual do seu mundo.",
+    "chooseTheme": "Escolher tema",
+    "apply": "Aplicar tema",
+    "active": "Tema ativo",
+    "themes": {
+      "yash": "Cosmos profundo",
+      "anjan": "Nebulosa luminosa",
+      "daniel": "Galáxia infinita",
+      "emre": "Horizonte cósmico",
+      "lidia": "Sonho celestial",
+      "nerd": "Espaço misterioso",
+      "tahmetler": "Universo estrelado"
+    }
+  }
+}

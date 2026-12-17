@@ -1,0 +1,482 @@
+[
+  {
+    "key": "experiences.discover.eyebrow",
+    "english": "YOUR PERSONAL DISCOVERY FEED"
+  },
+  {
+    "key": "experiences.discover.items.learn.type",
+    "english": "Learning"
+  },
+  {
+    "key": "experiences.discover.items.learn.title",
+    "english": "Learn something useful today"
+  },
+  {
+    "key": "experiences.discover.items.learn.detail",
+    "english": "Turn 15 minutes into a new skill."
+  },
+  {
+    "key": "experiences.discover.items.learn.action",
+    "english": "Open Learning"
+  },
+  {
+    "key": "experiences.discover.items.community.type",
+    "english": "Community"
+  },
+  {
+    "key": "experiences.discover.items.community.title",
+    "english": "Find your people"
+  },
+  {
+    "key": "experiences.discover.items.community.detail",
+    "english": "Explore communities around shared interests."
+  },
+  {
+    "key": "experiences.discover.items.community.action",
+    "english": "Explore Social"
+  },
+  {
+    "key": "experiences.discover.items.opportunities.type",
+    "english": "Opportunities"
+  },
+  {
+    "key": "experiences.discover.items.opportunities.title",
+    "english": "Take your next step"
+  },
+  {
+    "key": "experiences.discover.items.opportunities.detail",
+    "english": "Discover projects and opportunities."
+  },
+  {
+    "key": "experiences.discover.items.opportunities.action",
+    "english": "Explore Opportunities"
+  },
+  {
+    "key": "experiences.learning.eyebrow",
+    "english": "YOUR LEARNING SPACE"
+  },
+  {
+    "key": "experiences.learning.items.digitalSkills.type",
+    "english": "Technology"
+  },
+  {
+    "key": "experiences.learning.items.digitalSkills.title",
+    "english": "Digital skills foundation"
+  },
+  {
+    "key": "experiences.learning.items.digitalSkills.detail",
+    "english": "Understand the digital world and its tools."
+  },
+  {
+    "key": "experiences.learning.items.business.type",
+    "english": "Business"
+  },
+  {
+    "key": "experiences.learning.items.business.title",
+    "english": "Entrepreneurship basics"
+  },
+  {
+    "key": "experiences.learning.items.business.detail",
+    "english": "Learn how ideas become useful products."
+  },
+  {
+    "key": "experiences.learning.items.thinking.type",
+    "english": "Personal growth"
+  },
+  {
+    "key": "experiences.learning.items.thinking.title",
+    "english": "Critical thinking"
+  },
+  {
+    "key": "experiences.learning.items.thinking.detail",
+    "english": "Practice asking better questions and solving problems."
+  },
+  {
+    "key": "experiences.learning.markComplete",
+    "english": "Mark lesson complete"
+  },
+  {
+    "key": "experiences.entertainment.eyebrow",
+    "english": "THE ENTERTAINMENT DISTRICT"
+  },
+  {
+    "key": "experiences.entertainment.interactive",
+    "english": "INTERACTIVE CHALLENGE"
+  },
+  {
+    "key": "experiences.entertainment.question",
+    "english": "QUESTION {{current}} OF {{total}}"
+  },
+  {
+    "key": "experiences.entertainment.completedStatus",
+    "english": "COMPLETED"
+  },
+  {
+    "key": "experiences.entertainment.challengeCompleted",
+    "english": "Challenge completed!"
+  },
+  {
+    "key": "experiences.entertainment.brainSprint",
+    "english": "You completed the brain sprint. Try again to improve your score."
+  },
+  {
+    "key": "experiences.entertainment.playAgain",
+    "english": "Play again"
+  },
+  {
+    "key": "experiences.entertainment.seeResults",
+    "english": "See results"
+  },
+  {
+    "key": "experiences.entertainment.nextQuestion",
+    "english": "Next question"
+  },
+  {
+    "key": "experiences.entertainment.items.brain.type",
+    "english": "Quick challenge"
+  },
+  {
+    "key": "experiences.entertainment.items.brain.title",
+    "english": "The 5-question brain sprint"
+  },
+  {
+    "key": "experiences.entertainment.items.brain.detail",
+    "english": "Test your reasoning with five questions."
+  },
+  {
+    "key": "experiences.entertainment.items.creative.type",
+    "english": "Creative challenge"
+  },
+  {
+    "key": "experiences.entertainment.items.creative.title",
+    "english": "Invent something new"
+  },
+  {
+    "key": "experiences.entertainment.items.creative.detail",
+    "english": "Turn an ordinary object into an extraordinary idea."
+  },
+  {
+    "key": "experiences.entertainment.items.curiosity.type",
+    "english": "Exploration"
+  },
+  {
+    "key": "experiences.entertainment.items.curiosity.title",
+    "english": "The curiosity challenge"
+  },
+  {
+    "key": "experiences.entertainment.items.curiosity.detail",
+    "english": "Find a new topic you have never explored."
+  },
+  {
+    "key": "experiences.social.eyebrow",
+    "english": "THE COMMUNITY DISTRICT"
+  },
+  {
+    "key": "experiences.social.composerLabel",
+    "english": "What's on your mind?"
+  },
+  {
+    "key": "experiences.social.placeholder",
+    "english": "Share an idea, question or discovery..."
+  },
+  {
+    "key": "experiences.social.savePost",
+    "english": "Save post"
+  },
+  {
+    "key": "experiences.social.board",
+    "english": "Your local community board"
+  },
+  {
+    "key": "experiences.social.localOnly",
+    "english": "Visible only in this browser"
+  },
+  {
+    "key": "experiences.social.emptyTitle",
+    "english": "Start the first conversation"
+  },
+  {
+    "key": "experiences.social.emptyDescription",
+    "english": "Your saved posts will appear here."
+  },
+  {
+    "key": "experiences.social.yourPost",
+    "english": "Your post"
+  },
+  {
+    "key": "experiences.opportunities.eyebrow",
+    "english": "YOUR OPPORTUNITY GATEWAY"
+  },
+  {
+    "key": "experiences.opportunities.items.career.type",
+    "english": "Career pathway"
+  },
+  {
+    "key": "experiences.opportunities.items.career.title",
+    "english": "Explore career directions"
+  },
+  {
+    "key": "experiences.opportunities.items.career.detail",
+    "english": "Identify roles that match your interests."
+  },
+  {
+    "key": "experiences.opportunities.items.project.type",
+    "english": "Project pathway"
+  },
+  {
+    "key": "experiences.opportunities.items.project.title",
+    "english": "Build a portfolio project"
+  },
+  {
+    "key": "experiences.opportunities.items.project.detail",
+    "english": "Create evidence of what you can do."
+  },
+  {
+    "key": "experiences.opportunities.items.volunteer.type",
+    "english": "Community pathway"
+  },
+  {
+    "key": "experiences.opportunities.items.volunteer.title",
+    "english": "Volunteer and contribute"
+  },
+  {
+    "key": "experiences.opportunities.items.volunteer.detail",
+    "english": "Find ways to put your abilities to use."
+  },
+  {
+    "key": "experiences.marketplace.eyebrow",
+    "english": "THE DIGITAL MARKETPLACE"
+  },
+  {
+    "key": "experiences.marketplace.items.resources.type",
+    "english": "Digital products"
+  },
+  {
+    "key": "experiences.marketplace.items.resources.title",
+    "english": "Digital learning resources"
+  },
+  {
+    "key": "experiences.marketplace.items.resources.detail",
+    "english": "Explore useful digital materials."
+  },
+  {
+    "key": "experiences.marketplace.items.services.type",
+    "english": "Creative services"
+  },
+  {
+    "key": "experiences.marketplace.items.services.title",
+    "english": "Creative and professional services"
+  },
+  {
+    "key": "experiences.marketplace.items.services.detail",
+    "english": "Discover services offered by creators."
+  },
+  {
+    "key": "experiences.marketplace.items.technology.type",
+    "english": "Technology"
+  },
+  {
+    "key": "experiences.marketplace.items.technology.title",
+    "english": "Technology and tools"
+  },
+  {
+    "key": "experiences.marketplace.items.technology.detail",
+    "english": "Explore tools that help you work and create."
+  },
+  {
+    "key": "portals.eyebrow",
+    "english": "YOUR WORLD IS EXPANDING"
+  },
+  {
+    "key": "portals.description",
+    "english": "Every doorway leads to a different possibility."
+  },
+  {
+    "key": "portals.available",
+    "english": "{{count}} WORLDS AVAILABLE"
+  },
+  {
+    "key": "portals.welcome",
+    "english": "WELCOME TO YOUR NEXT EXPERIENCE"
+  },
+  {
+    "key": "portals.initialized",
+    "english": "EXPERIENCE SPACE INITIALIZED"
+  },
+  {
+    "key": "portals.worlds.learning.name",
+    "english": "Learning Universe"
+  },
+  {
+    "key": "portals.worlds.learning.category",
+    "english": "KNOWLEDGE"
+  },
+  {
+    "key": "portals.worlds.learning.description",
+    "english": "Explore skills, ideas, courses and new ways to understand the world."
+  },
+  {
+    "key": "portals.worlds.entertainment.name",
+    "english": "Entertainment City"
+  },
+  {
+    "key": "portals.worlds.entertainment.category",
+    "english": "EXPERIENCES"
+  },
+  {
+    "key": "portals.worlds.community.name",
+    "english": "Social Universe"
+  },
+  {
+    "key": "portals.worlds.community.category",
+    "english": "CONNECTION"
+  },
+  {
+    "key": "portals.worlds.opportunities.name",
+    "english": "Opportunity Gateway"
+  },
+  {
+    "key": "portals.worlds.opportunities.category",
+    "english": "POSSIBILITIES"
+  },
+  {
+    "key": "players.eyebrow",
+    "english": "THE PEOPLE OF E-WORLD"
+  },
+  {
+    "key": "players.description",
+    "english": "Create your identity and see who else inhabits this universe."
+  },
+  {
+    "key": "players.preview",
+    "english": "WORLD PREVIEW"
+  },
+  {
+    "key": "players.yourAvatar",
+    "english": "Your avatar"
+  },
+  {
+    "key": "players.digitalUniverse",
+    "english": "YOUR DIGITAL UNIVERSE"
+  },
+  {
+    "key": "players.identity",
+    "english": "YOUR WORLD IDENTITY"
+  },
+  {
+    "key": "players.customize",
+    "english": "Customize avatar"
+  },
+  {
+    "key": "players.otherInhabitants",
+    "english": "Other inhabitants"
+  },
+  {
+    "key": "players.illustrative",
+    "english": "Illustrative world characters"
+  },
+  {
+    "key": "players.makeYours",
+    "english": "MAKE THIS WORLD YOURS"
+  },
+  {
+    "key": "players.createIdentity",
+    "english": "Create your identity"
+  },
+  {
+    "key": "players.chooseAppearance",
+    "english": "Choose how you want to appear in E-World."
+  },
+  {
+    "key": "players.displayName",
+    "english": "Display name"
+  },
+  {
+    "key": "players.namePlaceholder",
+    "english": "Enter your world name"
+  },
+  {
+    "key": "players.chooseAvatar",
+    "english": "Choose your avatar"
+  },
+  {
+    "key": "players.saveIdentity",
+    "english": "Save my identity"
+  },
+  {
+    "key": "players.nameRequired",
+    "english": "Choose a name for your avatar."
+  },
+  {
+    "key": "players.updated",
+    "english": "Your world identity has been updated."
+  },
+  {
+    "key": "players.saveFailed",
+    "english": "Your identity is updated for this session, but could not be saved on this device."
+  },
+  {
+    "key": "players.avatarRoles.explorer",
+    "english": "Explorer"
+  },
+  {
+    "key": "players.avatarRoles.creator",
+    "english": "Creator"
+  },
+  {
+    "key": "players.avatarRoles.thinker",
+    "english": "Thinker"
+  },
+  {
+    "key": "players.avatarRoles.athlete",
+    "english": "Adventurer"
+  },
+  {
+    "key": "players.avatarRoles.dreamer",
+    "english": "Dreamer"
+  },
+  {
+    "key": "players.avatarRoles.robot",
+    "english": "Digital"
+  },
+  {
+    "key": "players.activities.exploringLearning",
+    "english": "Exploring Learning"
+  },
+  {
+    "key": "players.activities.discovering",
+    "english": "Discovering the world"
+  },
+  {
+    "key": "players.activities.visitingEntertainment",
+    "english": "Visiting Entertainment"
+  },
+  {
+    "key": "theme.trigger",
+    "english": "Theme"
+  },
+  {
+    "key": "theme.change",
+    "english": "Change cosmic background"
+  },
+  {
+    "key": "theme.changeTitle",
+    "english": "Change background"
+  },
+  {
+    "key": "theme.closeSelector",
+    "english": "Close theme selector"
+  },
+  {
+    "key": "theme.chooseBackground",
+    "english": "Choose your cosmic background"
+  },
+  {
+    "key": "theme.atmosphere",
+    "english": "Your atmosphere"
+  },
+  {
+    "key": "theme.description",
+    "english": "Choose the space that feels right."
+  }
+]
