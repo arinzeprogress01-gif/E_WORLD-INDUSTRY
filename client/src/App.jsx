@@ -16,6 +16,8 @@ import { useAuth } from "./context/useAuth.js";
 import AuthGateway from "./components/auth/AuthGateway.jsx";
 //import { toast } from "./components/notifications/notificationStore.js";
 import CosmicReturnExperience from "./components/cosmic/CosmicReturnExperience.jsx";
+import OnboardingExperience from "./components/onboarding/OnboardingExperience.jsx";
+import ProfileReadyScreen from "./components/onboarding/ProfileReadyScreen.jsx";
 
 const districts = [
   { id: "discover", icon: "discover", color: "violet" },
@@ -584,6 +586,18 @@ const isAuthLink = [
         </main>
     );
 }
+
+  // Authenticated members must complete the real profile foundation first.
+  // The existing public-facing experience remains a preview, not a dashboard.
+  if (isAuthenticated) {
+    const onboardingFinished = ["completed", "skipped"].includes(
+      profile?.onboardingStatus
+    );
+
+    return onboardingFinished
+      ? <ProfileReadyScreen />
+      : <OnboardingExperience />;
+  }
   return (
     <main className="world">
       {isAuthenticated && (

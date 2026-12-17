@@ -379,5 +379,146 @@
             "nerd": "Event Horizon",
             "tahmetler": "Outer Reach"
         }
+    },
+    "onboarding": {
+        "brand": "E-WORLD",
+        "topMeta": "PROFILE CONSTRUCTION",
+        "visualLabel": "YOUR WORLD / YOUR CONFIGURATION",
+        "visualHeadline": "Build a world|that moves|with you.",
+        "visualFooterLeft": "PERSONALIZATION ENGINE",
+        "visualFooterRight": "EW / 001—PROFILE",
+        "coordinates": "06° 27′ N   03° 24′ E",
+        "progress": "{{current}} / 04",
+        "steps": {
+            "foundation": {
+                "eyebrow": "01 / YOUR FOUNDATION",
+                "title": "First, let's get to know you.",
+                "description": "A little context helps E-WORLD shape an experience that feels right for your stage of life."
+            },
+            "curiosity": {
+                "eyebrow": "02 / YOUR CURIOSITY",
+                "title": "What pulls you in?",
+                "description": "Choose the subjects and worlds you naturally gravitate towards. You can explore beyond these later."
+            },
+            "direction": {
+                "eyebrow": "03 / YOUR DIRECTION",
+                "title": "What would you like to make possible?",
+                "description": "Your goals help us understand what meaningful progress could look like for you."
+            },
+            "experience": {
+                "eyebrow": "04 / YOUR EXPERIENCE",
+                "title": "How should your world feel?",
+                "description": "Choose the atmosphere and starting identity that feel most like you."
+            }
+        },
+        "ageGroups": {
+            "under13": {
+                "title": "Under 13",
+                "detail": "A younger, age-aware experience"
+            },
+            "teen": {
+                "title": "13–17",
+                "detail": "A guided space to learn and explore"
+            },
+            "adult": {
+                "title": "18+",
+                "detail": "A broad world of ideas and opportunity"
+            }
+        },
+        "privacyAge": "We ask for an age range, not your date of birth. This helps us shape an appropriate experience.",
+        "interests": {
+            "Technology": "Technology & invention",
+            "Science": "Science & discovery",
+            "Business": "Business & enterprise",
+            "ArtDesign": "Art & design",
+            "Music": "Music & sound",
+            "Gaming": "Gaming & interactive worlds",
+            "Sports": "Sports & performance",
+            "Learning": "Learning & knowledge",
+            "Entertainment": "Entertainment & culture",
+            "Community": "People & community",
+            "Fashion": "Fashion & style",
+            "Travel": "Travel & places"
+        },
+        "goals": {
+            "Learn new skills": {
+                "title": "Learn new skills",
+                "detail": "Build knowledge and capability"
+            },
+            "Meet people": {
+                "title": "Meet people",
+                "detail": "Find people and communities"
+            },
+            "Find opportunities": {
+                "title": "Find opportunities",
+                "detail": "Discover meaningful opportunities"
+            },
+            "Build a business": {
+                "title": "Build a business",
+                "detail": "Turn ideas into ventures"
+            },
+            "Create things": {
+                "title": "Create things",
+                "detail": "Make, design and publish"
+            },
+            "Stay informed": {
+                "title": "Stay informed",
+                "detail": "Understand what's happening"
+            },
+            "Relax and explore": {
+                "title": "Relax and explore",
+                "detail": "Discover and enjoy new experiences"
+            }
+        },
+        "styles": {
+            "Dynamic & exploratory": {
+                "title": "Dynamic & exploratory",
+                "detail": "Active, immersive and full of discovery"
+            },
+            "Creative & expressive": {
+                "title": "Creative & expressive",
+                "detail": "Visual, expressive and open-ended"
+            },
+            "Focused & productive": {
+                "title": "Focused & productive",
+                "detail": "Clear, structured and goal-oriented"
+            },
+            "Calm & minimal": {
+                "title": "Calm & minimal",
+                "detail": "Quiet, considered and uncluttered"
+            }
+        },
+        "avatars": {
+            "explorer": "Explorer",
+            "creator": "Creator",
+            "thinker": "Thinker",
+            "athlete": "Athlete",
+            "dreamer": "Dreamer",
+            "robot": "Digital being"
+        },
+        "selectAtLeast3": "SELECT AT LEAST 3",
+        "selected": "{{count}} SELECTED",
+        "chooseOne": "CHOOSE ONE",
+        "experienceAtmosphere": "EXPERIENCE ATMOSPHERE",
+        "startingArchetype": "YOUR STARTING ARCHETYPE",
+        "back": "BACK",
+        "continue": "CONTINUE",
+        "complete": "COMPLETE MY PROFILE",
+        "saving": "SAVING YOUR PROFILE",
+        "saveNote": "YOUR PROGRESS SAVES AS YOU MOVE THROUGH EACH STAGE",
+        "saveError": "We couldn't save that step. Please try again.",
+        "profileReady": {
+            "kicker": "PROFILE FOUNDATION / ESTABLISHED",
+            "headline": "Your world|starts with you.",
+            "description": "Your profile foundation is saved. Your interests, goals and experience preferences are ready to guide the next stage: building your personalized E-WORLD home.",
+            "interests": "INTERESTS",
+            "goals": "GOALS",
+            "stages": "SETUP STAGES",
+            "nextPhase": "PERSONALIZED DASHBOARD / NEXT DEVELOPMENT PHASE",
+            "signOut": "SIGN OUT",
+            "signingOut": "SIGNING OUT…",
+            "footerLeft": "EW / MEMBER PROFILE",
+            "footerRight": "YOUR WORLD IS TAKING SHAPE"
+        }
     }
 }
