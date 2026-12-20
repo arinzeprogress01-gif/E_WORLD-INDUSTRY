@@ -11,6 +11,11 @@ import {
 } from "./providers/mailtrap.provider.js";
 
 export function assertEmailDeliveryReady() {
+    // Integration tests always use the in-memory development mailbox.
+    if (config.nodeEnv === "test") {
+        return;
+    }
+
     if (config.emailProvider === "development-mailbox") {
         if (config.isProduction) {
             throw new AppError(
@@ -65,6 +70,11 @@ export function assertEmailDeliveryReady() {
 
 export async function sendEmail(email) {
     assertEmailDeliveryReady();
+
+    // Never send real emails during automated tests.
+    if (config.nodeEnv === "test") {
+        return sendDevelopmentEmail(email);
+    }
 
     if (config.emailProvider === "development-mailbox") {
         return sendDevelopmentEmail(email);

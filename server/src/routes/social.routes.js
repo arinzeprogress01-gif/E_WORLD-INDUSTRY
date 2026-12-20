@@ -1,4 +1,5 @@
 import express from "express";
+import socialMediaRoutes from "./social-media.routes.js";
 import rateLimit from "express-rate-limit";
 import { authenticate } from "../middleware/authenticate.js";
 import { requireTrustedOrigin } from "../middleware/requireTrustedOrigin.js";
@@ -57,5 +58,7 @@ router.get("/mutes", listMutedMembers);
 router.post("/reports", socialWriteLimiter, requireTrustedOrigin, validateRequest(socialTargetReportSchema), reportSocialTarget);
 router.delete("/posts/:postId", socialWriteLimiter, requireTrustedOrigin, deleteOwnPost);
 router.delete("/comments/:commentId", socialWriteLimiter, requireTrustedOrigin, deleteOwnComment);
+
+router.use("/", socialMediaRoutes);
 
 export default router;

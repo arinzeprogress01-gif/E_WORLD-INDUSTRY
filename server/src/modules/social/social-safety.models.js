@@ -23,7 +23,7 @@ followRequestSchema.index({ recipientId: 1, status: 1, createdAt: -1 });
 
 const reportSchema = new mongoose.Schema({
   reporterId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, immutable: true },
-  targetType: { type: String, enum: ["member", "post", "comment"], required: true, immutable: true },
+  targetType: { type: String, enum: ["member", "post", "comment", "video"], required: true, immutable: true },
   targetId: { type: mongoose.Schema.Types.ObjectId, required: true, immutable: true },
   reason: { type: String, enum: ["spam", "harassment", "hate", "violence", "sexual_content", "impersonation", "scam", "underage_safety", "other"], required: true },
   details: { type: String, trim: true, maxlength: 1000, default: "" },

@@ -8,7 +8,10 @@ import {
   getBlockedSocialMembers, getMutedSocialMembers, getSocialFollowRequests,
   respondToSocialFollowRequest, reportSocialTarget, deleteMySocialPost, deleteMySocialComment,
 } from "../api/social.api.js";
+import SocialCreatorStudio from "./SocialCreatorStudio.jsx";
+import ShortVideoExperience from "./ShortVideoExperience.jsx";
 import "./social-world.css";
+import "./social-media-world.css";
 
 function formatDate(value) {
   const date = new Date(value);
@@ -219,6 +222,8 @@ export default function SocialWorld({ onBack, onNavigate }) {
         <button className={tab === "discover" ? "active" : ""} onClick={() => setTab("discover")}>Discover people</button>
         <button className={tab === "profile" ? "active" : ""} onClick={() => setTab("profile")}>My profile</button>
         <button className={tab === "safety" ? "active" : ""} onClick={() => setTab("safety")}>Safety & privacy</button>
+        <button className={tab === "videos" ? "active" : ""} onClick={() => setTab("videos")}>Short videos</button>
+        <button className={tab === "creators" ? "active" : ""} onClick={() => setTab("creators")}>Creators</button>
         <button className="social-community-link" onClick={() => onNavigate("community")}>Communities ↗</button>
       </nav>
 
@@ -255,6 +260,9 @@ export default function SocialWorld({ onBack, onNavigate }) {
         <div className="social-safety-list"><h3>Muted members ({mutedMembers.length})</h3>{mutedMembers.length === 0 ? <p>You have not muted anyone.</p> : mutedMembers.map((item) => <article key={item.id}><span><b>{item.displayName}</b><small>@{item.username}</small></span><button type="button" onClick={async () => { try { await unmuteSocialMember(item.id); await refreshSafetyLists(); } catch (err) { setError(err.message); } }}>Unmute</button></article>)}</div>
         <p className="social-profile-hint">Reports are recorded for review. Automated account punishment is not triggered by a report.</p>
       </section>}
+
+      {tab === "videos" && <ShortVideoExperience />}
+      {tab === "creators" && <SocialCreatorStudio />}
 
       <footer className="social-footer"><span>E-WORLD · E-SOCIALS</span><span>CONNECTED BY ONE MEMBER IDENTITY</span></footer>
     </main>

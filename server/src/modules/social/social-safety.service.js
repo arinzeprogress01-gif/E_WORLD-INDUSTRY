@@ -4,6 +4,7 @@ import User from "../identity/users/user.model.js";
 import Profile from "../identity/profiles/profile.model.js";
 import { SocialPost, SocialComment, SocialFollow, SocialReaction } from "./social.models.js";
 import { SocialBlock, SocialMute, SocialFollowRequest, SocialReport } from "./social-safety.models.js";
+import { SocialVideo } from "./social-media.models.js";
 
 const validId = (id) => mongoose.isValidObjectId(id);
 const asId = (id) => new mongoose.Types.ObjectId(id);
@@ -108,8 +109,10 @@ export async function reportSocialTarget(reporterId, data) {
     exists = Boolean(await User.exists({ _id: data.targetId, status: "active" }));
   } else if (data.targetType === "post") {
     exists = Boolean(await SocialPost.exists({ _id: data.targetId }));
-  } else {
+  } else if (data.targetType === "comment") {
     exists = Boolean(await SocialComment.exists({ _id: data.targetId }));
+  } else {
+    exists = Boolean(await SocialVideo.exists({ _id: data.targetId, status: "published" }));
   }
   if (!exists) throw new AppError("The reported content could not be found.", 404, "REPORT_TARGET_NOT_FOUND");
   try {

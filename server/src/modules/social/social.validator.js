@@ -24,7 +24,7 @@ export const followSchema = z.object({
 }).strict();
 
 export const socialTargetReportSchema = z.object({
-  targetType: z.enum(["member", "post", "comment"]),
+  targetType: z.enum(["member", "post", "comment", "video"]),
   targetId: z.string().regex(/^[a-f\d]{24}$/i),
   reason: z.enum(["spam", "harassment", "hate", "violence", "sexual_content", "impersonation", "scam", "underage_safety", "other"]),
   details: z.string().trim().max(1000).optional().default(""),

@@ -24,12 +24,7 @@ async function ensureSocialProfile(userId) {
   return SocialProfile.findOneAndUpdate(
     { userId },
     { $setOnInsert: { userId } },
-    {
-  upsert: true,
-  returnDocument: "after",
-  setDefaultsOnInsert: true,
-  runValidators: true,
-}
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true, runValidators: true }
   );
 }
 
