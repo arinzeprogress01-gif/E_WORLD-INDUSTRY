@@ -9,6 +9,7 @@ export const mediaSignatureSchema = z.object({
 
 export const mediaCompleteSchema = z.object({
   version: z.number().int().positive(),
+  duration: z.number().positive().max(180000).optional(),
 }).strict();
 
 export const creatorProfileUpdateSchema = z.object({

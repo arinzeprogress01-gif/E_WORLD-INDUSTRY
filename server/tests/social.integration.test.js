@@ -11,6 +11,7 @@ import Session from "../src/modules/identity/sessions/session.model.js";
 import Profile from "../src/modules/identity/profiles/profile.model.js";
 import { SocialProfile, SocialPost, SocialFollow, SocialReaction, SocialComment } from "../src/modules/social/social.models.js";
 import { SocialBlock, SocialMute, SocialFollowRequest, SocialReport } from "../src/modules/social/social-safety.models.js";
+import { SocialMediaAsset } from "../src/modules/social/social-media.models.js";
 import { hashPassword } from "../src/modules/identity/auth/password.service.js";
 import { connectTestDatabase, disconnectTestDatabase } from "./helpers/testDatabase.js";
 
@@ -63,7 +64,7 @@ describe("E-Socials integration", () => {
     await Promise.all([
       User.init(), Session.init(), Profile.init(), SocialProfile.init(),
       SocialPost.init(), SocialFollow.init(), SocialReaction.init(), SocialComment.init(),
-      SocialBlock.init(), SocialMute.init(), SocialFollowRequest.init(), SocialReport.init(),
+      SocialBlock.init(), SocialMute.init(), SocialFollowRequest.init(), SocialReport.init(), SocialMediaAsset.init(),
     ]);
     passwordHash = await hashPassword(TEST_PASSWORD);
     firstUser = await createUser("first", "18+");
@@ -87,6 +88,7 @@ describe("E-Socials integration", () => {
         SocialReaction.deleteMany({ $or: [{ userId: { $in: createdUserIds } }, { postId: { $in: posts } }] }),
         SocialFollow.deleteMany({ $or: [{ followerId: { $in: createdUserIds } }, { followingId: { $in: createdUserIds } }] }),
         SocialPost.deleteMany({ authorId: { $in: createdUserIds } }),
+        SocialMediaAsset.deleteMany({ ownerId: { $in: createdUserIds } }),
         SocialProfile.deleteMany({ userId: { $in: createdUserIds } }),
         Profile.deleteMany({ userId: { $in: createdUserIds } }),
         Session.deleteMany({ userId: { $in: createdUserIds } }),
@@ -114,6 +116,17 @@ describe("E-Socials integration", () => {
     assert.equal(response.status, 403);
   });
 
+  test("uses the shared member profile avatar as the E-Socials identity image", async () => {
+    const asset = await SocialMediaAsset.create({
+      ownerId: firstUser._id, resourceType: "image", publicId: `test-avatar-${runId}`,
+      status: "ready", secureUrl: "https://res.cloudinary.com/example/image/upload/test-avatar.jpg", format: "jpg",
+    });
+    await Profile.updateOne({ userId: firstUser._id }, { $set: { avatarAssetId: asset._id } });
+    const response = await auth("get", "/api/social/profile/me", firstToken);
+    assert.equal(response.status, 200);
+    assert.equal(response.body.data.profile.avatarUrl, asset.secureUrl);
+  });
+
   test("publishes a followers-only post and keeps it out of a non-follower feed", async () => {
     const created = await trusted("post", "/api/social/posts", firstToken).send({ text: "My first E-WORLD social post." });
     assert.equal(created.status, 201);
@@ -136,6 +149,24 @@ describe("E-Socials integration", () => {
     const comment = await trusted("post", `/api/social/posts/${post.id}/comments`, secondToken).send({ text: "Welcome to E-WORLD." });
     assert.equal(comment.status, 201);
     assert.equal(comment.body.data.comment.text, "Welcome to E-WORLD.");
+  });
+
+  test("opens a member profile with posts and connection previews", async () => {
+    const response = await auth("get", `/api/social/members/${firstUser.username}`, secondToken);
+    assert.equal(response.status, 200);
+    assert.equal(response.body.data.profile.member.username, firstUser.username);
+    assert.equal(response.body.data.profile.canViewPosts, true);
+    assert.ok(Array.isArray(response.body.data.profile.posts));
+    assert.ok(Array.isArray(response.body.data.profile.followers));
+    assert.ok(response.body.data.profile.posts.length >= 1);
+  });
+
+  test("search returns ranked member results and a pagination cursor", async () => {
+    const response = await auth("get", "/api/social/people?q=ocial", firstToken);
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body.data.people));
+    assert.ok(response.body.data.people.some((person) => person.username === secondUser.username));
+    assert.ok(Object.hasOwn(response.body.data, "nextCursor"));
   });
 
   test("rejects self-follow and invalid post content", async () => {
@@ -171,6 +202,8 @@ describe("E-Socials integration", () => {
     const feed = await auth("get", "/api/social/feed", secondToken);
     assert.equal(feed.status, 200);
     assert.equal(feed.body.data.posts.some((post) => post.author?.username === firstUser.username), false);
+    const deniedProfile = await auth("get", `/api/social/members/${firstUser.username}`, secondToken);
+    assert.equal(deniedProfile.status, 403);
     const follow = await trusted("post", "/api/social/follows", secondToken).send({ userId: firstUser._id.toString() });
     assert.equal(follow.status, 403);
     const unblocked = await trusted("delete", `/api/social/blocks/${firstUser._id}`, secondToken);
@@ -180,6 +213,11 @@ describe("E-Socials integration", () => {
   test("private profiles require approval before a follow is created", async () => {
     const privacy = await trusted("patch", "/api/social/profile/me", secondToken).send({ visibility: "private" });
     assert.equal(privacy.status, 200);
+    const privateView = await auth("get", `/api/social/members/${secondUser.username}`, firstToken);
+    assert.equal(privateView.status, 200);
+    assert.equal(privateView.body.data.profile.isPrivate, true);
+    assert.equal(privateView.body.data.profile.canViewPosts, false);
+    assert.deepEqual(privateView.body.data.profile.posts, []);
     const requestFollow = await trusted("post", "/api/social/follows", firstToken).send({ userId: secondUser._id.toString() });
     assert.equal(requestFollow.status, 200);
     assert.equal(requestFollow.body.data.requestPending, true);
@@ -190,6 +228,9 @@ describe("E-Socials integration", () => {
     const accepted = await trusted("post", `/api/social/follow-requests/${pending.id}/respond`, secondToken).send({ decision: "accept" });
     assert.equal(accepted.status, 200);
     assert.equal(accepted.body.data.status, "accepted");
+    const approvedView = await auth("get", `/api/social/members/${secondUser.username}`, firstToken);
+    assert.equal(approvedView.status, 200);
+    assert.equal(approvedView.body.data.profile.canViewPosts, true);
     const restorePrivacy = await trusted("patch", "/api/social/profile/me", secondToken).send({ visibility: "public" });
     assert.equal(restorePrivacy.status, 200);
   });

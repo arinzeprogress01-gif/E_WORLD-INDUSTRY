@@ -9,6 +9,7 @@ import {
   followUser as followMember,
   unfollowUser as unfollowMember,
   searchPeople as findPeople,
+  getMemberProfile as loadMemberProfile,
 } from "../modules/social/social.service.js";
 
 export async function getMySocialProfile(req, res) {
@@ -57,6 +58,11 @@ export async function unfollowUser(req, res) {
 }
 
 export async function searchPeople(req, res) {
-  const people = await findPeople(req.auth.userId, String(req.query.q || ""));
-  res.status(200).json({ success: true, message: "Members retrieved.", data: { people }, requestId: req.requestId });
+  const result = await findPeople(req.auth.userId, String(req.query.q || ""), req.query.cursor || null);
+  res.status(200).json({ success: true, message: "Members retrieved.", data: result, requestId: req.requestId });
+}
+
+export async function getMemberProfile(req, res) {
+  const profile = await loadMemberProfile(req.auth.userId, req.params.username);
+  res.status(200).json({ success: true, message: "Member profile retrieved.", data: { profile }, requestId: req.requestId });
 }

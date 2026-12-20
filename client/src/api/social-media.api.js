@@ -26,7 +26,13 @@ export async function uploadSocialMedia(file, resourceType) {
   if (!cloudResponse.ok) throw new Error(cloudResult.error?.message || "The media provider could not upload this file.");
 
   const completeResponse = await apiRequest(`/api/social/media/${upload.assetId}/complete`, {
-    method: "POST", authenticated: true, body: { version: Number(cloudResult.version) },
+    method: "POST", authenticated: true,
+    body: {
+      version: Number(cloudResult.version),
+      ...(Number.isFinite(Number(cloudResult.duration)) && Number(cloudResult.duration) > 0
+        ? { duration: Number(cloudResult.duration) }
+        : {}),
+    },
   });
   return completeResponse.data.asset;
 }

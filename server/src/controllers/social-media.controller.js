@@ -9,7 +9,7 @@ export async function createUploadSignature(req, res) {
   res.status(201).json({ success: true, message: "Secure upload signature created.", data: { upload: result }, requestId: req.requestId });
 }
 export async function completeUpload(req, res) {
-  const asset = await completeMediaUpload(req.auth.userId, req.params.assetId, req.validatedBody.version);
+  const asset = await completeMediaUpload(req.auth.userId, req.params.assetId, req.validatedBody.version, req.validatedBody.duration);
   res.status(200).json({ success: true, message: "Media upload verified.", data: { asset }, requestId: req.requestId });
 }
 export async function getMyCreator(req, res) {

@@ -91,6 +91,13 @@ const profileSchema = new mongoose.Schema(
             default: null,
         },
 
+        // Shared member identity image used consistently across E-WORLD worlds.
+        avatarAssetId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "SocialMediaAsset",
+            default: null,
+        },
+
         onboardingStatus: {
             type: String,
             enum: [

@@ -7,6 +7,7 @@ import { SocialFollow, SocialPost, SocialProfile } from "./social.models.js";
 import { SocialBlock, SocialMute } from "./social-safety.models.js";
 import { SocialMediaAsset, SocialCreatorProfile, SocialVideo, SocialVideoReaction, SocialVideoComment } from "./social-media.models.js";
 import { assertSocialRelationshipAllowed, getSocialSafetyContext } from "./social-safety.service.js";
+import { normalizeVideoDuration } from "./social-media-duration.js";
 
 const PAGE_SIZE = 12;
 const validId = (value) => mongoose.isValidObjectId(value);
@@ -28,13 +29,18 @@ function signCloudinaryParams(params) {
 async function getMemberAvatarMap(userIds) {
   const ids = [...new Set(userIds.filter(Boolean).map(String))];
   if (!ids.length) return new Map();
-  const creators = await SocialCreatorProfile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } })
-    .select("userId avatarAssetId").lean();
-  if (!creators.length) return new Map();
-  const assets = await SocialMediaAsset.find({ _id: { $in: creators.map((item) => item.avatarAssetId) }, resourceType: "image", status: "ready" })
+  const [profiles, creators] = await Promise.all([
+    Profile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } }).select("userId avatarAssetId").lean(),
+    SocialCreatorProfile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } }).select("userId avatarAssetId").lean(),
+  ]);
+  const assetByUser = new Map();
+  for (const row of creators) assetByUser.set(String(row.userId), row.avatarAssetId);
+  for (const row of profiles) assetByUser.set(String(row.userId), row.avatarAssetId);
+  if (!assetByUser.size) return new Map();
+  const assets = await SocialMediaAsset.find({ _id: { $in: [...assetByUser.values()] }, resourceType: "image", status: "ready" })
     .select("_id secureUrl").lean();
   const urlByAsset = new Map(assets.map((item) => [String(item._id), item.secureUrl]));
-  return new Map(creators.map((item) => [String(item.userId), urlByAsset.get(String(item.avatarAssetId)) || null]));
+  return new Map([...assetByUser].map(([userId, assetId]) => [userId, urlByAsset.get(String(assetId)) || null]));
 }
 
 function serializeAsset(asset) {
@@ -108,7 +114,7 @@ export async function createMediaUploadSignature(userId, resourceType) {
   };
 }
 
-export async function completeMediaUpload(userId, assetId, version) {
+export async function completeMediaUpload(userId, assetId, version, durationHint) {
   if (!validId(assetId)) throw new AppError("The media upload could not be found.", 404, "MEDIA_NOT_FOUND");
   if (!cloudinaryReady()) throw new AppError("Media storage is not configured.", 503, "MEDIA_PROVIDER_NOT_CONFIGURED");
   const asset = await SocialMediaAsset.findOne({ _id: assetId, ownerId: userId, status: "pending" });
@@ -126,8 +132,16 @@ export async function completeMediaUpload(userId, assetId, version) {
   if (remote.public_id !== asset.publicId || remote.resource_type !== asset.resourceType || Number(remote.version) !== Number(version) || !allowedFormats.includes(String(remote.format).toLowerCase()) || remote.bytes > maxBytes || !safeUrl(remote.secure_url)) {
     throw new AppError("The uploaded file does not meet E-Socials media requirements.", 400, "MEDIA_VALIDATION_FAILED");
   }
-  if (asset.resourceType === "video" && (!Number.isFinite(remote.duration) || remote.duration <= 0 || remote.duration > 180)) {
-    throw new AppError("Videos must be no longer than 180 seconds.", 400, "VIDEO_DURATION_LIMIT");
+  let verifiedDuration = null;
+  if (asset.resourceType === "video") {
+    const duration = normalizeVideoDuration(remote.duration, durationHint);
+    if (duration === null) {
+      throw new AppError("The video duration could not be verified. Please try uploading it again.", 400, "VIDEO_DURATION_UNVERIFIED");
+    }
+    if (duration > 180) {
+      throw new AppError("Videos must be no longer than 180 seconds.", 400, "VIDEO_DURATION_LIMIT");
+    }
+    verifiedDuration = duration;
   }
   asset.status = "ready";
   asset.secureUrl = safeUrl(remote.secure_url);
@@ -135,7 +149,7 @@ export async function completeMediaUpload(userId, assetId, version) {
   asset.bytes = remote.bytes;
   asset.width = remote.width || null;
   asset.height = remote.height || null;
-  asset.duration = remote.duration || null;
+  asset.duration = verifiedDuration ?? (Number(remote.duration) || null);
   asset.cloudAssetId = remote.asset_id || null;
   asset.expiresAt = null;
   await asset.save();
@@ -148,6 +162,12 @@ export async function updateCreatorProfile(userId, updates) {
   if (updates.avatarAssetId !== undefined) {
     const asset = await getOwnedReadyImage(userId, updates.avatarAssetId);
     creator.avatarAssetId = asset?._id || null;
+    const memberProfile = await Profile.findOneAndUpdate(
+      { userId },
+      { $set: { avatarAssetId: asset?._id || null } },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true, runValidators: true }
+    );
+    if (!memberProfile) throw new AppError("Your member profile could not be updated.", 500, "PROFILE_UPDATE_FAILED");
   }
   if (updates.coverAssetId !== undefined) {
     const asset = await getOwnedReadyImage(userId, updates.coverAssetId);

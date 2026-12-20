@@ -3,8 +3,8 @@ import AppError from "../../utils/AppError.js";
 import User from "../identity/users/user.model.js";
 import Profile from "../identity/profiles/profile.model.js";
 import { SocialProfile, SocialPost, SocialFollow, SocialReaction, SocialComment } from "./social.models.js";
-import { SocialFollowRequest, SocialBlock } from "./social-safety.models.js";
-import { SocialCreatorProfile, SocialMediaAsset } from "./social-media.models.js";
+import { SocialFollowRequest, SocialBlock, SocialMute } from "./social-safety.models.js";
+import { SocialCreatorProfile, SocialMediaAsset, SocialVideo } from "./social-media.models.js";
 import { assertSocialRelationshipAllowed, getSocialSafetyContext } from "./social-safety.service.js";
 
 const PAGE_SIZE = 20;
@@ -32,14 +32,19 @@ async function ensureSocialProfile(userId) {
 async function getMemberAvatarMap(userIds) {
   const ids = [...new Set(userIds.filter(Boolean).map(String))];
   if (!ids.length) return new Map();
-  const creators = await SocialCreatorProfile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } })
-    .select("userId avatarAssetId").lean();
-  if (!creators.length) return new Map();
-  const assetIds = creators.map((item) => item.avatarAssetId);
-  const assets = await SocialMediaAsset.find({ _id: { $in: assetIds }, resourceType: "image", status: "ready" })
+  const [profiles, creators] = await Promise.all([
+    Profile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } }).select("userId avatarAssetId").lean(),
+    SocialCreatorProfile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } }).select("userId avatarAssetId").lean(),
+  ]);
+  const assetByUser = new Map();
+  for (const row of creators) assetByUser.set(String(row.userId), row.avatarAssetId);
+  // The shared identity image takes precedence; creator avatars remain a legacy fallback.
+  for (const row of profiles) assetByUser.set(String(row.userId), row.avatarAssetId);
+  if (!assetByUser.size) return new Map();
+  const assets = await SocialMediaAsset.find({ _id: { $in: [...assetByUser.values()] }, resourceType: "image", status: "ready" })
     .select("_id secureUrl").lean();
   const urlByAsset = new Map(assets.map((item) => [String(item._id), item.secureUrl]));
-  return new Map(creators.map((item) => [String(item.userId), urlByAsset.get(String(item.avatarAssetId)) || null]));
+  return new Map([...assetByUser].map(([userId, assetId]) => [userId, urlByAsset.get(String(assetId)) || null]));
 }
 
 function serializePost(post, viewerReaction, reactionCount, commentCount, avatarMap = new Map()) {
@@ -261,32 +266,141 @@ export async function unfollowUser(followerId, targetId) {
   return { following: false };
 }
 
-export async function searchPeople(viewerId, query) {
-  if (await getAgeGroup(viewerId) === "Under 13") return [];
-  const safeQuery = query.trim().slice(0, 40);
-  if (safeQuery.length < 2) return [];
-  const blockedOut = await SocialBlock.find({ blockerId: viewerId }).distinct("blockedId");
-  const blockedIn = await SocialBlock.find({ blockedId: viewerId }).distinct("blockerId");
-  const users = await User.find({
-    _id: { $ne: viewerId, $nin: [...blockedOut, ...blockedIn] }, status: "active",
+export async function searchPeople(viewerId, query, cursor = null) {
+  if (await getAgeGroup(viewerId) === "Under 13") return { people: [], nextCursor: null };
+  const safeQuery = String(query || "").trim().slice(0, 40);
+  if (safeQuery.length < 2) return { people: [], nextCursor: null };
+  const escaped = safeQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const [blockedOut, blockedIn, muted] = await Promise.all([
+    SocialBlock.find({ blockerId: viewerId }).distinct("blockedId"),
+    SocialBlock.find({ blockedId: viewerId }).distinct("blockerId"),
+    SocialMute.find({ muterId: viewerId }).distinct("mutedId"),
+  ]);
+  const filter = {
+    _id: { $nin: [...blockedOut, ...blockedIn, ...muted, objectId(viewerId)] },
+    status: "active",
     $or: [
-      { username: { $regex: `^${safeQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, $options: "i" } },
-      { displayName: { $regex: safeQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" } },
+      { username: { $regex: escaped, $options: "i" } },
+      { displayName: { $regex: escaped, $options: "i" } },
     ],
-  }).select("username displayName accountType").limit(12).lean();
-  const ids = users.map((user) => user._id);
-  const [privateProfiles, pendingRequests] = await Promise.all([
+  };
+  const pipeline = [
+    { $match: filter },
+    { $addFields: { searchRank: { $switch: {
+      branches: [
+        { case: { $eq: [{ $toLower: "$username" }, safeQuery.toLowerCase()] }, then: 0 },
+        { case: { $eq: [{ $toLower: "$displayName" }, safeQuery.toLowerCase()] }, then: 0 },
+        { case: { $regexMatch: { input: "$username", regex: `^${escaped}`, options: "i" } }, then: 1 },
+        { case: { $regexMatch: { input: "$displayName", regex: `^${escaped}`, options: "i" } }, then: 2 },
+        { case: { $regexMatch: { input: "$username", regex: escaped, options: "i" } }, then: 3 },
+      ],
+      default: 4,
+    } } } },
+  ];
+  if (cursor) {
+    const [rankText, idText] = String(cursor).split("|");
+    const rank = Number(rankText);
+    if (!Number.isInteger(rank) || rank < 0 || rank > 4 || !mongoose.isValidObjectId(idText)) {
+      throw new AppError("The search cursor is invalid.", 400, "INVALID_CURSOR");
+    }
+    pipeline.push({ $match: { $or: [
+      { searchRank: { $gt: rank } },
+      { searchRank: rank, _id: { $gt: objectId(idText) } },
+    ] } });
+  }
+  pipeline.push({ $sort: { searchRank: 1, _id: 1 } }, { $limit: 21 }, { $project: { username: 1, displayName: 1, accountType: 1, searchRank: 1 } });
+  const rows = await User.aggregate(pipeline);
+  const hasMore = rows.length > 20;
+  const page = rows.slice(0, 20);
+  const ids = page.map((user) => user._id);
+  const [privateProfiles, pendingRequests, follows, avatarMap] = await Promise.all([
     SocialProfile.find({ userId: { $in: ids }, visibility: "private" }).distinct("userId"),
     SocialFollowRequest.find({ requesterId: viewerId, recipientId: { $in: ids }, status: "pending" }).distinct("recipientId"),
+    SocialFollow.find({ followerId: viewerId, followingId: { $in: ids } }).distinct("followingId"),
+    getMemberAvatarMap(ids),
   ]);
-  const avatarMap = await getMemberAvatarMap(ids);
   const privateSet = new Set(privateProfiles.map(String));
   const pendingSet = new Set(pendingRequests.map(String));
-  const follows = await SocialFollow.find({ followerId: viewerId, followingId: { $in: ids } }).distinct("followingId");
-  const following = new Set(follows.map(String));
-  return users.map((user) => ({
+  const followingSet = new Set(follows.map(String));
+  const people = page.map((user) => ({
     id: user._id.toString(), username: user.username, displayName: user.displayName,
     avatarUrl: avatarMap.get(String(user._id)) || null,
-    accountType: user.accountType, following: following.has(user._id.toString()), requestPending: pendingSet.has(user._id.toString()), privateProfile: privateSet.has(user._id.toString()),
+    accountType: user.accountType, following: followingSet.has(user._id.toString()),
+    requestPending: pendingSet.has(user._id.toString()), privateProfile: privateSet.has(user._id.toString()),
   }));
+  const last = page[page.length - 1];
+  return { people, nextCursor: hasMore && last ? `${last.searchRank}|${last._id}` : null };
+}
+
+export async function getMemberProfile(viewerId, username) {
+  await assertSocialAccess(viewerId);
+  const escaped = String(username || "").trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const user = await User.findOne({ username: { $regex: `^${escaped}$`, $options: "i" }, status: "active" })
+    .select("username displayName accountType").lean();
+  if (!user) throw new AppError("This member could not be found.", 404, "MEMBER_NOT_FOUND");
+  const isSelf = String(user._id) === String(viewerId);
+  if (!isSelf) await assertSocialRelationshipAllowed(viewerId, user._id);
+  const [social, creator, follows, pendingRequest, followerCount, followingCount, postCount, videoCount] = await Promise.all([
+    SocialProfile.findOne({ userId: user._id }).select("bio visibility").lean(),
+    SocialCreatorProfile.findOne({ userId: user._id }).select("headline category coverAssetId").lean(),
+    SocialFollow.exists({ followerId: viewerId, followingId: user._id }),
+    SocialFollowRequest.exists({ requesterId: viewerId, recipientId: user._id, status: "pending" }),
+    SocialFollow.countDocuments({ followingId: user._id }),
+    SocialFollow.countDocuments({ followerId: user._id }),
+    SocialPost.countDocuments({ authorId: user._id }),
+    SocialVideo.countDocuments({ authorId: user._id, status: "published" }),
+  ]);
+  const isPrivate = social?.visibility === "private";
+  const canViewPosts = isSelf || !isPrivate || Boolean(follows);
+  const postFilter = { authorId: user._id, $or: [{ visibility: "public" }] };
+  if (canViewPosts && (isSelf || follows)) postFilter.$or.push({ visibility: "followers" });
+  const [postRows, followerRows, followingRows, avatarMap, cover] = await Promise.all([
+    canViewPosts ? SocialPost.find(postFilter).sort({ createdAt: -1, _id: -1 }).limit(20).lean() : [],
+    canViewPosts ? SocialFollow.find({ followingId: user._id }).sort({ createdAt: -1 }).limit(20).populate("followerId", "username displayName accountType").lean() : [],
+    canViewPosts ? SocialFollow.find({ followerId: user._id }).sort({ createdAt: -1 }).limit(20).populate("followingId", "username displayName accountType").lean() : [],
+    getMemberAvatarMap([user._id]),
+    creator?.coverAssetId ? SocialMediaAsset.findOne({ _id: creator.coverAssetId, resourceType: "image", status: "ready" }).select("secureUrl").lean() : null,
+  ]);
+  const safety = await getSocialSafetyContext(viewerId);
+  const excludedConnections = new Set(safety.excludedAuthorIds.map(String));
+  const visibleFollowerRows = followerRows.filter((row) => row.followerId && !excludedConnections.has(String(row.followerId._id)));
+  const visibleFollowingRows = followingRows.filter((row) => row.followingId && !excludedConnections.has(String(row.followingId._id)));
+  const connectionIds = [
+    ...visibleFollowerRows.map((row) => row.followerId._id),
+    ...visibleFollowingRows.map((row) => row.followingId._id),
+  ];
+  const connectionAvatarMap = await getMemberAvatarMap(connectionIds);
+  const postIds = postRows.map((post) => post._id);
+  const [reactionRows, commentRows, viewerReactions] = postIds.length ? await Promise.all([
+    SocialReaction.aggregate([{ $match: { postId: { $in: postIds } } }, { $group: { _id: "$postId", count: { $sum: 1 } } }]),
+    SocialComment.aggregate([{ $match: { postId: { $in: postIds } } }, { $group: { _id: "$postId", count: { $sum: 1 } } }]),
+    SocialReaction.find({ postId: { $in: postIds }, userId: viewerId }).select("postId type").lean(),
+  ]) : [[], [], []];
+  const reactionMap = new Map(reactionRows.map((row) => [String(row._id), row.count]));
+  const commentMap = new Map(commentRows.map((row) => [String(row._id), row.count]));
+  const viewerReactionMap = new Map(viewerReactions.map((row) => [String(row.postId), row.type]));
+  const posts = postRows.map((post) => ({
+    id: String(post._id), text: post.text, visibility: post.visibility, createdAt: post.createdAt,
+    author: { id: String(user._id), username: user.username, displayName: user.displayName, accountType: user.accountType, avatarUrl: avatarMap.get(String(user._id)) || null },
+    reactionCount: reactionMap.get(String(post._id)) || 0, commentCount: commentMap.get(String(post._id)) || 0,
+    viewerReaction: viewerReactionMap.get(String(post._id)) || null,
+  }));
+  const connection = (row, field) => {
+    const person = row[field];
+    if (!person) return null;
+    return { id: String(person._id), username: person.username, displayName: person.displayName, accountType: person.accountType, avatarUrl: connectionAvatarMap.get(String(person._id)) || null };
+  };
+  return {
+    member: {
+      id: String(user._id), username: user.username, displayName: user.displayName, accountType: user.accountType,
+      bio: canViewPosts ? social?.bio || "" : "", visibility: isPrivate ? "private" : "public",
+      headline: creator?.headline || "", category: creator?.category || "",
+      avatarUrl: avatarMap.get(String(user._id)) || null, coverUrl: cover?.secureUrl || null,
+    },
+    stats: { followers: followerCount, following: followingCount, posts: postCount, videos: videoCount },
+    isSelf, isFollowing: Boolean(follows), requestPending: Boolean(pendingRequest), isPrivate,
+    canViewPosts, posts,
+    followers: visibleFollowerRows.map((row) => connection(row, "followerId")).filter(Boolean),
+    following: visibleFollowingRows.map((row) => connection(row, "followingId")).filter(Boolean),
+  };
 }

@@ -6,7 +6,7 @@ import { requireTrustedOrigin } from "../middleware/requireTrustedOrigin.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import {
   getMySocialProfile, updateMySocialProfile, getFeed, createPost,
-  toggleReaction, createComment, getComments, followUser, unfollowUser, searchPeople,
+  toggleReaction, createComment, getComments, followUser, unfollowUser, searchPeople, getMemberProfile,
 } from "../controllers/social.controller.js";
 import {
   createPostSchema, updateSocialProfileSchema, createCommentSchema,
@@ -45,6 +45,7 @@ router.post("/posts/:postId/reactions", socialWriteLimiter, requireTrustedOrigin
 router.get("/posts/:postId/comments", getComments);
 router.post("/posts/:postId/comments", socialWriteLimiter, requireTrustedOrigin, validateRequest(createCommentSchema), createComment);
 router.get("/people", socialSearchLimiter, searchPeople);
+router.get("/members/:username", socialSearchLimiter, getMemberProfile);
 router.get("/follow-requests", listFollowRequests);
 router.post("/follow-requests/:requestId/respond", socialWriteLimiter, requireTrustedOrigin, validateRequest(followRequestDecisionSchema), respondToFollowRequest);
 router.post("/follows", socialWriteLimiter, requireTrustedOrigin, validateRequest(followSchema), followUser);

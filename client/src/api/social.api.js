@@ -44,9 +44,16 @@ export async function createSocialComment(postId, text) {
   return result.data.comment;
 }
 
-export async function searchSocialPeople(query) {
-  const result = await apiRequest(`/api/social/people?q=${encodeURIComponent(query)}`, { authenticated: true });
-  return result.data.people;
+export async function searchSocialPeople(query, cursor) {
+  const params = new URLSearchParams({ q: query });
+  if (cursor) params.set("cursor", cursor);
+  const result = await apiRequest(`/api/social/people?${params.toString()}`, { authenticated: true });
+  return result.data;
+}
+
+export async function getSocialMemberProfile(username) {
+  const result = await apiRequest(`/api/social/members/${encodeURIComponent(username)}`, { authenticated: true });
+  return result.data.profile;
 }
 
 export async function followSocialMember(userId) {
