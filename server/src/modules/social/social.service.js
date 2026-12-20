@@ -4,6 +4,7 @@ import User from "../identity/users/user.model.js";
 import Profile from "../identity/profiles/profile.model.js";
 import { SocialProfile, SocialPost, SocialFollow, SocialReaction, SocialComment } from "./social.models.js";
 import { SocialFollowRequest, SocialBlock } from "./social-safety.models.js";
+import { SocialCreatorProfile, SocialMediaAsset } from "./social-media.models.js";
 import { assertSocialRelationshipAllowed, getSocialSafetyContext } from "./social-safety.service.js";
 
 const PAGE_SIZE = 20;
@@ -28,7 +29,20 @@ async function ensureSocialProfile(userId) {
   );
 }
 
-function serializePost(post, viewerReaction, reactionCount, commentCount) {
+async function getMemberAvatarMap(userIds) {
+  const ids = [...new Set(userIds.filter(Boolean).map(String))];
+  if (!ids.length) return new Map();
+  const creators = await SocialCreatorProfile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } })
+    .select("userId avatarAssetId").lean();
+  if (!creators.length) return new Map();
+  const assetIds = creators.map((item) => item.avatarAssetId);
+  const assets = await SocialMediaAsset.find({ _id: { $in: assetIds }, resourceType: "image", status: "ready" })
+    .select("_id secureUrl").lean();
+  const urlByAsset = new Map(assets.map((item) => [String(item._id), item.secureUrl]));
+  return new Map(creators.map((item) => [String(item.userId), urlByAsset.get(String(item.avatarAssetId)) || null]));
+}
+
+function serializePost(post, viewerReaction, reactionCount, commentCount, avatarMap = new Map()) {
   const author = post.authorId;
   return {
     id: post._id.toString(),
@@ -40,6 +54,7 @@ function serializePost(post, viewerReaction, reactionCount, commentCount) {
       username: author.username,
       displayName: author.displayName,
       accountType: author.accountType,
+      avatarUrl: avatarMap.get(String(author._id)) || null,
     } : null,
     viewerReaction: viewerReaction?.type || null,
     reactionCount,
@@ -53,8 +68,10 @@ export async function getMySocialProfile(userId) {
     User.findById(userId).select("username displayName accountType").lean(),
     Profile.findOne({ userId }).select("ageGroup interests").lean(),
   ]);
+  const avatarMap = await getMemberAvatarMap([userId]);
   return {
     bio: socialProfile.bio,
+    avatarUrl: avatarMap.get(String(userId)) || null,
     visibility: socialProfile.visibility || "public",
     username: user?.username,
     displayName: user?.displayName,
@@ -104,10 +121,11 @@ export async function getFeed(userId, cursor) {
   const hasMore = posts.length > PAGE_SIZE;
   const page = posts.slice(0, PAGE_SIZE);
   const ids = page.map((post) => post._id);
-  const [reactions, reactionCounts, commentCounts] = await Promise.all([
+  const [reactions, reactionCounts, commentCounts, avatarMap] = await Promise.all([
     SocialReaction.find({ postId: { $in: ids }, userId }).select("postId type").lean(),
     SocialReaction.aggregate([{ $match: { postId: { $in: ids } } }, { $group: { _id: "$postId", count: { $sum: 1 } } }]),
     SocialComment.aggregate([{ $match: { postId: { $in: ids }, authorId: { $nin: safety.excludedAuthorIds } } }, { $group: { _id: "$postId", count: { $sum: 1 } } }]),
+    getMemberAvatarMap(page.map((post) => post.authorId?._id)),
   ]);
   const reactionByPost = new Map(reactions.map((item) => [item.postId.toString(), item]));
   const reactionCountByPost = new Map(reactionCounts.map((item) => [item._id.toString(), item.count]));
@@ -117,7 +135,8 @@ export async function getFeed(userId, cursor) {
       post,
       reactionByPost.get(post._id.toString()),
       reactionCountByPost.get(post._id.toString()) || 0,
-      commentCountByPost.get(post._id.toString()) || 0
+      commentCountByPost.get(post._id.toString()) || 0,
+      avatarMap
     )),
     nextCursor: hasMore ? `${page[page.length - 1].createdAt.toISOString()}|${page[page.length - 1]._id.toString()}` : null,
   };
@@ -133,7 +152,8 @@ export async function createPost(userId, data) {
   }
   const post = await SocialPost.create({ authorId: userId, text: data.text, visibility: data.visibility });
   await post.populate("authorId", "username displayName accountType");
-  return serializePost(post.toObject(), null, 0, 0);
+  const avatarMap = await getMemberAvatarMap([userId]);
+  return serializePost(post.toObject(), null, 0, 0, avatarMap);
 }
 
 async function ensureCanViewPost(userId, post) {
@@ -176,10 +196,11 @@ export async function createComment(userId, postId, data) {
   }
   const comment = await SocialComment.create({ postId, authorId: userId, text: data.text, parentId: data.parentId || null });
   await comment.populate("authorId", "username displayName");
+  const avatarMap = await getMemberAvatarMap([userId]);
   return {
     id: comment._id.toString(), text: comment.text, parentId: comment.parentId?.toString() || null,
     createdAt: comment.createdAt,
-    author: { id: comment.authorId._id.toString(), username: comment.authorId.username, displayName: comment.authorId.displayName },
+    author: { id: comment.authorId._id.toString(), username: comment.authorId.username, displayName: comment.authorId.displayName, avatarUrl: avatarMap.get(String(userId)) || null },
   };
 }
 
@@ -192,10 +213,11 @@ export async function getComments(userId, postId) {
   const safety = await getSocialSafetyContext(userId);
   const comments = await SocialComment.find({ postId, authorId: { $nin: safety.excludedAuthorIds } }).sort({ createdAt: 1 }).limit(100)
     .populate("authorId", "username displayName").lean();
+  const avatarMap = await getMemberAvatarMap(comments.map((comment) => comment.authorId?._id));
   return comments.map((comment) => ({
     id: comment._id.toString(), text: comment.text, parentId: comment.parentId?.toString() || null,
     createdAt: comment.createdAt,
-    author: comment.authorId ? { id: comment.authorId._id.toString(), username: comment.authorId.username, displayName: comment.authorId.displayName } : null,
+    author: comment.authorId ? { id: comment.authorId._id.toString(), username: comment.authorId.username, displayName: comment.authorId.displayName, avatarUrl: avatarMap.get(String(comment.authorId._id)) || null } : null,
   }));
 }
 
@@ -257,12 +279,14 @@ export async function searchPeople(viewerId, query) {
     SocialProfile.find({ userId: { $in: ids }, visibility: "private" }).distinct("userId"),
     SocialFollowRequest.find({ requesterId: viewerId, recipientId: { $in: ids }, status: "pending" }).distinct("recipientId"),
   ]);
+  const avatarMap = await getMemberAvatarMap(ids);
   const privateSet = new Set(privateProfiles.map(String));
   const pendingSet = new Set(pendingRequests.map(String));
   const follows = await SocialFollow.find({ followerId: viewerId, followingId: { $in: ids } }).distinct("followingId");
   const following = new Set(follows.map(String));
   return users.map((user) => ({
     id: user._id.toString(), username: user.username, displayName: user.displayName,
+    avatarUrl: avatarMap.get(String(user._id)) || null,
     accountType: user.accountType, following: following.has(user._id.toString()), requestPending: pendingSet.has(user._id.toString()), privateProfile: privateSet.has(user._id.toString()),
   }));
 }

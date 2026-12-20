@@ -25,6 +25,18 @@ function signCloudinaryParams(params) {
   return crypto.createHash("sha1").update(`${serialized}${cloudinaryConfig().apiSecret}`).digest("hex");
 }
 
+async function getMemberAvatarMap(userIds) {
+  const ids = [...new Set(userIds.filter(Boolean).map(String))];
+  if (!ids.length) return new Map();
+  const creators = await SocialCreatorProfile.find({ userId: { $in: ids }, avatarAssetId: { $ne: null } })
+    .select("userId avatarAssetId").lean();
+  if (!creators.length) return new Map();
+  const assets = await SocialMediaAsset.find({ _id: { $in: creators.map((item) => item.avatarAssetId) }, resourceType: "image", status: "ready" })
+    .select("_id secureUrl").lean();
+  const urlByAsset = new Map(assets.map((item) => [String(item._id), item.secureUrl]));
+  return new Map(creators.map((item) => [String(item.userId), urlByAsset.get(String(item.avatarAssetId)) || null]));
+}
+
 function serializeAsset(asset) {
   const url = asset.secureUrl || null;
   const thumbnailUrl = asset.resourceType === "video" && url
@@ -218,7 +230,15 @@ export async function createShortVideo(userId, data) {
   const asset = await SocialMediaAsset.findOne({ _id: data.mediaAssetId, ownerId: userId, resourceType: "video", status: "ready" });
   if (!asset) throw new AppError("The uploaded video is unavailable.", 400, "MEDIA_ASSET_UNAVAILABLE");
   const video = await SocialVideo.create({ authorId: userId, mediaAssetId: asset._id, caption: data.caption, visibility: data.visibility });
-  return { id: String(video._id), caption: video.caption, visibility: video.visibility, createdAt: video.createdAt, media: serializeAsset(asset) };
+  const [author, avatarMap] = await Promise.all([
+    User.findById(userId).select("username displayName").lean(),
+    getMemberAvatarMap([userId]),
+  ]);
+  return {
+    id: String(video._id), caption: video.caption, visibility: video.visibility, createdAt: video.createdAt,
+    author: { id: String(userId), username: author.username, displayName: author.displayName, avatarUrl: avatarMap.get(String(userId)) || null },
+    media: serializeAsset(asset), reactionCount: 0, commentCount: 0, viewerReaction: null,
+  };
 }
 
 function parseCursor(cursor) {
@@ -244,9 +264,10 @@ export async function getShortVideoFeed(viewerId, cursor) {
   const hasMore = rows.length > PAGE_SIZE;
   const page = rows.slice(0, PAGE_SIZE);
   const ids = page.map((row) => row._id);
-  const [reactions, comments] = await Promise.all([
+  const [reactions, comments, avatarMap] = await Promise.all([
     SocialVideoReaction.aggregate([{ $match: { videoId: { $in: ids }, userId: { $nin: safety.excludedAuthorIds } } }, { $group: { _id: "$videoId", count: { $sum: 1 } } }]),
     SocialVideoComment.aggregate([{ $match: { videoId: { $in: ids }, authorId: { $nin: safety.excludedAuthorIds } } }, { $group: { _id: "$videoId", count: { $sum: 1 } } }]),
+    getMemberAvatarMap(page.map((row) => row.authorId?._id)),
   ]);
   const reactionMap = new Map(reactions.map((row) => [String(row._id), row.count]));
   const commentMap = new Map(comments.map((row) => [String(row._id), row.count]));
@@ -255,7 +276,7 @@ export async function getShortVideoFeed(viewerId, cursor) {
   return {
     videos: page.filter((row) => row.mediaAssetId?.status === "ready" && row.authorId).map((row) => ({
       id: String(row._id), caption: row.caption, visibility: row.visibility, createdAt: row.createdAt,
-      author: { id: String(row.authorId._id), username: row.authorId.username, displayName: row.authorId.displayName },
+      author: { id: String(row.authorId._id), username: row.authorId.username, displayName: row.authorId.displayName, avatarUrl: avatarMap.get(String(row.authorId._id)) || null },
       media: serializeAsset(row.mediaAssetId), reactionCount: reactionMap.get(String(row._id)) || 0,
       commentCount: commentMap.get(String(row._id)) || 0, viewerReaction: viewerMap.get(String(row._id)) || null,
     })),
@@ -289,8 +310,8 @@ export async function commentOnShortVideo(userId, videoId, text) {
   const creator = await SocialProfile.findOne({ userId: video.authorId }).select("visibility").lean();
   if ((video.visibility !== "public" || creator?.visibility === "private") && !follows && String(video.authorId) !== String(userId)) throw new AppError("This video is not available to you.", 403, "VIDEO_ACCESS_DENIED");
   const comment = await SocialVideoComment.create({ videoId, authorId: userId, text });
-  const author = await User.findById(userId).select("username displayName").lean();
-  return { id: String(comment._id), text: comment.text, createdAt: comment.createdAt, author: { id: String(userId), username: author.username, displayName: author.displayName } };
+  const [author, avatarMap] = await Promise.all([User.findById(userId).select("username displayName").lean(), getMemberAvatarMap([userId])]);
+  return { id: String(comment._id), text: comment.text, createdAt: comment.createdAt, author: { id: String(userId), username: author.username, displayName: author.displayName, avatarUrl: avatarMap.get(String(userId)) || null } };
 }
 
 export async function getShortVideoComments(userId, videoId) {
@@ -304,9 +325,10 @@ export async function getShortVideoComments(userId, videoId) {
   if ((video.visibility !== "public" || creator?.visibility === "private") && !follows && String(video.authorId) !== String(userId)) throw new AppError("This video is not available to you.", 403, "VIDEO_ACCESS_DENIED");
   const safety = await getSocialSafetyContext(userId);
   const rows = await SocialVideoComment.find({ videoId, authorId: { $nin: safety.excludedAuthorIds } }).sort({ createdAt: 1 }).limit(100).populate("authorId", "username displayName").lean();
+  const avatarMap = await getMemberAvatarMap(rows.map((row) => row.authorId?._id));
   return rows.filter((row) => row.authorId).map((row) => ({
     id: String(row._id), text: row.text, createdAt: row.createdAt,
-    author: { id: String(row.authorId._id), username: row.authorId.username, displayName: row.authorId.displayName },
+    author: { id: String(row.authorId._id), username: row.authorId.username, displayName: row.authorId.displayName, avatarUrl: avatarMap.get(String(row.authorId._id)) || null },
   }));
 }
 

@@ -62,7 +62,7 @@ export default function SocialCreatorStudio() {
   }
 
   return <section className="social-creator-studio">
-    <header className="social-media-section-heading"><span>THE CREATOR NETWORK</span><h2>Build your presence.</h2><p>Shape your public identity, introduce your work and discover people creating across E-WORLD.</p></header>
+    <header className="social-media-section-heading"><span>THE CREATOR NETWORK</span><h2>Build your presence.</h2><p>Build your creator presence. Your uploaded avatar and cover are also used across your E-Socials member experience.</p></header>
     {error && <p className="social-media-error" role="alert">{error}</p>}{message && <p className="social-media-success" role="status">{message}</p>}
     <article className="social-creator-card">
       <div className="social-creator-cover" style={profile?.coverUrl ? { backgroundImage: `linear-gradient(90deg,rgba(5,8,20,.25),rgba(5,8,20,.1)),url(${profile.coverUrl})` } : undefined}>
