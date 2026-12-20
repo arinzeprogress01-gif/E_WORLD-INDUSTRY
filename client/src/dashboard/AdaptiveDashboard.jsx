@@ -4,12 +4,12 @@ import LanguageSwitcher from "./LanguageSwitcher.jsx";
 import InstallAppButton from "./InstallAppButton.jsx";
 import WorldUniverseExperience from "../worlds/WorldUniverseExperience.jsx";
 import WorldExperience from "../worlds/WorldExperience.jsx";
+import SocialWorld from "../worlds/SocialWorld.jsx";
 import { useWorldNavigation } from "../worlds/use-world-navigation.js";
 import "./adaptive-dashboard.css";
 import "./dashboard-tools.css";
 import "./universe-dashboard.css";
 import "../worlds/world-experience.css";
-import "./universe-dashboard.css";
 
 export default function AdaptiveDashboard() {
   const { user, logout } = useAuth();
@@ -17,6 +17,10 @@ export default function AdaptiveDashboard() {
   const [menuOpen, setMenuOpen] = useState(false);
   const displayName = user?.displayName || user?.username || "Explorer";
   const initials = displayName.slice(0, 1).toUpperCase();
+
+  if (activeWorld?.id === "social") {
+    return <SocialWorld onBack={() => navigate(null)} onNavigate={(id) => navigate(id)} />;
+  }
 
   if (activeWorld) {
     return <WorldExperience worldId={activeWorld.id} onBack={() => navigate(null)} onNavigate={(id) => navigate(id)} />;
@@ -32,11 +36,7 @@ export default function AdaptiveDashboard() {
           {menuOpen && <div className="eworld-universe-account-menu"><strong>{displayName}</strong><span>{user?.email}</span><button type="button" onClick={() => logout()}>Sign out ↗</button></div>}
         </div>
       </div>
-      <WorldUniverseExperience
-        activeWorldId={activeWorldId || "discover"}
-        onSelectWorld={() => {}}
-        onEnterWorld={(id) => navigate(id)}
-      />
+      <WorldUniverseExperience activeWorldId={activeWorldId || "discover"} onSelectWorld={() => {}} onEnterWorld={(id) => navigate(id)} />
     </div>
   );
 }

@@ -1,0 +1,35 @@
+import { z } from "zod";
+
+export const createPostSchema = z.object({
+  text: z.string().trim().min(1).max(2000),
+  visibility: z.enum(["public", "followers"]).default("followers"),
+}).strict();
+
+export const updateSocialProfileSchema = z.object({
+  bio: z.string().trim().max(280).optional(),
+  visibility: z.enum(["public", "private"]).optional(),
+}).strict().refine((value) => Object.keys(value).length > 0);
+
+export const createCommentSchema = z.object({
+  text: z.string().trim().min(1).max(1000),
+  parentId: z.string().regex(/^[a-f\d]{24}$/i).nullable().optional(),
+}).strict();
+
+export const createReactionSchema = z.object({
+  type: z.enum(["like", "love", "celebrate", "support"]).default("like"),
+}).strict();
+
+export const followSchema = z.object({
+  userId: z.string().regex(/^[a-f\d]{24}$/i),
+}).strict();
+
+export const socialTargetReportSchema = z.object({
+  targetType: z.enum(["member", "post", "comment"]),
+  targetId: z.string().regex(/^[a-f\d]{24}$/i),
+  reason: z.enum(["spam", "harassment", "hate", "violence", "sexual_content", "impersonation", "scam", "underage_safety", "other"]),
+  details: z.string().trim().max(1000).optional().default(""),
+}).strict();
+
+export const followRequestDecisionSchema = z.object({
+  decision: z.enum(["accept", "decline"]),
+}).strict();
