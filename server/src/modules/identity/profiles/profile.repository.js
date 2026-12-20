@@ -22,7 +22,7 @@ export function findOrCreateProfile(userId) {
             },
         },
         {
-            new: true,
+            returnDocument: "after",
             upsert: true,
             setDefaultsOnInsert: true,
             runValidators: true,
@@ -37,7 +37,7 @@ export function updateProfileByUserId(userId, updates) {
             $set: updates,
         },
         {
-            new: true,
+            returnDocument: "after",
             runValidators: true,
         }
     );
