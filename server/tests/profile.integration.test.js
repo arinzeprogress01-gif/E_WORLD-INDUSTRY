@@ -173,6 +173,7 @@ describe("Profile integration", () => {
             interests: ["Technology", "Science", "Business"],
             goals: ["Learn new skills", "Build a business"],
             experienceStyle: "Creative & expressive",
+            archetype: "thinker",
             avatar: "creator",
             onboardingStep: 2,
         });
@@ -196,8 +197,36 @@ describe("Profile integration", () => {
             "Creative & expressive"
         );
         assert.equal(profile.avatar, "creator");
+        assert.equal(profile.archetype, "thinker");
         assert.equal(profile.onboardingStep, 2);
         assert.equal(profile.onboardingStatus, "in_progress");
+    });
+
+    test("stores the selected archetype independently from the avatar preset", async () => {
+        const response = await trustedRequest(
+            "patch",
+            "/api/profile/me",
+            firstAccessToken
+        ).send({
+            archetype: "thinker",
+        });
+
+        assert.equal(response.status, 200);
+        assert.equal(response.body.data.profile.archetype, "thinker");
+        assert.equal(response.body.data.profile.avatar, "creator");
+    });
+
+    test("rejects unsupported archetypes", async () => {
+        const response = await trustedRequest(
+            "patch",
+            "/api/profile/me",
+            secondAccessToken
+        ).send({
+            archetype: "invented-role",
+        });
+
+        assert.equal(response.status, 400);
+        assert.equal(response.body.success, false);
     });
 
     test("rejects duplicate interests", async () => {

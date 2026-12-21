@@ -1,16 +1,60 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WORLD_REGISTRY } from "./world-registry.js";
+import { buildMemberIntelligence } from "../dashboard/profile-intelligence.js";
+import PersonalizationControlPanel from "../dashboard/PersonalizationControlPanel.jsx";
 import { getDeviceProfile } from "../performance/device-profile.js";
 import "./world-universe-experience.css";
 
 const PALETTE = ["#83dce8", "#b9a2ff", "#f0a8cf", "#8ce5c9", "#e9c78b", "#86b9f5", "#d8a7ff", "#8ed8b5", "#f0b18b", "#a6c8f4", "#e8d58d", "#9cb5e9"];
 
-function positionFor(index, total) {
-  const ring = Math.floor(index / 4);
-  const slot = index % 4;
-  const angle = (slot / 4) * Math.PI * 2 + ring * 0.38;
-  const radius = 2.7 + ring * 0.8;
-  return [Math.cos(angle) * radius, (1 - ring) * 1.05 + Math.sin(angle * 2) * 0.28, Math.sin(angle) * radius];
+function positionFor(index, total, layout) {
+  if (layout === "grid") {
+    const column = index % 4;
+    const row = Math.floor(index / 4);
+    return [(column - 1.5) * 2.15, 1.65 - row * 1.65, ((column + row) % 2 ? -0.65 : 0.65)];
+  }
+  if (layout === "observatory") {
+    const ring = Math.floor(index / 4);
+    const angle = (index % 4) * (Math.PI / 2) + ring * 0.24;
+    const radius = 2.45 + ring * 0.82;
+    return [Math.cos(angle) * radius, (1 - ring) * 0.9, Math.sin(angle) * radius * 0.88];
+  }
+  if (layout === "kinetic") {
+    const angle = (index / total) * Math.PI * 2;
+    const radius = 3.05 + (index % 3) * 0.48;
+    return [Math.cos(angle) * radius, Math.sin(index * 1.72) * 1.55, Math.sin(angle) * radius * 0.74];
+  }
+  if (layout === "nebula") {
+    const angle = index * 2.3999632297;
+    const radius = 1.9 + Math.sqrt(index + 1) * 0.76;
+    return [Math.cos(angle) * radius, Math.sin(index * 1.91) * 1.9, Math.sin(angle) * radius * 0.8];
+  }
+  if (layout === "spiral") {
+    const angle = index * 2.12;
+    const radius = 1.65 + index * 0.31;
+    return [Math.cos(angle) * radius, (index - (total - 1) / 2) * 0.31, Math.sin(angle) * radius];
+  }
+  if (layout === "orbit") {
+    const angle = (index / total) * Math.PI * 2;
+    const radius = 3.35 + (index % 2) * 0.42;
+    return [Math.cos(angle) * radius, Math.sin(angle * 2) * 0.5, Math.sin(angle) * radius * 0.82];
+  }
+  // Constellation: a golden-angle arrangement makes the highest-ranked
+  // destinations cluster nearer to the personal-world core.
+  const angle = index * 2.3999632297;
+  const radius = 1.85 + Math.sqrt(index + 1) * 0.88;
+  return [Math.cos(angle) * radius, Math.sin(index * 1.37) * 1.35, Math.sin(angle) * radius];
+}
+
+function adaptPosition(position, experienceLayout, index) {
+  const [x, y, z] = position;
+  if (experienceLayout === "pathway") return [x * 0.86, y * 1.16, z * 0.74];
+  if (experienceLayout === "orbit") return [x * 1.12, y * 0.62, z * 1.12];
+  if (experienceLayout === "spiral") {
+    const angle = index * 0.055;
+    return [x * Math.cos(angle) - z * Math.sin(angle), y * 1.08, x * Math.sin(angle) + z * Math.cos(angle)];
+  }
+  return [x, y * 1.08, z];
 }
 
 function makeLabelTexture(THREE, title, color) {
@@ -40,17 +84,24 @@ function makeLabelTexture(THREE, title, color) {
   return texture;
 }
 
-export default function WorldUniverseExperience({ activeWorldId = "discover", onSelectWorld = () => {}, onEnterWorld = () => {} }) {
+export default function WorldUniverseExperience({ activeWorldId, profile = {}, user = {}, onUpdateProfile, onSelectWorld = () => {}, onEnterWorld = () => {} }) {
+  const personalization = useMemo(() => buildMemberIntelligence(profile, user), [profile, user]);
+  const personalizedWorlds = useMemo(() => {
+    const byId = new Map(WORLD_REGISTRY.map((world) => [world.id, world]));
+    return personalization.rankedWorldIds.map((id) => byId.get(id)).filter(Boolean);
+  }, [personalization]);
+  const initialWorldId = activeWorldId || personalization.rankedWorldIds[0] || "discover";
   const hostRef = useRef(null);
   const canvasRef = useRef(null);
   const sceneState = useRef(null);
-  const [selectedId, setSelectedId] = useState(activeWorldId);
+  const [selectedId, setSelectedId] = useState(initialWorldId);
   const [mode, setMode] = useState("loading");
-  const [zoom, setZoom] = useState(9.5);
+  const [zoom, setZoom] = useState(() => personalization.density === "minimal" ? 10.8 : personalization.density === "rich" ? 8.8 : 9.5);
   const [showWorldList, setShowWorldList] = useState(false);
+  const [showPersonalization, setShowPersonalization] = useState(false);
   const selected = useMemo(() => WORLD_REGISTRY.find((world) => world.id === selectedId) || WORLD_REGISTRY[0], [selectedId]);
 
-  useEffect(() => setSelectedId(activeWorldId), [activeWorldId]);
+  useEffect(() => setSelectedId(initialWorldId), [initialWorldId]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -78,15 +129,15 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
     let lastY = 0;
     let downX = 0;
     let downY = 0;
-    let targetZoom = 9.5;
-    let currentZoom = 9.5;
+    let targetZoom = zoom;
+    let currentZoom = zoom;
 
     const choose = (id) => {
       setSelectedId(id);
       onSelectWorld(id);
       const node = nodes.find((entry) => entry.world.id === id);
       if (node && selectionHalo) selectionHalo.position.copy(node.mesh.position);
-      nodes.forEach((entry) => entry.mesh.scale.setScalar(entry.world.id === id ? 1.34 : 1));
+      nodes.forEach((entry) => entry.mesh.scale.setScalar(entry.baseScale * (entry.world.id === id ? 1.15 : 1)));
     };
 
     const pointFromEvent = (event) => {
@@ -161,15 +212,17 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
         renderer.setClearColor(0x000000, 0);
         universe = new THREE.Group();
         scene.add(universe);
-        scene.add(new THREE.AmbientLight(0x9db8df, 1.8));
-        const keyLight = new THREE.PointLight(0x70d8ee, 7, 28);
+        const accent = new THREE.Color(personalization.palette[0]);
+        const secondaryAccent = new THREE.Color(personalization.palette[1]);
+        scene.add(new THREE.AmbientLight(accent, personalization.density === "minimal" ? 2.05 : 1.8));
+        const keyLight = new THREE.PointLight(accent, personalization.density === "rich" ? 8 : 6.5, 28);
         keyLight.position.set(0, 3, 4);
         scene.add(keyLight);
 
         const core = new THREE.Group();
-        const coreSphere = new THREE.Mesh(new THREE.SphereGeometry(0.72, 40, 40), new THREE.MeshBasicMaterial({ color: 0x143b68, transparent: true, opacity: 0.86 }));
-        const coreWire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 2), new THREE.MeshBasicMaterial({ color: 0x8bdff0, wireframe: true, transparent: true, opacity: 0.48 }));
-        const coreRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.014, 8, 120), new THREE.MeshBasicMaterial({ color: 0x9ce7f4, transparent: true, opacity: 0.82 }));
+        const coreSphere = new THREE.Mesh(new THREE.SphereGeometry(0.72, 40, 40), new THREE.MeshBasicMaterial({ color: secondaryAccent, transparent: true, opacity: 0.86 }));
+        const coreWire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 2), new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.48 }));
+        const coreRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.014, 8, 120), new THREE.MeshBasicMaterial({ color: secondaryAccent, transparent: true, opacity: 0.82 }));
         coreRing.rotation.x = 1.05;
         core.add(coreSphere, coreWire, coreRing);
         universe.add(core);
@@ -178,7 +231,8 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
         universe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -2.3, 0), new THREE.Vector3(0, -1.2, 0), new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1.2, 0), new THREE.Vector3(0, 2.3, 0)]), branchMaterial));
 
         const starPositions = [];
-        for (let index = 0; index < 700; index += 1) {
+        const starCount = personalization.density === "minimal" ? 360 : personalization.density === "rich" ? 980 : 700;
+        for (let index = 0; index < starCount; index += 1) {
           starPositions.push((Math.random() - 0.5) * 42, (Math.random() - 0.5) * 28, (Math.random() - 0.5) * 42);
         }
         const starGeometry = new THREE.BufferGeometry();
@@ -187,11 +241,13 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
         scene.add(stars);
 
         const nodeGeometry = new THREE.IcosahedronGeometry(0.23, 2);
-        WORLD_REGISTRY.forEach((world, index) => {
-          const position = positionFor(index, WORLD_REGISTRY.length);
-          const color = new THREE.Color(PALETTE[index % PALETTE.length]);
+        personalizedWorlds.forEach((world, index) => {
+          const position = adaptPosition(positionFor(index, personalizedWorlds.length, personalization.layout), personalization.experienceLayout, index);
+          const color = new THREE.Color(personalization.palette[index % personalization.palette.length] || PALETTE[index % PALETTE.length]);
           const mesh = new THREE.Mesh(nodeGeometry, new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.72, metalness: 0.24, roughness: 0.34 }));
           mesh.position.set(...position);
+          const rankScale = index < 3 ? 1.18 : index < 6 ? 1.04 : 0.9;
+          mesh.scale.setScalar(rankScale);
           mesh.userData.worldId = world.id;
           universe.add(mesh);
 
@@ -200,20 +256,20 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
           halo.rotation.x = 1.1 + index * 0.07;
           universe.add(halo);
 
-          const labelTexture = makeLabelTexture(THREE, world.title, PALETTE[index % PALETTE.length]);
+          const labelTexture = makeLabelTexture(THREE, world.title, personalization.palette[index % personalization.palette.length] || PALETTE[index % PALETTE.length]);
           const labelMaterial = new THREE.SpriteMaterial({ map: labelTexture, transparent: true, depthTest: false, depthWrite: false });
           const label = new THREE.Sprite(labelMaterial);
           label.position.set(position[0] * 1.08, position[1] + 0.43, position[2] * 1.08);
-          label.scale.set(1.42, 0.285, 1);
+          label.scale.set(index < 4 ? 1.55 : 1.25, index < 4 ? 0.31 : 0.25, 1);
           label.userData.worldId = world.id;
           universe.add(label);
 
           const branchPoints = [new THREE.Vector3(0, position[1] * 0.28, 0), new THREE.Vector3(position[0] * 0.48, position[1] * 0.68, position[2] * 0.48), new THREE.Vector3(...position)];
           universe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(branchPoints), new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.43 })));
-          nodes.push({ world, mesh, label });
+          nodes.push({ world, mesh, label, baseScale: rankScale });
         });
 
-        WORLD_REGISTRY.forEach((world) => world.connections.forEach((targetId) => {
+        personalizedWorlds.forEach((world) => world.connections.forEach((targetId) => {
           if (world.id.localeCompare(targetId) >= 0) return;
           const from = nodes.find((node) => node.world.id === world.id);
           const to = nodes.find((node) => node.world.id === targetId);
@@ -230,7 +286,7 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
         const initial = nodes.find((node) => node.world.id === selectedId) || nodes[0];
         if (initial) {
           selectionHalo.position.copy(initial.mesh.position);
-          initial.mesh.scale.setScalar(1.34);
+          initial.mesh.scale.setScalar((nodes.find((node) => node.world.id === initial.world.id)?.baseScale || 1) * 1.15);
         }
 
         const resize = () => {
@@ -260,9 +316,10 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
           currentZoom += (targetZoom - currentZoom) * 0.075;
           camera.position.z = currentZoom;
           if (!device.reducedMotion && !dragging) {
-            universe.rotation.y += 0.00055;
-            core.rotation.y += 0.0012;
-            selectionHalo.rotation.z += 0.002;
+            const motionScale = personalization.motion === "gentle" ? 0.35 : personalization.motion === "measured" ? 0.55 : personalization.motion === "flowing" ? 1.35 : 1;
+            universe.rotation.y += 0.00055 * motionScale;
+            core.rotation.y += 0.0012 * motionScale;
+            selectionHalo.rotation.z += 0.002 * motionScale;
           }
           renderer.render(scene, camera);
         };
@@ -288,9 +345,9 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
       });
       sceneState.current = null;
     };
-    // The WebGL scene is initialized once; selection is mirrored into the scene below.
+    // Rebuild the scene when a member's saved personal-world configuration changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [personalization]);
 
   useEffect(() => { sceneState.current?.choose(selectedId); }, [selectedId]);
   useEffect(() => { sceneState.current?.setZoom(zoom); }, [zoom]);
@@ -298,14 +355,34 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
   const enterSelected = () => onEnterWorld(selected.id);
 
   return (
-    <main className="world-universe" aria-label="E-WORLD cosmic universe">
+    <main className="world-universe" data-archetype={personalization.archetype} data-experience={personalization.experienceId} data-layout={personalization.layout} data-density={personalization.density} aria-label="E-WORLD personalized cosmic universe">
       <div className="universe-topline">
         <a className="universe-wordmark" href="#world-home" onClick={(event) => { event.preventDefault(); onEnterWorld(null); }} aria-label="Return to E-WORLD universe"><span>E</span> E-WORLD</a>
-        <div className="universe-topline-meta"><i /> THE CONNECTED DIGITAL UNIVERSE <b>12 WORLDS</b></div>
+        <div className="universe-topline-meta"><i /> YOUR PERSONAL DIGITAL UNIVERSE <b>12 WORLDS</b></div>
         <span className="universe-instruction">DRAG TO EXPLORE · SELECT A WORLD</span>
       </div>
 
-      <section className={`world-universe-stage ${mode === "fallback" ? "is-fallback" : ""}`} ref={hostRef} aria-label="Interactive 3D cosmic tree">
+      <section className="universe-personal-world" aria-label="Your personal E-WORLD configuration">
+        <div className="personal-world-copy">
+          <span className="personal-world-eyebrow">YOUR WORLD · GENERATED FROM YOUR CHOICES</span>
+          <h1>{personalization.firstName}, this is <em>your universe.</em></h1>
+          <p>{personalization.experienceDescription}</p>
+          <small className="personal-world-generated-note">COMPOSED FROM YOUR ARCHETYPE · EXPERIENCE STYLE · {personalization.interests.length} INTERESTS · {personalization.goals.length} GOALS</small>
+          <div className="personal-world-signals">
+            <span className="personal-world-archetype">{personalization.archetypeLabel}</span>
+            <span>{personalization.experienceStyle}</span>
+            {personalization.interests.slice(0, 4).map((interest) => <span key={interest}>{interest}</span>)}
+            {personalization.goals.slice(0, 2).map((goal) => <span className="personal-world-goal" key={goal}>GOAL · {goal}</span>)}
+          </div>
+        </div>
+        <div className="personal-world-orbit-card">
+          <span>YOUR STRONGEST PATHWAYS</span>
+          <div>{personalization.topWorlds.slice(0, 3).map((id, index) => <b key={id}><i>{String(index + 1).padStart(2, "0")}</i>{WORLD_REGISTRY.find((world) => world.id === id)?.title}</b>)}</div>
+          <button type="button" className="personal-world-tune" onClick={() => setShowPersonalization(true)}>TUNE MY WORLD ↗</button>
+        </div>
+      </section>
+
+      <section className={`world-universe-stage ${mode === "fallback" ? "is-fallback" : ""}`} ref={hostRef} aria-label={`Interactive ${personalization.archetypeLabel} ${personalization.experienceStyle} 3D universe`}>
         {mode === "loading" && <div className="world-universe-loading"><span className="universe-loader-orb" /> FORMING YOUR UNIVERSE</div>}
         <canvas ref={canvasRef} className="world-universe-canvas" aria-label="Three-dimensional cosmic tree. Select a labeled world node to inspect it; use the world directory for keyboard navigation." />
         {mode === "fallback" && <div className="world-universe-fallback"><div className="world-universe-fallback-core">E</div><p>3D navigation is unavailable on this device. Use the world directory to enter a destination.</p></div>}
@@ -319,8 +396,14 @@ export default function WorldUniverseExperience({ activeWorldId = "discover", on
         <button className="universe-enter-button" type="button" onClick={enterSelected}>ENTER WORLD <b>↗</b></button>
       </section>
 
-      <div className="universe-directory-toggle"><button type="button" onClick={() => setShowWorldList((value) => !value)} aria-expanded={showWorldList}>{showWorldList ? "HIDE WORLD DIRECTORY" : "OPEN WORLD DIRECTORY"} <span>{showWorldList ? "−" : "+"}</span></button><span>ACCESSIBLE NAVIGATION</span></div>
-      {showWorldList && <nav className="world-universe-world-list" aria-label="World directory">{WORLD_REGISTRY.map((world, index) => <button type="button" key={world.id} className={selectedId === world.id ? "is-selected" : ""} onClick={() => { setSelectedId(world.id); onSelectWorld(world.id); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{world.icon}</b><strong>{world.title}</strong><i>{selectedId === world.id ? "SELECTED" : "SELECT"}</i></button>)}</nav>}
+      <section className="personal-world-portals" aria-label="Your recommended world pathways">
+        <div className="personal-world-portals-heading"><div><span>PATHWAYS GENERATED FOR YOU</span><h2>Your first destinations.</h2><p>These worlds are placed closest to your interests, goals and chosen identity.</p></div><b>01 — 04 <i> / 12</i></b></div>
+        <div className="personal-world-portals-grid">{personalization.worlds.slice(0, 4).map((world, index) => <button type="button" key={world.id} className={`personal-world-portal portal-${index + 1}`} style={{ "--portal-accent": personalization.palette[index % personalization.palette.length] }} onClick={() => onEnterWorld(world.id)}><span className="personal-world-portal-top"><i>PATHWAY {String(index + 1).padStart(2, "0")}</i><b>{world.category}</b></span><span className="personal-world-portal-visual"><i /><i /><strong>{world.icon}</strong></span><span className="personal-world-portal-copy"><strong>{world.title}</strong><small>{world.subtitle}</small></span><span className="personal-world-portal-enter">ENTER WORLD <b>↗</b></span></button>)}</div>
+      </section>
+
+      <div className="universe-directory-toggle"><button type="button" onClick={() => setShowWorldList((value) => !value)} aria-expanded={showWorldList}>{showWorldList ? "HIDE WORLD DIRECTORY" : "EXPLORE YOUR WORLD PATHWAYS"} <span>{showWorldList ? "−" : "+"}</span></button><span>PERSONALIZED PRIORITY · ALL 12 WORLDS REMAIN OPEN</span></div>
+      {showWorldList && <nav className="world-universe-world-list" aria-label="World directory">{personalizedWorlds.map((world, index) => <button type="button" key={world.id} className={selectedId === world.id ? "is-selected" : ""} onClick={() => { setSelectedId(world.id); onSelectWorld(world.id); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{world.icon}</b><strong>{world.title}</strong><i>{selectedId === world.id ? "SELECTED" : "SELECT"}</i></button>)}</nav>}
+      {showPersonalization && <PersonalizationControlPanel profile={profile} onSave={onUpdateProfile || (async () => { throw new Error("Profile editing is unavailable."); })} onClose={() => setShowPersonalization(false)} />}
     </main>
   );
 }

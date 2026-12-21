@@ -14,7 +14,7 @@ import "./universe-dashboard.css";
 import "../worlds/world-experience.css";
 
 export default function AdaptiveDashboard() {
-  const { user, logout } = useAuth();
+  const { user, profile, logout, updateProfile } = useAuth();
 
   const {
     activeWorld,
@@ -88,7 +88,10 @@ export default function AdaptiveDashboard() {
       </div>
 
       <WorldUniverseExperience
-        activeWorldId={activeWorldId || "discover"}
+        activeWorldId={activeWorldId || undefined}
+        profile={profile}
+        user={user}
+        onUpdateProfile={updateProfile}
         onSelectWorld={() => {}}
         onEnterWorld={(id) => navigate(id)}
       />

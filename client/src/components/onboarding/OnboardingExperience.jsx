@@ -79,7 +79,7 @@ export default function OnboardingExperience() {
     const [interests, setInterests] = useState(profile?.interests || []);
     const [goals, setGoals] = useState(profile?.goals || []);
     const [experienceStyle, setExperienceStyle] = useState(profile?.experienceStyle || "");
-    const [avatar, setAvatar] = useState(profile?.avatar || "explorer");
+    const [archetype, setArchetype] = useState(profile?.archetype || profile?.avatar || "explorer");
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
@@ -97,7 +97,7 @@ export default function OnboardingExperience() {
         Boolean(ageGroup),
         interests.length >= 3,
         goals.length >= 1,
-        Boolean(experienceStyle) && Boolean(avatar),
+        Boolean(experienceStyle) && Boolean(archetype),
     ][step];
 
     const saveAndContinue = async () => {
@@ -113,7 +113,7 @@ export default function OnboardingExperience() {
             } else if (step === 2) {
                 await updateProfile({ goals, onboardingStep: 3 });
             } else {
-                await updateProfile({ experienceStyle, avatar });
+                await updateProfile({ experienceStyle, archetype, avatar: archetype });
                 await finishOnboarding();
             }
 
@@ -208,7 +208,7 @@ export default function OnboardingExperience() {
                                     <div className="onboarding-selection-meta"><span>{t("onboarding.startingArchetype")}</span><strong>{t("onboarding.chooseOne")}</strong></div>
                                     <div className="onboarding-avatar-grid">
                                         {AVATARS.map(([value, icon]) => (
-                                            <button key={value} type="button" className={`onboarding-avatar ${avatar === value ? "is-selected" : ""}`} onClick={() => setAvatar(value)} aria-pressed={avatar === value}>
+                                            <button key={value} type="button" className={`onboarding-avatar ${archetype === value ? "is-selected" : ""}`} onClick={() => setArchetype(value)} aria-pressed={archetype === value}>
                                                 <span>{icon}</span><strong>{t(`onboarding.avatars.${value}`)}</strong>
                                             </button>
                                         ))}

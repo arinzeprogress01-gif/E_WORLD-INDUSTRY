@@ -39,7 +39,7 @@ const EXPERIENCE_STYLES = [
     "Focused & productive",
 ];
 
-const AVATARS = [
+const ARCHETYPES = [
     "explorer",
     "creator",
     "thinker",
@@ -73,7 +73,9 @@ export const updateProfileSchema = z.object({
 
     experienceStyle: z.enum(EXPERIENCE_STYLES).nullable().optional(),
 
-    avatar: z.enum(AVATARS).nullable().optional(),
+    archetype: z.enum(ARCHETYPES).nullable().optional(),
+
+    avatar: z.enum(ARCHETYPES).nullable().optional(),
 
     onboardingStep: z.number().int().min(0).max(3).optional(),
 })

@@ -408,7 +408,7 @@
             "experience": {
                 "eyebrow": "04 / YOUR EXPERIENCE",
                 "title": "How should your world feel?",
-                "description": "Choose the atmosphere and starting identity that feel most like you."
+                "description": "These choices shape how your personal E-WORLD universe is arranged, moves and brings your worlds forward."
             }
         },
         "ageGroups": {
@@ -473,7 +473,7 @@
         "styles": {
             "Dynamic & exploratory": {
                 "title": "Dynamic & exploratory",
-                "detail": "Active, immersive and full of discovery"
+                "detail": "Interactive, immersive and full of discovery"
             },
             "Creative & expressive": {
                 "title": "Creative & expressive",
