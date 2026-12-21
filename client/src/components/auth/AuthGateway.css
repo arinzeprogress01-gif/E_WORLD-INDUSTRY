@@ -275,3 +275,35 @@
 .auth-close-button:hover {
     background: rgba(255, 255, 255, 0.13);
 }
+.auth-legal-acceptance {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 14px;
+    border: 1px solid rgba(180, 190, 220, 0.15);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #aeb9d0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.auth-legal-acceptance input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin: 2px 0 0;
+    accent-color: #8b7cff;
+    cursor: pointer;
+}
+
+.auth-legal-acceptance a {
+    color: #b7adff;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-legal-acceptance a:hover {
+    color: #fff;
+}

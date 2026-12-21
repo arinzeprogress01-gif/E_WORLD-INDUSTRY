@@ -12,6 +12,7 @@ import {
 } from "../../api/auth.api.js";
 
 import { toast } from "../notifications/notificationStore.js";
+import { TERMS_VERSION, PRIVACY_POLICY_VERSION } from "../../legal/legal-versions.js";
 
 function getInitialMode() {
     const path = window.location.pathname;
@@ -83,6 +84,7 @@ export default function AuthGateway({ initialMode, onClose }) {
         confirmPassword: "",
     });
 
+    const [acceptedPolicies, setAcceptedPolicies] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
@@ -111,6 +113,7 @@ export default function AuthGateway({ initialMode, onClose }) {
         setMode(nextMode);
         setError("");
         setNotice("");
+        setAcceptedPolicies(false);
 
         setValues((current) => ({
             ...current,
@@ -209,6 +212,11 @@ export default function AuthGateway({ initialMode, onClose }) {
                         displayName: values.displayName,
                         password: values.password,
                         confirmPassword: values.confirmPassword,
+                        legalAcceptance: {
+                            accepted: acceptedPolicies,
+                            termsVersion: TERMS_VERSION,
+                            privacyVersion: PRIVACY_POLICY_VERSION,
+                        },
                     }),
                 {
                     loading: "Creating your E-WORLD account...",
@@ -451,6 +459,24 @@ export default function AuthGateway({ initialMode, onClose }) {
                                 placeholder="Enter your password again"
                                 autoComplete="new-password"
                             />
+
+                            <label className="auth-legal-acceptance">
+                                <input
+                                    type="checkbox"
+                                    checked={acceptedPolicies}
+                                    onChange={(event) => {
+                                        setAcceptedPolicies(event.target.checked);
+                                        setError("");
+                                    }}
+                                    required
+                                />
+                                <span>
+                                    I have read and agree to the E-WORLD{" "}
+                                    <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+                                    {" "}and{" "}
+                                    <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+                                </span>
+                            </label>
 
                             <button
                                 className="auth-submit"

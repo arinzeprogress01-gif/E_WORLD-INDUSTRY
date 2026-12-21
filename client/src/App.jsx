@@ -18,6 +18,7 @@ import AuthGateway from "./components/auth/AuthGateway.jsx";
 import CosmicReturnExperience from "./components/cosmic/CosmicReturnExperience.jsx";
 import OnboardingExperience from "./components/onboarding/OnboardingExperience.jsx";
 import AdaptiveDashboard from "./dashboard/AdaptiveDashboard.jsx";
+import LegalDocument from "./legal/LegalDocument.jsx";
 
 const districts = [
   { id: "discover", icon: "discover", color: "violet" },
@@ -401,6 +402,13 @@ const handleLogout = async () => {
 
   const [authMode, setAuthMode] = useState(null);
 
+const legalRoute = {
+    "/terms": "terms",
+    "/terms-of-service": "terms",
+    "/privacy": "privacy",
+    "/privacy-policy": "privacy",
+}[window.location.pathname];
+
 const isAuthLink = [
     "/verify-email",
     "/reset-password",
@@ -537,7 +545,11 @@ const isAuthLink = [
     </>
   );
 
-    if (isAuthLink) {
+    if (legalRoute) {
+    return <LegalDocument type={legalRoute} />;
+  }
+
+  if (isAuthLink) {
     return <AuthGateway />;
   }
 
