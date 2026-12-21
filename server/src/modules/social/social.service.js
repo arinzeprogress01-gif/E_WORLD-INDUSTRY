@@ -96,17 +96,17 @@ export async function updateMySocialProfile(userId, updates) {
   return getMySocialProfile(userId);
 }
 
-export async function getFeed(userId, cursor) {
+export async function getFeed(userId, cursor, scope = "all") {
   await assertSocialAccess(userId);
   const followed = await SocialFollow.find({ followerId: userId }).distinct("followingId");
   const safety = await getSocialSafetyContext(userId);
   const privateProfiles = await SocialProfile.find({ visibility: "private" }).distinct("userId");
   const visibleAuthors = [objectId(userId), ...followed];
   const publicAuthors = privateProfiles.length ? { $nin: privateProfiles } : { $exists: true };
-  const filter = { $and: [
-    { $or: [ { authorId: { $in: visibleAuthors } }, { visibility: "public", authorId: publicAuthors } ] },
-    { authorId: { $nin: safety.excludedAuthorIds } },
-  ] };
+  const visibilityFilter = scope === "following"
+    ? { authorId: { $in: visibleAuthors } }
+    : { $or: [ { authorId: { $in: visibleAuthors } }, { visibility: "public", authorId: publicAuthors } ] };
+  const filter = { $and: [ visibilityFilter, { authorId: { $nin: safety.excludedAuthorIds } } ] };
   if (cursor) {
     const [datePart, idPart] = cursor.split("|");
     const cursorDate = new Date(datePart);

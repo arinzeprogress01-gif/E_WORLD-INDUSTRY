@@ -53,13 +53,16 @@ export async function getSocialCreator(username) {
   const result = await apiRequest(`/api/social/creators/${encodeURIComponent(username)}`, { authenticated: true });
   return result.data.profile;
 }
-export async function getShortVideoFeed(cursor) {
-  const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+export async function getShortVideoFeed(cursor, scope = "discovery") {
+  const params = new URLSearchParams();
+  if (cursor) params.set("cursor", cursor);
+  if (scope !== "discovery") params.set("scope", scope);
+  const query = params.size ? `?${params.toString()}` : "";
   const result = await apiRequest(`/api/social/videos/feed${query}`, { authenticated: true });
   return result.data;
 }
-export async function publishShortVideo(mediaAssetId, caption, visibility) {
-  const result = await apiRequest("/api/social/videos", { method: "POST", authenticated: true, body: { mediaAssetId, caption, visibility } });
+export async function publishShortVideo(mediaAssetId, caption, visibility, trimStart = 0, trimEnd, status = "published", coverAssetId) {
+  const result = await apiRequest("/api/social/videos", { method: "POST", authenticated: true, body: { mediaAssetId, caption, visibility, trimStart, status, ...(coverAssetId ? { coverAssetId } : {}), ...(trimEnd === undefined ? {} : { trimEnd }) } });
   return result.data.video;
 }
 export async function reactToShortVideo(videoId, type = "like") {
@@ -69,6 +72,10 @@ export async function reactToShortVideo(videoId, type = "like") {
 export async function commentOnShortVideo(videoId, text) {
   const result = await apiRequest(`/api/social/videos/${videoId}/comments`, { method: "POST", authenticated: true, body: { text } });
   return result.data.comment;
+}
+export async function updateShortVideo(videoId, updates) {
+  const result = await apiRequest(`/api/social/videos/${videoId}`, { method: "PATCH", authenticated: true, body: updates });
+  return result.data.video;
 }
 export async function deleteShortVideo(videoId) {
   const result = await apiRequest(`/api/social/videos/${videoId}`, { method: "DELETE", authenticated: true });

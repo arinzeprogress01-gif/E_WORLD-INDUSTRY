@@ -24,9 +24,22 @@ export const creatorProfileUpdateSchema = z.object({
 
 export const createVideoSchema = z.object({
   mediaAssetId: objectId,
+  coverAssetId: objectId.optional(),
   caption: z.string().trim().max(1800).default(""),
   visibility: z.enum(["public", "followers"]).default("followers"),
-}).strict();
+  status: z.enum(["draft", "published"]).default("published"),
+  trimStart: z.number().min(0).max(180).default(0),
+  trimEnd: z.number().min(0).max(180).optional(),
+}).strict().refine((value) => value.trimEnd === undefined || value.trimEnd > value.trimStart, { message: "Trim end must be after trim start.", path: ["trimEnd"] });
+
+export const updateVideoSchema = z.object({
+  coverAssetId: objectId.nullable().optional(),
+  caption: z.string().trim().max(1800).optional(),
+  visibility: z.enum(["public", "followers"]).optional(),
+  status: z.enum(["draft", "published"]).optional(),
+  trimStart: z.number().min(0).max(180).optional(),
+  trimEnd: z.number().min(0).max(180).optional(),
+}).strict().refine((value) => Object.keys(value).length > 0).refine((value) => value.trimStart === undefined || value.trimEnd === undefined || value.trimEnd > value.trimStart, { message: "Trim end must be after trim start.", path: ["trimEnd"] });
 
 export const videoCommentSchema = z.object({
   text: z.string().trim().min(1).max(800),

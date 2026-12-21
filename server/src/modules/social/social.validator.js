@@ -26,8 +26,9 @@ export const followSchema = z.object({
 export const socialTargetReportSchema = z.object({
   targetType: z.enum(["member", "post", "comment", "video"]),
   targetId: z.string().regex(/^[a-f\d]{24}$/i),
-  reason: z.enum(["spam", "harassment", "hate", "violence", "sexual_content", "impersonation", "scam", "underage_safety", "other"]),
-  details: z.string().trim().max(1000).optional().default(""),
+  category: z.enum(["harassment", "impersonation", "fraud", "spam", "threats", "hate_abuse", "sexual_exploitation", "underage_safety", "copyright", "other"]),
+  description: z.string().trim().max(2000).optional().default(""),
+  evidence: z.array(z.string().regex(/^[a-f\d]{24}$/i)).max(5).optional().default([]),
 }).strict();
 
 export const followRequestDecisionSchema = z.object({

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   mediaSignatureSchema, mediaCompleteSchema, creatorProfileUpdateSchema,
-  createVideoSchema, videoCommentSchema, videoReactionSchema,
+  createVideoSchema, updateVideoSchema, videoCommentSchema, videoReactionSchema,
 } from "../src/modules/social/social-media.validator.js";
 
 test("media signature accepts only supported media resource types", () => {
@@ -31,6 +31,10 @@ test("short-video publishing validates asset reference, caption and audience", (
   assert.equal(createVideoSchema.safeParse({ ...valid, mediaAssetId: "not-an-id" }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, visibility: "everyone" }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, caption: "x".repeat(1801) }).success, false);
+  assert.equal(createVideoSchema.safeParse({ ...valid, trimStart: 8, trimEnd: 7 }).success, false);
+  assert.equal(createVideoSchema.safeParse({ ...valid, trimStart: 2, trimEnd: 12 }).success, true);
+  assert.equal(updateVideoSchema.safeParse({ caption: "Updated caption", trimStart: 1, trimEnd: 9 }).success, true);
+  assert.equal(updateVideoSchema.safeParse({ trimStart: 8, trimEnd: 3 }).success, false);
 });
 
 test("video comments and reactions accept only supported values", () => {

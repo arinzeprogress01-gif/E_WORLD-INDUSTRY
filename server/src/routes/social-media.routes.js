@@ -5,12 +5,12 @@ import { requireTrustedOrigin } from "../middleware/requireTrustedOrigin.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import {
   mediaSignatureSchema, mediaCompleteSchema, creatorProfileUpdateSchema,
-  createVideoSchema, videoCommentSchema, videoReactionSchema,
+  createVideoSchema, updateVideoSchema, videoCommentSchema, videoReactionSchema,
 } from "../modules/social/social-media.validator.js";
 import {
   createUploadSignature, completeUpload, getMyCreator, updateMyCreator, getCreator,
   discoverCreatorList, publishShortVideo, loadShortVideoFeed, reactShortVideo,
-  commentShortVideo, loadShortVideoComments, removeShortVideo,
+  commentShortVideo, loadShortVideoComments, removeShortVideo, editShortVideo,
 } from "../controllers/social-media.controller.js";
 
 const router = express.Router();
@@ -31,6 +31,7 @@ router.post("/videos", writeLimit, requireTrustedOrigin, validateRequest(createV
 router.post("/videos/:videoId/reactions", writeLimit, requireTrustedOrigin, validateRequest(videoReactionSchema), reactShortVideo);
 router.get("/videos/:videoId/comments", readLimit, loadShortVideoComments);
 router.post("/videos/:videoId/comments", writeLimit, requireTrustedOrigin, validateRequest(videoCommentSchema), commentShortVideo);
+router.patch("/videos/:videoId", writeLimit, requireTrustedOrigin, validateRequest(updateVideoSchema), editShortVideo);
 router.delete("/videos/:videoId", writeLimit, requireTrustedOrigin, removeShortVideo);
 
 export default router;

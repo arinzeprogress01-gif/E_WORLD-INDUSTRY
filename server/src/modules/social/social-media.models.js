@@ -31,9 +31,12 @@ const creatorProfileSchema = new mongoose.Schema({
 const videoSchema = new mongoose.Schema({
   authorId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, immutable: true, index: true },
   mediaAssetId: { type: mongoose.Schema.Types.ObjectId, ref: "SocialMediaAsset", required: true, immutable: true },
+  coverAssetId: { type: mongoose.Schema.Types.ObjectId, ref: "SocialMediaAsset", default: null },
   caption: { type: String, trim: true, maxlength: 1800, default: "" },
+  trimStart: { type: Number, min: 0, default: 0 },
+  trimEnd: { type: Number, min: 0, default: null },
   visibility: { type: String, enum: ["public", "followers"], default: "followers", required: true },
-  status: { type: String, enum: ["published", "removed"], default: "published", required: true },
+  status: { type: String, enum: ["draft", "processing", "published", "removed"], default: "published", required: true },
 }, { timestamps: true, versionKey: false });
 videoSchema.index({ status: 1, visibility: 1, createdAt: -1 });
 videoSchema.index({ authorId: 1, createdAt: -1 });

@@ -29,6 +29,14 @@ const socialWriteLimiter = rateLimit({
     error: { code: "SOCIAL_RATE_LIMITED", message: "Please slow down and try again shortly." },
   },
 });
+const socialReportLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => String(req.auth.userId),
+  message: { success: false, error: { code: "REPORT_RATE_LIMITED", message: "You have submitted several reports recently. Please try again later." } },
+});
 const socialSearchLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 30,
@@ -56,7 +64,7 @@ router.get("/blocks", listBlockedMembers);
 router.post("/mutes", socialWriteLimiter, requireTrustedOrigin, validateRequest(followSchema), muteMember);
 router.delete("/mutes/:userId", socialWriteLimiter, requireTrustedOrigin, unmuteMember);
 router.get("/mutes", listMutedMembers);
-router.post("/reports", socialWriteLimiter, requireTrustedOrigin, validateRequest(socialTargetReportSchema), reportSocialTarget);
+router.post("/reports", socialReportLimiter, requireTrustedOrigin, validateRequest(socialTargetReportSchema), reportSocialTarget);
 router.delete("/posts/:postId", socialWriteLimiter, requireTrustedOrigin, deleteOwnPost);
 router.delete("/comments/:commentId", socialWriteLimiter, requireTrustedOrigin, deleteOwnComment);
 

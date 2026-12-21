@@ -1,7 +1,7 @@
 import {
   createMediaUploadSignature, completeMediaUpload, updateCreatorProfile, getMyCreatorProfile,
   getCreatorProfile, discoverCreators, createShortVideo, getShortVideoFeed,
-  reactToShortVideo, commentOnShortVideo, getShortVideoComments, deleteShortVideo,
+  reactToShortVideo, commentOnShortVideo, getShortVideoComments, deleteShortVideo, updateShortVideo,
 } from "../modules/social/social-media.service.js";
 
 export async function createUploadSignature(req, res) {
@@ -33,7 +33,7 @@ export async function publishShortVideo(req, res) {
   res.status(201).json({ success: true, message: "Short video published.", data: { video }, requestId: req.requestId });
 }
 export async function loadShortVideoFeed(req, res) {
-  const feed = await getShortVideoFeed(req.auth.userId, req.query.cursor);
+  const feed = await getShortVideoFeed(req.auth.userId, req.query.cursor, req.query.scope === "mine" ? "mine" : req.query.scope === "following" ? "following" : "discovery");
   res.status(200).json({ success: true, data: feed, requestId: req.requestId });
 }
 export async function reactShortVideo(req, res) {
@@ -52,4 +52,9 @@ export async function removeShortVideo(req, res) {
 export async function loadShortVideoComments(req, res) {
   const comments = await getShortVideoComments(req.auth.userId, req.params.videoId);
   res.status(200).json({ success: true, data: { comments }, requestId: req.requestId });
+}
+
+export async function editShortVideo(req, res) {
+  const video = await updateShortVideo(req.auth.userId, req.params.videoId, req.validatedBody);
+  res.status(200).json({ success: true, message: "Video updated.", data: { video }, requestId: req.requestId });
 }

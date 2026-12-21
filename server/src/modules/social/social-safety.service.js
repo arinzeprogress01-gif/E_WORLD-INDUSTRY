@@ -4,7 +4,7 @@ import User from "../identity/users/user.model.js";
 import Profile from "../identity/profiles/profile.model.js";
 import { SocialPost, SocialComment, SocialFollow, SocialReaction } from "./social.models.js";
 import { SocialBlock, SocialMute, SocialFollowRequest, SocialReport } from "./social-safety.models.js";
-import { SocialVideo } from "./social-media.models.js";
+import { SocialVideo, SocialVideoComment, SocialMediaAsset } from "./social-media.models.js";
 
 const validId = (id) => mongoose.isValidObjectId(id);
 const asId = (id) => new mongoose.Types.ObjectId(id);
@@ -103,21 +103,49 @@ export async function respondToFollowRequest(userId, requestId, decision) {
 export async function reportSocialTarget(reporterId, data) {
   await assertSocialAccess(reporterId);
   assertId(data.targetId, "The reported content could not be found.");
-  let exists = false;
+
+  let reportedUserId = null;
+  let target = null;
   if (data.targetType === "member") {
-    if (String(reporterId) === String(data.targetId)) throw new AppError("You cannot report your own account.", 400, "SELF_REPORT_NOT_ALLOWED");
-    exists = Boolean(await User.exists({ _id: data.targetId, status: "active" }));
+    target = await User.findOne({ _id: data.targetId, status: "active" }).select("_id").lean();
+    reportedUserId = target?._id || null;
   } else if (data.targetType === "post") {
-    exists = Boolean(await SocialPost.exists({ _id: data.targetId }));
+    target = await SocialPost.findById(data.targetId).select("authorId").lean();
+    reportedUserId = target?.authorId || null;
   } else if (data.targetType === "comment") {
-    exists = Boolean(await SocialComment.exists({ _id: data.targetId }));
+    target = await SocialComment.findById(data.targetId).select("authorId").lean();
+    if (!target) target = await SocialVideoComment.findById(data.targetId).select("authorId").lean();
+    reportedUserId = target?.authorId || null;
   } else {
-    exists = Boolean(await SocialVideo.exists({ _id: data.targetId, status: "published" }));
+    target = await SocialVideo.findOne({ _id: data.targetId, status: "published" }).select("authorId").lean();
+    reportedUserId = target?.authorId || null;
   }
-  if (!exists) throw new AppError("The reported content could not be found.", 404, "REPORT_TARGET_NOT_FOUND");
+  if (!target || !reportedUserId) throw new AppError("The reported content could not be found.", 404, "REPORT_TARGET_NOT_FOUND");
+  if (String(reportedUserId) === String(reporterId)) throw new AppError("You cannot report your own content or account.", 400, "SELF_REPORT_NOT_ALLOWED");
+
+  const evidenceIds = [...new Set(data.evidence || [])];
+  if (evidenceIds.length) {
+    const validEvidence = await SocialMediaAsset.countDocuments({
+      _id: { $in: evidenceIds }, ownerId: reporterId, status: "ready", resourceType: "image",
+    });
+    if (validEvidence !== evidenceIds.length) throw new AppError("One or more evidence files are unavailable.", 400, "REPORT_EVIDENCE_INVALID");
+  }
+
+  const urgentCategories = new Set(["threats", "sexual_exploitation", "underage_safety"]);
+  const highCategories = new Set(["harassment", "fraud", "hate_abuse", "violence"]);
+  const priority = urgentCategories.has(data.category) ? "urgent" : highCategories.has(data.category) ? "high" : data.category === "spam" ? "low" : "normal";
+  const description = data.description || "";
+  const legacyReason = ({ fraud: "scam", hate_abuse: "hate", threats: "violence", sexual_exploitation: "sexual_content" })[data.category] || data.category;
   try {
-    const report = await SocialReport.create({ reporterId, targetType: data.targetType, targetId: data.targetId, reason: data.reason, details: data.details || "" });
-    return { id: report._id.toString(), status: report.status, message: "Your report has been submitted for review." };
+    const report = await SocialReport.create({
+      reporterId, reportedUserId, targetType: data.targetType, targetId: data.targetId,
+      category: data.category, reason: legacyReason, description, details: description,
+      evidence: evidenceIds,
+      evidenceRetentionUntil: evidenceIds.length ? new Date(Date.now() + 180 * 24 * 60 * 60 * 1000) : null,
+      status: "pending", priority,
+      auditHistory: [{ actorId: reporterId, action: "report_submitted", toStatus: "pending", note: "Member submitted a report." }],
+    });
+    return { id: report._id.toString(), status: report.status, priority: report.priority, message: "Your report has been submitted privately for review." };
   } catch (error) {
     if (error?.code === 11000) throw new AppError("You have already reported this item.", 409, "DUPLICATE_REPORT");
     throw error;
