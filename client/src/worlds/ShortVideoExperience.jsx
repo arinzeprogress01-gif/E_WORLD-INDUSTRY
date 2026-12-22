@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/useAuth.js";
 import { commentOnShortVideo, deleteShortVideo, getShortVideoComments, getShortVideoFeed, publishShortVideo, reactToShortVideo, uploadSocialMedia } from "../api/social-media.api.js";
 import { reportSocialTarget } from "../api/social.api.js";
@@ -27,13 +27,26 @@ export default function ShortVideoExperience({ onOpenMember, showPublisher = tru
   const videoNodes = useRef(new Map());
   const currentUserId = user?.id || user?._id;
 
-  const load = useCallback(async () => {
-    setLoading(true); setError("");
-    try { const feed = await getShortVideoFeed(null, scope); setVideos(feed.videos); setCursor(feed.nextCursor); }
-    catch (err) { setError(err.message || "Short videos could not load."); }
-    finally { setLoading(false); }
+  useEffect(() => {
+    let active = true;
+
+    async function loadFeed() {
+      try {
+        const feed = await getShortVideoFeed(null, scope);
+        if (!active) return;
+        setVideos(feed.videos || []);
+        setCursor(feed.nextCursor || null);
+        setError("");
+      } catch (err) {
+        if (active) setError(err.message || "Short videos could not load.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadFeed();
+    return () => { active = false; };
   }, [scope]);
-  useEffect(() => { load(); }, [load]);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;

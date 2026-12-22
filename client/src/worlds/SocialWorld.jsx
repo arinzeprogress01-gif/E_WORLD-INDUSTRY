@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../context/useAuth.js";
 import {
   createSocialComment, createSocialPost, followSocialMember, getMySocialProfile,
@@ -75,45 +75,72 @@ export default function SocialWorld({ onBack, onNavigate }) {
     catch { return "violet"; }
   });
 
-  const loadInitial = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const [ownProfile, ownCreator] = await Promise.all([getMySocialProfile(), getMyCreatorProfile()]);
-      setProfile(ownProfile);
-      setCreatorProfile(ownCreator);
-      setBioDraft(ownProfile.bio || "");
-      setProfileVisibility(ownProfile.visibility || "public");
-      if (ownProfile.ageGroup === "Under 13") {
-        setError("E-Socials is not available for this age group.");
-        setPosts([]);
-        return;
+  useEffect(() => {
+    let active = true;
+
+    async function loadInitialData() {
+      try {
+        const [ownProfile, ownCreator] = await Promise.all([
+          getMySocialProfile(),
+          getMyCreatorProfile(),
+        ]);
+        if (!active) return;
+
+        setProfile(ownProfile);
+        setCreatorProfile(ownCreator);
+        setBioDraft(ownProfile.bio || "");
+        setProfileVisibility(ownProfile.visibility || "public");
+
+        if (ownProfile.ageGroup === "Under 13") {
+          setError("E-Socials is not available for this age group.");
+          setPosts([]);
+          setLoading(false);
+          return;
+        }
+
+        const [requests, blocked, muted] = await Promise.all([
+          getSocialFollowRequests(),
+          getBlockedSocialMembers(),
+          getMutedSocialMembers(),
+        ]);
+        if (!active) return;
+        setFollowRequests(requests);
+        setBlockedMembers(blocked);
+        setMutedMembers(muted);
+      } catch (err) {
+        if (!active) return;
+        setError(err.message || "E-Socials could not load. Please try again.");
+        setLoading(false);
       }
-      const [feed, requests, blocked, muted] = await Promise.all([
-        getSocialFeed(), getSocialFollowRequests(), getBlockedSocialMembers(), getMutedSocialMembers(),
-      ]);
-      setPosts(feed.posts);
-      setCursor(feed.nextCursor);
-      setFollowRequests(requests);
-      setBlockedMembers(blocked);
-      setMutedMembers(muted);
-    } catch (err) {
-      setError(err.message || "E-Socials could not load. Please try again.");
-    } finally {
-      setLoading(false);
     }
+
+    void loadInitialData();
+    return () => { active = false; };
   }, []);
 
-  useEffect(() => { loadInitial(); }, [loadInitial]);
-
   useEffect(() => {
-    if (tab !== "feed") return;
+    if (tab !== "feed" || !profile) return undefined;
+    if (profile.ageGroup === "Under 13") return undefined;
+
     let active = true;
-    getSocialFeed(null, feedCategory === "following" ? "following" : "all")
-      .then((feed) => { if (active) { setPosts(feed.posts || []); setCursor(feed.nextCursor || null); } })
-      .catch((err) => { if (active) setError(err.message || "News feed could not load."); });
+
+    async function loadFeed() {
+      try {
+        const feed = await getSocialFeed(null, feedCategory === "following" ? "following" : "all");
+        if (!active) return;
+        setPosts(feed.posts || []);
+        setCursor(feed.nextCursor || null);
+        setError("");
+      } catch (err) {
+        if (active) setError(err.message || "News feed could not load.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadFeed();
     return () => { active = false; };
-  }, [tab, feedCategory]);
+  }, [tab, feedCategory, profile]);
 
   async function publish(event) {
     event.preventDefault();

@@ -280,12 +280,14 @@ export default function CosmicReturnExperience({ user }) {
 
         let finished = false;
         let experienceTimer;
+        let initialVisibilityTimer;
 
         const finish = () => {
             if (finished) return;
 
             finished = true;
             window.clearTimeout(experienceTimer);
+            window.clearTimeout(initialVisibilityTimer);
             setVisible(false);
         };
 
@@ -316,8 +318,11 @@ export default function CosmicReturnExperience({ user }) {
             setStorage(handledKey, "1", sessionStorage);
 
             if (previous && elapsed >= RETURN_THRESHOLD) {
-                setVisible(true);
-                experienceTimer = window.setTimeout(finish, EXPERIENCE_DURATION);
+                initialVisibilityTimer = window.setTimeout(() => {
+                    if (finished) return;
+                    setVisible(true);
+                    experienceTimer = window.setTimeout(finish, EXPERIENCE_DURATION);
+                }, 0);
             }
         }
 
@@ -351,6 +356,7 @@ export default function CosmicReturnExperience({ user }) {
 
         return () => {
             window.clearTimeout(experienceTimer);
+            window.clearTimeout(initialVisibilityTimer);
             document.removeEventListener("visibilitychange", onVisibilityChange);
             window.removeEventListener("focus", onActivity);
             window.removeEventListener("pointerdown", onActivity);

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { discoverSocialCreators, getMyCreatorProfile, getSocialCreator, updateMyCreatorProfile, uploadSocialMedia, getShortVideoFeed, publishShortVideo, deleteShortVideo, updateShortVideo } from "../api/social-media.api.js";
 import { followSocialMember, unfollowSocialMember } from "../api/social.api.js";
 
@@ -25,18 +25,29 @@ export default function SocialCreatorStudio() {
   const [coverPreview, setCoverPreview] = useState("");
   const [editingVideo, setEditingVideo] = useState(null);
 
-  const load = useCallback(async () => {
-    try {
-      const [mine, list] = await Promise.all([getMyCreatorProfile(), discoverSocialCreators()]);
-      setProfile(mine);
-      setForm({ headline: mine.headline || "", category: mine.category || "", website: mine.website || "", location: mine.location || "", creatorEnabled: mine.creatorEnabled });
-      setCreators(list);
-      const feed = await getShortVideoFeed(null, "mine");
-      setLibrary(feed.videos || []);
-      setLibraryCursor(feed.nextCursor || null);
-    } catch (err) { setError(err.message || "Creator space could not load."); }
+  useEffect(() => {
+    let active = true;
+
+    async function loadCreatorSpace() {
+      try {
+        const [mine, list] = await Promise.all([getMyCreatorProfile(), discoverSocialCreators()]);
+        if (!active) return;
+        setProfile(mine);
+        setForm({ headline: mine.headline || "", category: mine.category || "", website: mine.website || "", location: mine.location || "", creatorEnabled: mine.creatorEnabled });
+        setCreators(list);
+
+        const feed = await getShortVideoFeed(null, "mine");
+        if (!active) return;
+        setLibrary(feed.videos || []);
+        setLibraryCursor(feed.nextCursor || null);
+      } catch (err) {
+        if (active) setError(err.message || "Creator space could not load.");
+      }
+    }
+
+    void loadCreatorSpace();
+    return () => { active = false; };
   }, []);
-  useEffect(() => { load(); }, [load]);
 
   async function save(event) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");

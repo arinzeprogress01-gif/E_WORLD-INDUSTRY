@@ -94,21 +94,20 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
   const hostRef = useRef(null);
   const canvasRef = useRef(null);
   const sceneState = useRef(null);
-  const [selectedId, setSelectedId] = useState(initialWorldId);
-  const [mode, setMode] = useState("loading");
+  const [localSelectedId, setLocalSelectedId] = useState(initialWorldId);
+  const selectedId = activeWorldId || localSelectedId;
+  const [mode, setMode] = useState(() => getDeviceProfile().allow3D ? "loading" : "fallback");
   const [zoom, setZoom] = useState(() => personalization.density === "minimal" ? 10.8 : personalization.density === "rich" ? 8.8 : 9.5);
   const [showWorldList, setShowWorldList] = useState(false);
   const [showPersonalization, setShowPersonalization] = useState(false);
   const selected = useMemo(() => WORLD_REGISTRY.find((world) => world.id === selectedId) || WORLD_REGISTRY[0], [selectedId]);
-
-  useEffect(() => setSelectedId(initialWorldId), [initialWorldId]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const host = hostRef.current;
     if (!canvas || !host) return undefined;
     const device = getDeviceProfile();
-    if (!device.allow3D) { setMode("fallback"); return undefined; }
+    if (!device.allow3D) return undefined;
 
     let disposed = false;
     let visible = true;
@@ -133,7 +132,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
     let currentZoom = zoom;
 
     const choose = (id) => {
-      setSelectedId(id);
+      setLocalSelectedId(id);
       onSelectWorld(id);
       const node = nodes.find((entry) => entry.world.id === id);
       if (node && selectionHalo) selectionHalo.position.copy(node.mesh.position);
@@ -402,7 +401,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
       </section>
 
       <div className="universe-directory-toggle"><button type="button" onClick={() => setShowWorldList((value) => !value)} aria-expanded={showWorldList}>{showWorldList ? "HIDE WORLD DIRECTORY" : "EXPLORE YOUR WORLD PATHWAYS"} <span>{showWorldList ? "−" : "+"}</span></button><span>PERSONALIZED PRIORITY · ALL 12 WORLDS REMAIN OPEN</span></div>
-      {showWorldList && <nav className="world-universe-world-list" aria-label="World directory">{personalizedWorlds.map((world, index) => <button type="button" key={world.id} className={selectedId === world.id ? "is-selected" : ""} onClick={() => { setSelectedId(world.id); onSelectWorld(world.id); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{world.icon}</b><strong>{world.title}</strong><i>{selectedId === world.id ? "SELECTED" : "SELECT"}</i></button>)}</nav>}
+      {showWorldList && <nav className="world-universe-world-list" aria-label="World directory">{personalizedWorlds.map((world, index) => <button type="button" key={world.id} className={selectedId === world.id ? "is-selected" : ""} onClick={() => { setLocalSelectedId(world.id); onSelectWorld(world.id); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{world.icon}</b><strong>{world.title}</strong><i>{selectedId === world.id ? "SELECTED" : "SELECT"}</i></button>)}</nav>}
       {showPersonalization && <PersonalizationControlPanel profile={profile} onSave={onUpdateProfile || (async () => { throw new Error("Profile editing is unavailable."); })} onClose={() => setShowPersonalization(false)} />}
     </main>
   );

@@ -3,7 +3,9 @@ import "./dashboard-tools.css";
 
 export default function InstallAppButton() {
     const [installPrompt, setInstallPrompt] = useState(null);
-    const [installed, setInstalled] = useState(false);
+    const [installed, setInstalled] = useState(() => (
+        window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true
+    ));
 
     useEffect(() => {
         const onBeforeInstall = (event) => {
@@ -15,10 +17,6 @@ export default function InstallAppButton() {
             setInstalled(true);
             setInstallPrompt(null);
         };
-
-        if (window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone) {
-            setInstalled(true);
-        }
 
         window.addEventListener("beforeinstallprompt", onBeforeInstall);
         window.addEventListener("appinstalled", onInstalled);
