@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { WORLD_REGISTRY, getConnectedWorlds } from "./world-registry.js";
 import "./world-experience.css";
+import "../human-interface.css";
 
 const WORLD_CONTENT = {
   discover: { eyebrow: "THE WORLD AT A GLANCE", modules: ["Trending across E-WORLD", "People and creators to discover", "Experiences selected around your interests"] },

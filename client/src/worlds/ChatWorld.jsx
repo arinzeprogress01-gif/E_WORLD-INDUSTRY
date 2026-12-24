@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import "./chat-world.css";
+import "../human-interface.css";
 
 const INITIAL_THREADS = [
   { id: "orbit", name: "E-WORLD Community", handle: "community", avatar: "E", online: false, unread: 2, preview: "Welcome to the connected world.", time: "Now", group: true,

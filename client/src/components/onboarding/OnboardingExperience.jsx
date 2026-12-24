@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/useAuth.js";
 import OnboardingVisual from "./OnboardingVisual.jsx";
 import "./onboarding-experience.css";
+import "../../human-interface.css";
 
 const STEP_KEYS = ["foundation", "curiosity", "direction", "experience"];
 

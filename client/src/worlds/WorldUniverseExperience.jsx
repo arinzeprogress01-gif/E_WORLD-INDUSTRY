@@ -4,6 +4,7 @@ import { buildMemberIntelligence } from "../dashboard/profile-intelligence.js";
 import PersonalizationControlPanel from "../dashboard/PersonalizationControlPanel.jsx";
 import { getDeviceProfile } from "../performance/device-profile.js";
 import "./world-universe-experience.css";
+import "../human-interface.css";
 
 const PALETTE = ["#83dce8", "#b9a2ff", "#f0a8cf", "#8ce5c9", "#e9c78b", "#86b9f5", "#d8a7ff", "#8ed8b5", "#f0b18b", "#a6c8f4", "#e8d58d", "#9cb5e9"];
 
@@ -128,6 +129,11 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
     let dragged = false;
     let downX = 0;
     let downY = 0;
+    let isRotating = false;
+    let previousX = 0;
+    let previousY = 0;
+    let rotationVelocity = 0;
+    let rotationXVelocity = 0;
     let targetZoom = zoom;
     let currentZoom = zoom;
 
@@ -147,21 +153,41 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
 
     const onPointerDown = (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      downX = event.clientX;
-      downY = event.clientY;
+      downX = previousX = event.clientX;
+      downY = previousY = event.clientY;
       dragged = false;
+      isRotating = true;
+      rotationVelocity = 0;
+      rotationXVelocity = 0;
+      canvas.classList.add("is-rotating");
+      canvas.setPointerCapture?.(event.pointerId);
     };
 
     const onPointerMove = (event) => {
-      if (Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY) > 8) dragged = true;
+      if (isRotating) {
+        const deltaX = event.clientX - previousX;
+        const deltaY = event.clientY - previousY;
+        if (Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY) > 5) dragged = true;
+        if (dragged && universe) {
+          universe.rotation.y += deltaX * 0.006;
+          universe.rotation.x = Math.max(-0.55, Math.min(0.55, universe.rotation.x + deltaY * 0.003));
+          rotationVelocity = deltaX * 0.0009;
+          rotationXVelocity = deltaY * 0.00045;
+        }
+        previousX = event.clientX;
+        previousY = event.clientY;
+      }
       if (raycaster && pointer && camera) {
         pointFromEvent(event);
         const hits = raycaster.intersectObjects(nodes.flatMap((entry) => [entry.mesh, entry.label]), false);
-        canvas.style.cursor = hits.length ? "pointer" : "default";
+        canvas.style.cursor = isRotating ? "grabbing" : hits.length ? "pointer" : "grab";
       }
     };
 
     const onPointerUp = (event) => {
+      isRotating = false;
+      canvas.classList.remove("is-rotating");
+      if (canvas.hasPointerCapture?.(event.pointerId)) canvas.releasePointerCapture?.(event.pointerId);
       if (dragged || !raycaster || !pointer || !camera) return;
       pointFromEvent(event);
       const hit = raycaster.intersectObjects(nodes.flatMap((entry) => [entry.mesh, entry.label]), false)[0];
@@ -171,12 +197,20 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
       }
     };
 
+    const onWheel = (event) => {
+      event.preventDefault();
+      const nextZoom = Math.max(5.5, Math.min(16, targetZoom + Math.sign(event.deltaY) * 0.55));
+      targetZoom = nextZoom;
+      setZoom(nextZoom);
+    };
+
     const onVisibility = () => { visible = !document.hidden; };
     const cleanupListeners = () => {
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
+      canvas.removeEventListener("wheel", onWheel);
       document.removeEventListener("visibilitychange", onVisibility);
     };
 
@@ -286,6 +320,8 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
         canvas.addEventListener("pointermove", onPointerMove);
         canvas.addEventListener("pointerup", onPointerUp);
         canvas.addEventListener("pointercancel", onPointerUp);
+        canvas.addEventListener("wheel", onWheel, { passive: false });
+        canvas.style.cursor = "grab";
         setMode("webgl");
 
         const animate = () => {
@@ -296,7 +332,10 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
           camera.position.z = currentZoom;
           if (!device.reducedMotion) {
             const motionScale = personalization.motion === "gentle" ? 0.35 : personalization.motion === "measured" ? 0.55 : personalization.motion === "flowing" ? 1.35 : 1;
-            universe.rotation.y += 0.00055 * motionScale;
+            universe.rotation.y += 0.00055 * motionScale + (isRotating ? 0 : rotationVelocity);
+            universe.rotation.x = Math.max(-0.55, Math.min(0.55, universe.rotation.x + (isRotating ? 0 : rotationXVelocity)));
+            rotationVelocity *= isRotating ? 1 : 0.94;
+            rotationXVelocity *= isRotating ? 1 : 0.94;
             core.rotation.y += 0.0012 * motionScale;
             selectionHalo.rotation.z += 0.002 * motionScale;
           }
@@ -337,14 +376,14 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
     <main className="world-universe" data-archetype={personalization.archetype} data-experience={personalization.experienceId} data-layout={personalization.layout} data-density={personalization.density} aria-label="E-WORLD personalized cosmic universe">
       <div className="universe-topline">
         <a className="universe-wordmark" href="#world-home" onClick={(event) => { event.preventDefault(); onEnterWorld(null); }} aria-label="Return to E-WORLD universe"><span>E</span> E-WORLD</a>
-        <div className="universe-topline-meta"><i /> YOUR PERSONAL DIGITAL UNIVERSE <b>12 WORLDS</b></div>
-        <span className="universe-instruction">AUTO-ROTATING UNIVERSE · SELECT A WORLD</span>
+        <div className="universe-topline-meta"><i /> Your universe <b>12 WORLDS</b></div>
+        <span className="universe-instruction">Drag to rotate · Scroll to zoom</span>
       </div>
 
       <section className="universe-personal-world" aria-label="Your personal E-WORLD configuration">
         <div className="personal-world-copy">
-          <span className="personal-world-eyebrow">YOUR WORLD · GENERATED FROM YOUR CHOICES</span>
-          <h1>{personalization.firstName}, this is <em>your universe.</em></h1>
+          <span className="personal-world-eyebrow">YOUR UNIVERSE</span>
+          <h1>Your <em>universe.</em></h1>
           <p>{personalization.experienceDescription}</p>
           <small className="personal-world-generated-note">COMPOSED FROM YOUR ARCHETYPE · EXPERIENCE STYLE · {personalization.interests.length} INTERESTS · {personalization.goals.length} GOALS</small>
           <div className="personal-world-signals">
@@ -355,32 +394,32 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
           </div>
         </div>
         <div className="personal-world-orbit-card">
-          <span>YOUR STRONGEST PATHWAYS</span>
+          <span>PRIORITY WORLDS</span>
           <div>{personalization.topWorlds.slice(0, 3).map((id, index) => <b key={id}><i>{String(index + 1).padStart(2, "0")}</i>{WORLD_REGISTRY.find((world) => world.id === id)?.title}</b>)}</div>
-          <button type="button" className="personal-world-tune" onClick={() => setShowPersonalization(true)}>TUNE MY WORLD ↗</button>
+          <button type="button" className="personal-world-tune" onClick={() => setShowPersonalization(true)}>Personalize</button>
         </div>
       </section>
 
       <section className={`world-universe-stage ${mode === "fallback" ? "is-fallback" : ""}`} ref={hostRef} aria-label={`Interactive ${personalization.archetypeLabel} ${personalization.experienceStyle} 3D universe`}>
-        {mode === "loading" && <div className="world-universe-loading"><span className="universe-loader-orb" /> FORMING YOUR UNIVERSE</div>}
-        <canvas ref={canvasRef} className="world-universe-canvas" aria-label="Three-dimensional cosmic tree rotating automatically. Tap a labeled world node to inspect it; use the world directory for keyboard navigation." />
+        {mode === "loading" && <div className="world-universe-loading"><span className="universe-loader-orb" /> Loading universe…</div>}
+        <canvas ref={canvasRef} className="world-universe-canvas" aria-label="Interactive three-dimensional universe. Drag to rotate, scroll to zoom, and select a world to inspect it." />
         {mode === "fallback" && <div className="world-universe-fallback"><div className="world-universe-fallback-core">E</div><p>3D navigation is unavailable on this device. Use the world directory to enter a destination.</p></div>}
-        <div className="universe-center-caption"><span>ONE IDENTITY</span><i /> <span>CONNECTED EXPERIENCES</span><i /> <span>ONE UNIVERSE</span></div>
+        <div className="universe-center-caption"><span>E-WORLD</span><i /> <span>12 WORLDS</span><i /> <span></span></div>
         <div className="universe-zoom"><span>ZOOM</span><input aria-label="Zoom cosmic tree" type="range" min="5.5" max="16" step="0.1" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} /><span>{zoom.toFixed(1)}×</span></div>
       </section>
 
       <section className="universe-selected" aria-live="polite">
         <div className="universe-selected-mark"><span>{selected.icon}</span></div>
-        <div className="universe-selected-copy"><span>{selected.category} <i /> {selected.status === "foundation" ? "WORLD FOUNDATION" : "INTEGRATION READY"}</span><h1>{selected.title}</h1><p>{selected.description}</p><small>CONNECTED WORLDS: {selected.connections.map((id) => WORLD_REGISTRY.find((world) => world.id === id)?.title).filter(Boolean).join(" · ")}</small></div>
-        <button className="universe-enter-button" type="button" onClick={enterSelected}>ENTER WORLD <b>↗</b></button>
+        <div className="universe-selected-copy"><span>{selected.category} <i /> {selected.status === "foundation" ? "FOUNDATION" : "AVAILABLE"}</span><h1>{selected.title}</h1><p>{selected.description}</p><small>CONNECTED WORLDS: {selected.connections.map((id) => WORLD_REGISTRY.find((world) => world.id === id)?.title).filter(Boolean).join(" · ")}</small></div>
+        <button className="universe-enter-button" type="button" onClick={enterSelected}>Open world <b>↗</b></button>
       </section>
 
       <section className="personal-world-portals" aria-label="Your recommended world pathways">
-        <div className="personal-world-portals-heading"><div><span>PATHWAYS GENERATED FOR YOU</span><h2>Your first destinations.</h2><p>These worlds are placed closest to your interests, goals and chosen identity.</p></div><b>01 — 04 <i> / 12</i></b></div>
-        <div className="personal-world-portals-grid">{personalization.worlds.slice(0, 4).map((world, index) => <button type="button" key={world.id} className={`personal-world-portal portal-${index + 1}`} style={{ "--portal-accent": personalization.palette[index % personalization.palette.length] }} onClick={() => onEnterWorld(world.id)}><span className="personal-world-portal-top"><i>PATHWAY {String(index + 1).padStart(2, "0")}</i><b>{world.category}</b></span><span className="personal-world-portal-visual"><i /><i /><strong>{world.icon}</strong></span><span className="personal-world-portal-copy"><strong>{world.title}</strong><small>{world.subtitle}</small></span><span className="personal-world-portal-enter">ENTER WORLD <b>↗</b></span></button>)}</div>
+        <div className="personal-world-portals-heading"><div><span>YOUR WORLDS</span><h2>Recommended</h2><p></p></div><b>01 — 04 <i> / 12</i></b></div>
+        <div className="personal-world-portals-grid">{personalization.worlds.slice(0, 4).map((world, index) => <button type="button" key={world.id} className={`personal-world-portal portal-${index + 1}`} style={{ "--portal-accent": personalization.palette[index % personalization.palette.length] }} onClick={() => onEnterWorld(world.id)}><span className="personal-world-portal-top"><i>PATHWAY {String(index + 1).padStart(2, "0")}</i><b>{world.category}</b></span><span className="personal-world-portal-visual"><i /><i /><strong>{world.icon}</strong></span><span className="personal-world-portal-copy"><strong>{world.title}</strong><small>{world.subtitle}</small></span><span className="personal-world-portal-enter">Open world <b>↗</b></span></button>)}</div>
       </section>
 
-      <div className="universe-directory-toggle"><button type="button" onClick={() => setShowWorldList((value) => !value)} aria-expanded={showWorldList}>{showWorldList ? "HIDE WORLD DIRECTORY" : "EXPLORE YOUR WORLD PATHWAYS"} <span>{showWorldList ? "−" : "+"}</span></button><span>PERSONALIZED PRIORITY · ALL 12 WORLDS REMAIN OPEN</span></div>
+      <div className="universe-directory-toggle"><button type="button" onClick={() => setShowWorldList((value) => !value)} aria-expanded={showWorldList}>{showWorldList ? "Hide worlds" : "All worlds"} <span>{showWorldList ? "−" : "+"}</span></button><span>12 worlds</span></div>
       {showWorldList && <nav className="world-universe-world-list" aria-label="World directory">{personalizedWorlds.map((world, index) => <button type="button" key={world.id} className={selectedId === world.id ? "is-selected" : ""} onClick={() => { setLocalSelectedId(world.id); onSelectWorld(world.id); }}><span>{String(index + 1).padStart(2, "0")}</span><b>{world.icon}</b><strong>{world.title}</strong><i>{selectedId === world.id ? "SELECTED" : "SELECT"}</i></button>)}</nav>}
       {showPersonalization && <PersonalizationControlPanel profile={profile} onSave={onUpdateProfile || (async () => { throw new Error("Profile editing is unavailable."); })} onClose={() => setShowPersonalization(false)} />}
     </main>

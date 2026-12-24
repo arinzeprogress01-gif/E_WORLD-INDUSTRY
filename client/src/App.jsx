@@ -4,11 +4,11 @@ import { useTranslation } from "react-i18next";
 
 import "./App.css";
 import "./immersive-world.css";
+import "./human-interface.css";
 
 import WorldPortals from "./components/WorldPortals.jsx";
 import WorldPlayers from "./components/WorldPlayers.jsx";
 import WorldNavigation from "./components/WorldNavigation.jsx";
-import CosmicThemePicker from "./components/CosmicThemePicker.jsx";
 import WorldIcon from "./components/WorldIcon.jsx";
 
 import AuthEntryActions from "./components/auth/AuthEntryActions.jsx";
@@ -506,8 +506,6 @@ const isAuthLink = [
       </nav>
 
       <div className="top-actions">
-        <CosmicThemePicker />
-
         <button
           className="icon-button notification-button"
           aria-label={t("home.ideasForYou")}

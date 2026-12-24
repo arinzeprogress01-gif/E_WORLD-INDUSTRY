@@ -17,6 +17,7 @@ import SocialReportDialog from "./SocialReportDialog.jsx";
 import "./social-world.css";
 import "./social-media-world.css";
 import "./social-world-premium.css";
+import "../human-interface.css";
 
 const NAV_ITEMS = [
   { id: "feed", label: "Home feed", icon: "⌂" },

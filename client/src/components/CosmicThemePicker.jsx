@@ -1,108 +1,47 @@
-
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import WorldIcon from "./WorldIcon.jsx";
 import "./CosmicThemePicker.css";
-
-const IMAGE_ROOT = "/images/cosmic";
+import "../human-interface.css";
 
 const THEMES = [
-  {
-    id: "yash",
-    name: "Deep Cosmos",
-    image: `${IMAGE_ROOT}/optimized/pexels-yashbhardwaj18-39686789.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-yashbhardwaj18-39686789.jpg`,
-  },
-  {
-    id: "anjan",
-    name: "Nebula",
-    image: `${IMAGE_ROOT}/optimized/pexels-anjan-karki-2392943-13237926.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-anjan-karki-2392943-13237926.jpg`,
-  },
-  {
-    id: "daniel",
-    name: "Dark Matter",
-    image: `${IMAGE_ROOT}/optimized/pexels-danieljschwarz-39724571.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-danieljschwarz-39724571.jpg`,
-  },
-  {
-    id: "emre",
-    name: "Blue Horizon",
-    image: `${IMAGE_ROOT}/optimized/pexels-emre-bilgic-612391750-30616137.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-emre-bilgic-612391750-30616137.jpg`,
-  },
-  {
-    id: "lidia",
-    name: "Stellar Drift",
-    image: `${IMAGE_ROOT}/optimized/pexels-lidia-miralles-575433847-16958934.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-lidia-miralles-575433847-16958934.jpg`,
-  },
-  {
-    id: "nerd",
-    name: "Event Horizon",
-    image: `${IMAGE_ROOT}/optimized/pexels-nerdnonsense-26607691.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-nerdnonsense-26607691.jpg`,
-  },
-  {
-    id: "tahmetler",
-    name: "Outer Reach",
-    image: `${IMAGE_ROOT}/optimized/pexels-tahmetler-11123025.jpg`,
-    preview: `${IMAGE_ROOT}/thumbnails/pexels-tahmetler-11123025.jpg`,
-  },
+  { id: "blue", name: "Blue", accent: "#83b9e8" },
+  { id: "teal", name: "Teal", accent: "#83c9c3" },
+  { id: "violet", name: "Violet", accent: "#ad9be8" },
+  { id: "red", name: "Red", accent: "#dc9292" },
+  { id: "yellow", name: "Yellow", accent: "#d7bd78" },
+  { id: "green", name: "Green", accent: "#91c69c" },
 ];
 
-const DEFAULT_THEME = "yash";
-const STORAGE_KEY = "eworld-cosmic-theme";
+const STORAGE_KEY = "eworld-interface-theme";
 
 export default function CosmicThemePicker() {
   const { t } = useTranslation();
-
   const [selected, setSelected] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-
-      return THEMES.some((theme) => theme.id === saved)
-        ? saved
-        : DEFAULT_THEME;
+      return THEMES.some((theme) => theme.id === saved) ? saved : "blue";
     } catch {
-      return DEFAULT_THEME;
+      return "blue";
     }
   });
-
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const theme =
-      THEMES.find((item) => item.id === selected) || THEMES[0];
-
-    const world = document.querySelector(".world");
-
-    world?.style.setProperty(
-      "--world-cosmic-image",
-      `url("${theme.image}")`
-    );
-
-    try {
-      localStorage.setItem(STORAGE_KEY, theme.id);
-    } catch {
-      // Keep the selected theme active for this session.
-    }
+    const theme = THEMES.find((item) => item.id === selected) || THEMES[0];
+    const root = document.documentElement;
+    root.style.setProperty("--ew-ui-accent", theme.accent);
+    root.style.setProperty("--wn-accent", theme.accent);
+    root.style.setProperty("--ob-cyan", theme.accent);
+    root.style.setProperty("--ew-cyan", theme.accent);
+    try { localStorage.setItem(STORAGE_KEY, theme.id); } catch { /* session-only */ }
   }, [selected]);
 
   useEffect(() => {
-    if (!open) return;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    if (!open) return undefined;
+    const close = (event) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
   }, [open]);
 
   return (
@@ -112,94 +51,37 @@ export default function CosmicThemePicker() {
         className="cosmic-theme-trigger"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label={t("theme.trigger", "Change cosmic background")}
-        title={t("theme.change", "Change background")}
+        aria-label={t("theme.trigger", "Appearance")}
       >
-        <WorldIcon name="palette" size={17} />
-        <span>{t("theme.change", "Theme")}</span>
+        <WorldIcon name="palette" size={16} />
+        <span>{t("theme.change", "Appearance")}</span>
       </button>
-
       {open && (
-        <>
-          <button
-            type="button"
-            className="cosmic-theme-dismiss"
-            aria-label={t("theme.closeSelector", "Close theme selector")}
-            onClick={() => setOpen(false)}
-          />
-
-          <section
-            className="cosmic-theme-panel"
-            aria-label={t(
-              "theme.chooseBackground",
-              "Theme"
-            )}
-          >
-            <div className="cosmic-theme-heading">
-              <div>
-                <strong>
-                  {t("theme.atmosphere", "Your atmosphere")}
-                </strong>
-
-                <p>
-                  {t(
-                    "theme.description",
-                    "Choose the space that feels right."
-                  )}
-                </p>
-              </div>
-
+        <section className="cosmic-theme-panel" aria-label={t("theme.chooseBackground", "Choose accent colour")}>
+          <div className="cosmic-theme-heading">
+            <strong>{t("theme.atmosphere", "Accent colour")}</strong>
+            <button type="button" onClick={() => setOpen(false)} aria-label={t("common.close", "Close")}>
+              <WorldIcon name="close" size={16} />
+            </button>
+          </div>
+          <div className="eworld-accent-options">
+            {THEMES.map((theme) => (
               <button
                 type="button"
-                onClick={() => setOpen(false)}
-                aria-label={t("theme.closeSelector", "Close")}
+                key={theme.id}
+                className={`eworld-accent-option ${selected === theme.id ? "selected" : ""}`}
+                onClick={() => { setSelected(theme.id); setOpen(false); }}
+                aria-pressed={selected === theme.id}
+                aria-label={theme.name}
+                title={theme.name}
               >
-                <WorldIcon name="close" size={17} />
+                <span style={{ background: theme.accent }} />
+                <small>{theme.name}</small>
+                {selected === theme.id && <WorldIcon name="check" size={13} />}
               </button>
-            </div>
-
-            <div className="cosmic-theme-grid">
-              {THEMES.map((theme) => {
-                const active = selected === theme.id;
-
-                return (
-                  <button
-                    type="button"
-                    key={theme.id}
-                    className={`cosmic-theme-option ${
-                      active ? "selected" : ""
-                    }`}
-                    onClick={() => {
-                      setSelected(theme.id);
-                      setOpen(false);
-                    }}
-                    aria-pressed={active}
-                  >
-                    <img
-                      src={theme.preview}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-
-                    <span>
-                      {t(
-                        `theme.themes.${theme.id}`,
-                        theme.name
-                      )}
-                    </span>
-
-                    {active && (
-                      <span className="cosmic-theme-check">
-                        <WorldIcon name="check" size={13} />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        </>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

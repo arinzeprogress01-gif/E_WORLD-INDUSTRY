@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supportedLanguages } from "../i18n/index.js";
 import "./WorldNavigation.css";
+import "../human-interface.css";
 import DistrictExperiences from "./DistrictExperiences.jsx";
 import WorldIcon from "./WorldIcon.jsx";
 
@@ -64,7 +65,7 @@ export default function WorldNavigation({
   const [historyStack, setHistoryStack] = useState(() => [readRoute()]);
   const [historyIndex, setHistoryIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
 
   const swipeStart = useRef(null);
 
@@ -219,8 +220,7 @@ export default function WorldNavigation({
 
   return (
     <section
-      className={`world-navigation ${sidebarCollapsed ? "sidebar-collapsed" : ""
-        }`}
+      className={`world-navigation ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${mobileMenuOpen ? "menu-open" : ""}`}
       id="world-navigation"
     >
       {/* GLOBAL HEADER */}
@@ -359,6 +359,18 @@ export default function WorldNavigation({
 
         <button
           type="button"
+          className="world-desktop-menu-button"
+          onClick={() => setSidebarCollapsed((previous) => !previous)}
+          aria-expanded={!sidebarCollapsed}
+          aria-controls="world-district-sidebar"
+          aria-label={sidebarCollapsed ? t("navigation.expandSidebar") : t("navigation.collapseSidebar")}
+          title={sidebarCollapsed ? t("navigation.expandSidebar") : t("navigation.collapseSidebar")}
+        >
+          <WorldIcon name="menu" size={19} />
+        </button>
+
+        <button
+          type="button"
           className="world-mobile-menu-button"
           onClick={() => setMobileMenuOpen((previous) => !previous)}
           aria-expanded={mobileMenuOpen}
@@ -386,6 +398,14 @@ export default function WorldNavigation({
           aria-label={t("common.close")}
         />
       )}
+        {!sidebarCollapsed && !mobileMenuOpen && (
+          <button
+            type="button"
+            className="world-sidebar-backdrop"
+            aria-label={t("common.close")}
+            onClick={() => setSidebarCollapsed(true)}
+          />
+        )}
         <aside
           id="world-district-sidebar"
           className="world-district-sidebar"
