@@ -1,7 +1,7 @@
 
 const API_BASE_URL = (
     import.meta.env.VITE_API_BASE_URL ||
-    "https://e-world-industry.onrender.com"
+    "https://eworld-server.onrender.com"
 ).replace(/\/+$/, "");
 
 let accessToken = null;
