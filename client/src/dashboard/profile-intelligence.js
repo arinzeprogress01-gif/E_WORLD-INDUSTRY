@@ -1,6 +1,7 @@
 const WORLD_META = {
   discover: { title: "Discover", subtitle: "New ideas, people and experiences worth exploring.", icon: "✧", color: "violet", category: "EXPLORE" },
   social: { title: "E-Socials", subtitle: "Your relationships, conversations and creator communities.", icon: "✳", color: "pink", category: "CONNECTION" },
+  chats: { title: "E-WORLD Chats", subtitle: "Private conversations, group spaces and meaningful connections.", icon: "✉", color: "cyan", category: "COMMUNICATION" },
   entertainment: { title: "Entertainment", subtitle: "Stories, sound, play and culture from everywhere.", icon: "◉", color: "pink", category: "CULTURE" },
   news: { title: "World News", subtitle: "A wider view of what is changing across the planet.", icon: "◎", color: "amber", category: "LIVE PULSE" },
   sports: { title: "E-Sports", subtitle: "Competition, highlights and the communities around sport.", icon: "⚽", color: "orange", category: "ENERGY" },
@@ -22,18 +23,18 @@ const INTEREST_WORLDS = {
   Fashion: ["marketplace", "entertainment", "discover"], Travel: ["discover", "news", "community"],
 };
 const GOAL_WORLDS = {
-  "Learn new skills": ["learning", "technology", "opportunities"], "Meet people": ["social", "community", "discover"],
+  "Learn new skills": ["learning", "technology", "opportunities"], "Meet people": ["social", "chats", "community", "discover"],
   "Find opportunities": ["opportunities", "marketplace", "learning"], "Build a business": ["marketplace", "finance", "opportunities"],
   "Create things": ["social", "entertainment", "marketplace"], "Stay informed": ["news", "discover", "technology"],
   "Relax and explore": ["entertainment", "discover", "community"],
 };
 const ARCHETYPE_WORLDS = {
-  thinker: ["learning", "technology", "news", "discover", "finance"],
+  thinker: ["learning", "technology", "news", "discover", "chats", "finance"],
   creator: ["entertainment", "social", "marketplace", "discover"],
-  explorer: ["discover", "news", "entertainment", "community"],
-  athlete: ["sports", "community", "social", "news"],
-  dreamer: ["discover", "learning", "entertainment", "community"],
-  robot: ["technology", "safesign", "finance", "learning"],
+  explorer: ["discover", "news", "entertainment", "chats", "community"],
+  athlete: ["sports", "community", "social", "chats", "news"],
+  dreamer: ["discover", "learning", "entertainment", "chats", "community"],
+  robot: ["technology", "safesign", "finance", "learning", "chats"],
 };
 const ARCHETYPE_LABELS = { thinker: "Thinker", creator: "Creator", explorer: "Explorer", athlete: "Athlete", dreamer: "Dreamer", robot: "Robot" };
 const ARCHETYPE_LAYOUTS = { thinker: "observatory", creator: "spiral", explorer: "constellation", athlete: "kinetic", dreamer: "nebula", robot: "grid" };
@@ -43,7 +44,7 @@ const EXPERIENCE_META = {
   "Focused & productive": { id: "productive", label: "Focused & productive", description: "A purposeful environment that brings goals, learning and opportunities into clear view.", layout: "pathway", density: "structured", palette: ["#7ed8c1", "#83bdf4", "#a6a9ff", "#e8c77d"], motion: "measured", boosts: ["opportunities", "learning", "finance", "technology"] },
   "Calm & minimal": { id: "calm", label: "Calm & minimal", description: "A quieter universe with spacious composition, gentle movement and fewer competing signals.", layout: "orbit", density: "minimal", palette: ["#9ac9df", "#aeb9ed", "#9ed9c5", "#d8c7a0"], motion: "gentle", boosts: ["discover", "learning", "news", "community"] },
 };
-const DEFAULT_WORLD_ORDER = ["discover", "social", "learning", "news", "entertainment", "community", "opportunities", "technology", "sports", "marketplace", "finance", "safesign"];
+const DEFAULT_WORLD_ORDER = ["discover", "social", "chats", "learning", "news", "entertainment", "community", "opportunities", "technology", "sports", "marketplace", "finance", "safesign"];
 const asArray = (value) => Array.isArray(value) ? value : value ? [value] : [];
 function addWorldScores(scores, ids, weight) { ids.forEach((id, index) => scores.set(id, (scores.get(id) || 0) + Math.max(1, weight - index))); }
 

@@ -26,7 +26,17 @@ export const WORLD_REGISTRY = [
     category: "Social",
     path: "/world/social",
     status: "foundation",
-    connections: ["community", "entertainment", "sports", "news"],
+    connections: ["chats", "community", "entertainment", "sports", "news"],
+  },
+  {
+    id: "chats",
+    title: "E-WORLD Chats",
+    description: "Private conversations, group spaces and meaningful connections across your world.",
+    icon: "✉",
+    category: "Communication",
+    path: "/world/chats",
+    status: "foundation",
+    connections: ["social", "community", "discover"],
   },
   {
     id: "entertainment",

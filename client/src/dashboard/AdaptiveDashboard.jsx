@@ -8,6 +8,7 @@ import { useWorldNavigation } from "../worlds/use-world-navigation.js";
 const WorldUniverseExperience = lazy(() => import("../worlds/WorldUniverseExperience.jsx"));
 const WorldExperience = lazy(() => import("../worlds/WorldExperience.jsx"));
 const SocialWorld = lazy(() => import("../worlds/SocialWorld.jsx"));
+const ChatWorld = lazy(() => import("../worlds/ChatWorld.jsx"));
 
 function ExperienceLoading({ label = "Opening your world…" }) {
   return <div className="eworld-experience-loading" role="status" aria-live="polite">{label}</div>;
@@ -44,6 +45,15 @@ export default function AdaptiveDashboard() {
           onBack={() => navigate(null)}
           onNavigate={(id) => navigate(id)}
         />
+      </Suspense>
+    );
+  }
+
+  // E-WORLD Chats has its own dedicated conversation workspace.
+  if (activeWorld?.id === "chats") {
+    return (
+      <Suspense fallback={<ExperienceLoading label="Opening E-WORLD Chats…" />}>
+        <ChatWorld onBack={() => navigate(null)} onNavigate={(id) => navigate(id)} />
       </Suspense>
     );
   }

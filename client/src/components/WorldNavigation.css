@@ -1295,3 +1295,9 @@
     height: 34px;
   }
 }
+/* Larger, stable sidebar collapse target for touch screens and zoomed layouts. */
+.world-navigation .world-sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.world-navigation .world-sidebar-toggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-width:42px;min-height:42px;border:1px solid rgba(143,190,224,.34);border-radius:12px;background:rgba(28,53,78,.72);color:#d8efff;touch-action:manipulation;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.world-navigation .world-sidebar-toggle:hover,.world-navigation .world-sidebar-toggle:focus-visible{border-color:#8bdcf1;background:rgba(48,100,130,.55);transform:translateY(-1px)}
+.world-navigation .world-sidebar-toggle svg{width:20px;height:20px;pointer-events:none}
+@media(max-width:760px){.world-navigation .world-sidebar-toggle{flex-basis:44px;width:44px;height:44px;min-width:44px;min-height:44px}}

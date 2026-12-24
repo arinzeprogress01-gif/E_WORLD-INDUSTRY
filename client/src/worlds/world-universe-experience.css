@@ -64,3 +64,27 @@
 @media(max-width:900px){.personal-world-portals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portal-1,.portal-2,.portal-3,.portal-4{--portal-offset:0px;--portal-tilt:0deg}.world-universe-world-list{grid-template-columns:repeat(2,minmax(0,1fr))}.world-universe-world-list button:nth-child(n){transform:none}}
 @media(max-width:520px){.personal-world-portals{margin-top:25px}.personal-world-portals-heading{align-items:flex-start}.personal-world-portals-heading>b{font-size:9px}.personal-world-portals-grid{gap:8px}.personal-world-portal{min-height:230px;padding:12px 11px}.personal-world-portal-visual{width:90px;height:90px}.personal-world-portal-visual strong{width:50px;height:50px}.personal-world-portal-copy>strong{font-size:12px}.personal-world-portal-copy>small{font-size:7px;min-height:38px}.world-universe-world-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.personal-world-portal,.world-universe-world-list button{transition:none;transform:none}}
+
+
+/* Android and high-density display clarity for world labels. */
+.world-universe-canvas{touch-action:pan-y;cursor:default!important;-webkit-tap-highlight-color:transparent}
+.world-universe-canvas:active{cursor:default!important}
+.universe-instruction{white-space:nowrap}
+.world-universe-stage{touch-action:pan-y}
+@media(max-width:700px){
+ .world-universe{padding:12px 10px 18px}
+ .universe-topline{flex-wrap:wrap;gap:8px}
+ .universe-topline-meta{font-size:7px}
+ .universe-instruction{font-size:7px;letter-spacing:.09em}
+ .world-universe-stage{height:clamp(420px,66svh,620px);min-height:420px;max-height:680px}
+ .universe-zoom{right:8px;bottom:12px;padding:8px 10px;border:1px solid rgba(160,205,230,.25);border-radius:12px;background:rgba(4,11,24,.88);backdrop-filter:blur(10px)}
+ .universe-center-caption{bottom:18px;font-size:6px;letter-spacing:.1em}
+ .universe-selected{grid-template-columns:44px minmax(0,1fr)!important;gap:10px!important}
+ .universe-selected-copy h1{font-size:23px!important}
+ .universe-enter-button{grid-column:1/-1;justify-self:stretch}
+}
+
+.world-universe,.world-universe button,.world-universe input{ -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision }
+.universe-zoom input{min-height:30px;cursor:pointer;touch-action:pan-x}
+.universe-zoom input::-webkit-slider-thumb{width:20px;height:20px}
+@media(max-width:700px){.universe-zoom input{min-height:38px;min-width:110px}.universe-zoom input::-webkit-slider-thumb{width:24px;height:24px}}

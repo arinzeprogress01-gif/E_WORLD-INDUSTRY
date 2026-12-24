@@ -59,28 +59,31 @@ function adaptPosition(position, experienceLayout, index) {
 
 function makeLabelTexture(THREE, title, color) {
   const canvas = document.createElement("canvas");
-  canvas.width = 640;
-  canvas.height = 128;
+  canvas.width = 1024;
+  canvas.height = 256;
   const context = canvas.getContext("2d");
   context.clearRect(0, 0, canvas.width, canvas.height);
   const radius = 22;
   context.beginPath();
-  context.roundRect(5, 8, 630, 112, radius);
+  context.roundRect(8, 12, 1008, 232, 30);
   context.fillStyle = "rgba(5, 13, 29, 0.88)";
   context.fill();
   context.strokeStyle = `${color}cc`;
-  context.lineWidth = 3;
+  context.lineWidth = 4;
   context.stroke();
   context.fillStyle = color;
   context.beginPath();
-  context.arc(38, 64, 8, 0, Math.PI * 2);
+  context.arc(62, 128, 12, 0, Math.PI * 2);
   context.fill();
-  context.font = "700 36px Arial, sans-serif";
+  context.font = "800 66px Arial, sans-serif";
   context.textBaseline = "middle";
   context.fillStyle = "#f1f8ff";
-  context.fillText(title.toUpperCase(), 66, 65, 540);
+  context.fillText(title.toUpperCase(), 108, 130, 870);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.generateMipmaps = false;
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
   return texture;
 }
 
@@ -122,10 +125,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
     let pointer;
     let nodes = [];
     let selectionHalo;
-    let dragging = false;
     let dragged = false;
-    let lastX = 0;
-    let lastY = 0;
     let downX = 0;
     let downY = 0;
     let targetZoom = zoom;
@@ -147,46 +147,28 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
 
     const onPointerDown = (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      dragging = true;
+      downX = event.clientX;
+      downY = event.clientY;
       dragged = false;
-      downX = lastX = event.clientX;
-      downY = lastY = event.clientY;
-      canvas.setPointerCapture?.(event.pointerId);
     };
 
     const onPointerMove = (event) => {
-      if (dragging && universe) {
-        const dx = event.clientX - lastX;
-        const dy = event.clientY - lastY;
-        if (Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY) > 6) dragged = true;
-        universe.rotation.y += dx * 0.005;
-        universe.rotation.x = Math.max(-0.68, Math.min(0.68, universe.rotation.x + dy * 0.003));
-        lastX = event.clientX;
-        lastY = event.clientY;
-      } else if (raycaster && pointer && camera) {
+      if (Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY) > 8) dragged = true;
+      if (raycaster && pointer && camera) {
         pointFromEvent(event);
         const hits = raycaster.intersectObjects(nodes.flatMap((entry) => [entry.mesh, entry.label]), false);
-        canvas.style.cursor = hits.length ? "pointer" : "grab";
+        canvas.style.cursor = hits.length ? "pointer" : "default";
       }
     };
 
     const onPointerUp = (event) => {
-      if (!dragging) return;
-      dragging = false;
-      if (!dragged && raycaster && pointer && camera) {
-        pointFromEvent(event);
-        const hit = raycaster.intersectObjects(nodes.flatMap((entry) => [entry.mesh, entry.label]), false)[0];
-        if (hit) {
-          const id = hit.object.userData.worldId;
-          if (id) choose(id);
-        }
+      if (dragged || !raycaster || !pointer || !camera) return;
+      pointFromEvent(event);
+      const hit = raycaster.intersectObjects(nodes.flatMap((entry) => [entry.mesh, entry.label]), false)[0];
+      if (hit) {
+        const id = hit.object.userData.worldId;
+        if (id) choose(id);
       }
-    };
-
-    const onWheel = (event) => {
-      event.preventDefault();
-      targetZoom = Math.max(5.5, Math.min(16, targetZoom + event.deltaY * 0.008));
-      setZoom(targetZoom);
     };
 
     const onVisibility = () => { visible = !document.hidden; };
@@ -195,7 +177,6 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
-      canvas.removeEventListener("wheel", onWheel);
       document.removeEventListener("visibilitychange", onVisibility);
     };
 
@@ -207,7 +188,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
         camera = new THREE.PerspectiveCamera(43, 1, 0.1, 120);
         camera.position.set(0, 0.1, currentZoom);
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: device.tier === "rich", powerPreference: "low-power" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, device.maxPixelRatio || 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, device.tier === "rich" ? 2.25 : 1.85));
         renderer.setClearColor(0x000000, 0);
         universe = new THREE.Group();
         scene.add(universe);
@@ -259,7 +240,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
           const labelMaterial = new THREE.SpriteMaterial({ map: labelTexture, transparent: true, depthTest: false, depthWrite: false });
           const label = new THREE.Sprite(labelMaterial);
           label.position.set(position[0] * 1.08, position[1] + 0.43, position[2] * 1.08);
-          label.scale.set(index < 4 ? 1.55 : 1.25, index < 4 ? 0.31 : 0.25, 1);
+          label.scale.set(index < 4 ? 1.9 : 1.62, index < 4 ? 0.46 : 0.39, 1);
           label.userData.worldId = world.id;
           universe.add(label);
 
@@ -305,7 +286,6 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
         canvas.addEventListener("pointermove", onPointerMove);
         canvas.addEventListener("pointerup", onPointerUp);
         canvas.addEventListener("pointercancel", onPointerUp);
-        canvas.addEventListener("wheel", onWheel, { passive: false });
         setMode("webgl");
 
         const animate = () => {
@@ -314,7 +294,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
           if (!visible) return;
           currentZoom += (targetZoom - currentZoom) * 0.075;
           camera.position.z = currentZoom;
-          if (!device.reducedMotion && !dragging) {
+          if (!device.reducedMotion) {
             const motionScale = personalization.motion === "gentle" ? 0.35 : personalization.motion === "measured" ? 0.55 : personalization.motion === "flowing" ? 1.35 : 1;
             universe.rotation.y += 0.00055 * motionScale;
             core.rotation.y += 0.0012 * motionScale;
@@ -358,7 +338,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
       <div className="universe-topline">
         <a className="universe-wordmark" href="#world-home" onClick={(event) => { event.preventDefault(); onEnterWorld(null); }} aria-label="Return to E-WORLD universe"><span>E</span> E-WORLD</a>
         <div className="universe-topline-meta"><i /> YOUR PERSONAL DIGITAL UNIVERSE <b>12 WORLDS</b></div>
-        <span className="universe-instruction">DRAG TO EXPLORE · SELECT A WORLD</span>
+        <span className="universe-instruction">AUTO-ROTATING UNIVERSE · SELECT A WORLD</span>
       </div>
 
       <section className="universe-personal-world" aria-label="Your personal E-WORLD configuration">
@@ -383,7 +363,7 @@ export default function WorldUniverseExperience({ activeWorldId, profile = {}, u
 
       <section className={`world-universe-stage ${mode === "fallback" ? "is-fallback" : ""}`} ref={hostRef} aria-label={`Interactive ${personalization.archetypeLabel} ${personalization.experienceStyle} 3D universe`}>
         {mode === "loading" && <div className="world-universe-loading"><span className="universe-loader-orb" /> FORMING YOUR UNIVERSE</div>}
-        <canvas ref={canvasRef} className="world-universe-canvas" aria-label="Three-dimensional cosmic tree. Select a labeled world node to inspect it; use the world directory for keyboard navigation." />
+        <canvas ref={canvasRef} className="world-universe-canvas" aria-label="Three-dimensional cosmic tree rotating automatically. Tap a labeled world node to inspect it; use the world directory for keyboard navigation." />
         {mode === "fallback" && <div className="world-universe-fallback"><div className="world-universe-fallback-core">E</div><p>3D navigation is unavailable on this device. Use the world directory to enter a destination.</p></div>}
         <div className="universe-center-caption"><span>ONE IDENTITY</span><i /> <span>CONNECTED EXPERIENCES</span><i /> <span>ONE UNIVERSE</span></div>
         <div className="universe-zoom"><span>ZOOM</span><input aria-label="Zoom cosmic tree" type="range" min="5.5" max="16" step="0.1" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} /><span>{zoom.toFixed(1)}×</span></div>
