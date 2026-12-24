@@ -1,7 +1,8 @@
 node_modules
+coverage
 .git
 .env
 .env.*
 !.env.example
 npm-debug.log*
-coverage
+.DS_Store
