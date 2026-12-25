@@ -28,12 +28,16 @@ test("creator profile validates safe website URLs and bounded profile fields", (
 test("short-video publishing validates asset reference, caption and audience", () => {
   const valid = { mediaAssetId: "507f1f77bcf86cd799439011", caption: "A new story", visibility: "followers" };
   assert.equal(createVideoSchema.safeParse(valid).success, true);
+  assert.equal(createVideoSchema.parse(valid).videoType, "video");
+  assert.equal(createVideoSchema.safeParse({ ...valid, videoType: "short" }).success, true);
+  assert.equal(createVideoSchema.safeParse({ ...valid, videoType: "podcast" }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, mediaAssetId: "not-an-id" }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, visibility: "everyone" }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, caption: "x".repeat(1801) }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, trimStart: 8, trimEnd: 7 }).success, false);
   assert.equal(createVideoSchema.safeParse({ ...valid, trimStart: 2, trimEnd: 12 }).success, true);
-  assert.equal(updateVideoSchema.safeParse({ caption: "Updated caption", trimStart: 1, trimEnd: 9 }).success, true);
+  assert.equal(updateVideoSchema.safeParse({ caption: "Updated caption", trimStart: 1, trimEnd: 9, videoType: "short" }).success, true);
+  assert.equal(updateVideoSchema.safeParse({ videoType: "reel" }).success, false);
   assert.equal(updateVideoSchema.safeParse({ trimStart: 8, trimEnd: 3 }).success, false);
 });
 

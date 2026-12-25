@@ -23,7 +23,7 @@ export async function updateMySocialProfile(req, res) {
 }
 
 export async function getFeed(req, res) {
-  const feed = await loadFeed(req.auth.userId, req.query.cursor, req.query.scope === "following" ? "following" : "all");
+  const feed = await loadFeed(req.auth.userId, req.query.cursor, req.query.scope === "following" ? "following" : req.query.scope === "for-you" ? "for-you" : "all");
   res.status(200).json({ success: true, message: "Social feed retrieved.", data: feed, requestId: req.requestId });
 }
 

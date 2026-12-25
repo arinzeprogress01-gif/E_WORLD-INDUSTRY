@@ -1,5 +1,5 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { authenticate } from "../middleware/authenticate.js";
 import { requireTrustedOrigin } from "../middleware/requireTrustedOrigin.js";
 import { validateRequest } from "../middleware/validateRequest.js";

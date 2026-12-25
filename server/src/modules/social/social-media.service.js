@@ -258,13 +258,13 @@ export async function createShortVideo(userId, data) {
   const trimStart = Number(data.trimStart || 0);
   const trimEnd = data.trimEnd === undefined ? duration : Number(data.trimEnd);
   if (trimStart >= duration || trimEnd > duration || trimEnd - trimStart < 0.5) throw new AppError("Choose a valid video trim range of at least half a second.", 400, "INVALID_VIDEO_TRIM");
-  const video = await SocialVideo.create({ authorId: userId, mediaAssetId: asset._id, coverAssetId: coverAsset?._id || null, caption: data.caption, visibility: data.visibility, status: data.status || "published", trimStart, trimEnd });
+  const video = await SocialVideo.create({ authorId: userId, mediaAssetId: asset._id, coverAssetId: coverAsset?._id || null, caption: data.caption, videoType: data.videoType || "video", visibility: data.visibility, status: data.status || "published", trimStart, trimEnd });
   const [author, avatarMap] = await Promise.all([
     User.findById(userId).select("username displayName").lean(),
     getMemberAvatarMap([userId]),
   ]);
   return {
-    id: String(video._id), caption: video.caption, visibility: video.visibility, status: video.status, trimStart, trimEnd, createdAt: video.createdAt,
+    id: String(video._id), caption: video.caption, videoType: video.videoType || "video", visibility: video.visibility, status: video.status, trimStart, trimEnd, createdAt: video.createdAt,
     author: { id: String(userId), username: author.username, displayName: author.displayName, avatarUrl: avatarMap.get(String(userId)) || null },
     media: { ...serializeAsset(asset, { start: trimStart, end: trimEnd }), sourceUrl: asset.secureUrl, thumbnailUrl: coverAsset?.secureUrl || serializeAsset(asset, { start: trimStart, end: trimEnd }).thumbnailUrl }, coverAssetId: coverAsset ? String(coverAsset._id) : null, reactionCount: 0, commentCount: 0, viewerReaction: null,
   };
@@ -278,8 +278,23 @@ function parseCursor(cursor) {
   return { date, id: toId(idPart) };
 }
 
-export async function getShortVideoFeed(viewerId, cursor, scope = "discovery") {
+async function backfillLegacyVideoTypes() {
+  const legacy = await SocialVideo.find({ videoType: { $exists: false } })
+    .select("_id mediaAssetId")
+    .populate("mediaAssetId", "duration")
+    .lean();
+  if (!legacy.length) return;
+  await SocialVideo.bulkWrite(legacy.map((row) => ({
+    updateOne: {
+      filter: { _id: row._id, videoType: { $exists: false } },
+      update: { $set: { videoType: Number(row.mediaAssetId?.duration || 0) > 0 && Number(row.mediaAssetId.duration) <= 60 ? "short" : "video" } },
+    },
+  })));
+}
+
+export async function getShortVideoFeed(viewerId, cursor, scope = "discovery", videoType = null) {
   await assertSocialAllowed(viewerId);
+  await backfillLegacyVideoTypes();
   const followed = await SocialFollow.find({ followerId: viewerId }).distinct("followingId");
   const safety = await getSocialSafetyContext(viewerId);
   const privateIds = await SocialProfile.find({ visibility: "private" }).distinct("userId");
@@ -287,12 +302,19 @@ export async function getShortVideoFeed(viewerId, cursor, scope = "discovery") {
     ? { status: { $in: ["draft", "processing", "published"] }, authorId: toId(viewerId) }
     : scope === "following"
       ? { status: "published", authorId: { $in: [toId(viewerId), ...followed], $nin: safety.excludedAuthorIds } }
-      : { status: "published", authorId: { $nin: safety.excludedAuthorIds }, $or: [
-        { authorId: { $in: [toId(viewerId), ...followed] } },
-        { visibility: "public", authorId: { $nin: privateIds } },
-      ] };
+      : scope === "for-you"
+        ? { status: "published", authorId: { $nin: [...safety.excludedAuthorIds, ...followed] }, $or: [
+          { authorId: toId(viewerId) },
+          { visibility: "public", authorId: { $nin: privateIds } },
+        ] }
+        : { status: "published", authorId: { $nin: safety.excludedAuthorIds }, $or: [
+          { authorId: { $in: [toId(viewerId), ...followed] } },
+          { visibility: "public", authorId: { $nin: privateIds } },
+        ] };
+  if (videoType === "short") filter.videoType = "short";
+  if (videoType === "video") filter.$and = [...(filter.$and || []), { $or: [{ videoType: "video" }, { videoType: { $exists: false } }] }];
   const parsed = parseCursor(cursor);
-  if (parsed) filter.$and = [{ $or: [{ createdAt: { $lt: parsed.date } }, { createdAt: parsed.date, _id: { $lt: parsed.id } }] }];
+  if (parsed) filter.$and = [...(filter.$and || []), { $or: [{ createdAt: { $lt: parsed.date } }, { createdAt: parsed.date, _id: { $lt: parsed.id } }] }];
   const rows = await SocialVideo.find(filter).sort({ createdAt: -1, _id: -1 }).limit(PAGE_SIZE + 1).populate("authorId", "username displayName").populate("mediaAssetId").populate("coverAssetId").lean();
   const hasMore = rows.length > PAGE_SIZE;
   const page = rows.slice(0, PAGE_SIZE);
@@ -308,7 +330,7 @@ export async function getShortVideoFeed(viewerId, cursor, scope = "discovery") {
   const viewerMap = new Map(viewerReactions.map((row) => [String(row.videoId), row.type]));
   return {
     videos: page.filter((row) => row.mediaAssetId?.status === "ready" && row.authorId).map((row) => ({
-      id: String(row._id), caption: row.caption, visibility: row.visibility, status: row.status, trimStart: row.trimStart || 0, trimEnd: row.trimEnd || row.mediaAssetId?.duration || 0, createdAt: row.createdAt,
+      id: String(row._id), caption: row.caption, videoType: row.videoType || "video", visibility: row.visibility, status: row.status, trimStart: row.trimStart || 0, trimEnd: row.trimEnd || row.mediaAssetId?.duration || 0, createdAt: row.createdAt,
       author: { id: String(row.authorId._id), username: row.authorId.username, displayName: row.authorId.displayName, avatarUrl: avatarMap.get(String(row.authorId._id)) || null },
       media: { ...serializeAsset(row.mediaAssetId, { start: row.trimStart || 0, end: row.trimEnd || row.mediaAssetId.duration || 0 }), ...(scope === "mine" ? { sourceUrl: row.mediaAssetId.secureUrl } : {}), thumbnailUrl: row.coverAssetId?.secureUrl || serializeAsset(row.mediaAssetId, { start: row.trimStart || 0, end: row.trimEnd || row.mediaAssetId.duration || 0 }).thumbnailUrl }, coverAssetId: row.coverAssetId?._id ? String(row.coverAssetId._id) : null, reactionCount: reactionMap.get(String(row._id)) || 0,
       commentCount: commentMap.get(String(row._id)) || 0, viewerReaction: viewerMap.get(String(row._id)) || null,
@@ -386,6 +408,7 @@ export async function updateShortVideo(userId, videoId, updates) {
     video.coverAssetId = coverAsset?._id || null;
   }
   if (updates.caption !== undefined) video.caption = updates.caption;
+  if (updates.videoType !== undefined) video.videoType = updates.videoType;
   if (updates.visibility !== undefined) video.visibility = updates.visibility;
   if (updates.status !== undefined) video.status = updates.status;
   video.trimStart = start; video.trimEnd = end;
@@ -393,7 +416,7 @@ export async function updateShortVideo(userId, videoId, updates) {
   const [author, avatarMap] = await Promise.all([User.findById(userId).select("username displayName").lean(), getMemberAvatarMap([userId])]);
   const coverAsset = video.coverAssetId ? await SocialMediaAsset.findOne({ _id: video.coverAssetId, ownerId: userId, resourceType: "image", status: "ready" }).select("secureUrl").lean() : null;
   const media = { ...serializeAsset(asset, { start, end }), sourceUrl: asset.secureUrl };
-  return { id: String(video._id), caption: video.caption, visibility: video.visibility, status: video.status, trimStart: start, trimEnd: end, coverAssetId: video.coverAssetId ? String(video.coverAssetId) : null, createdAt: video.createdAt, author: { id: String(userId), username: author.username, displayName: author.displayName, avatarUrl: avatarMap.get(String(userId)) || null }, media: { ...media, thumbnailUrl: coverAsset?.secureUrl || media.thumbnailUrl } };
+  return { id: String(video._id), caption: video.caption, videoType: video.videoType || "video", visibility: video.visibility, status: video.status, trimStart: start, trimEnd: end, coverAssetId: video.coverAssetId ? String(video.coverAssetId) : null, createdAt: video.createdAt, author: { id: String(userId), username: author.username, displayName: author.displayName, avatarUrl: avatarMap.get(String(userId)) || null }, media: { ...media, thumbnailUrl: coverAsset?.secureUrl || media.thumbnailUrl } };
 }
 
 export async function deleteShortVideo(userId, videoId) {

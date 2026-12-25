@@ -53,16 +53,17 @@ export async function getSocialCreator(username) {
   const result = await apiRequest(`/api/social/creators/${encodeURIComponent(username)}`, { authenticated: true });
   return result.data.profile;
 }
-export async function getShortVideoFeed(cursor, scope = "discovery") {
+export async function getShortVideoFeed(cursor, scope = "discovery", videoType) {
   const params = new URLSearchParams();
   if (cursor) params.set("cursor", cursor);
   if (scope !== "discovery") params.set("scope", scope);
+  if (videoType) params.set("videoType", videoType);
   const query = params.size ? `?${params.toString()}` : "";
   const result = await apiRequest(`/api/social/videos/feed${query}`, { authenticated: true });
   return result.data;
 }
-export async function publishShortVideo(mediaAssetId, caption, visibility, trimStart = 0, trimEnd, status = "published", coverAssetId) {
-  const result = await apiRequest("/api/social/videos", { method: "POST", authenticated: true, body: { mediaAssetId, caption, visibility, trimStart, status, ...(coverAssetId ? { coverAssetId } : {}), ...(trimEnd === undefined ? {} : { trimEnd }) } });
+export async function publishShortVideo(mediaAssetId, caption, visibility, trimStart = 0, trimEnd, status = "published", coverAssetId, videoType = "video") {
+  const result = await apiRequest("/api/social/videos", { method: "POST", authenticated: true, body: { mediaAssetId, caption, visibility, trimStart, status, videoType, ...(coverAssetId ? { coverAssetId } : {}), ...(trimEnd === undefined ? {} : { trimEnd }) } });
   return result.data.video;
 }
 export async function reactToShortVideo(videoId, type = "like") {

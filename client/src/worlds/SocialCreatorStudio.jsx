@@ -6,6 +6,7 @@ export default function SocialCreatorStudio() {
   const [profile, setProfile] = useState(null);
   const [creators, setCreators] = useState([]);
   const [form, setForm] = useState({ headline: "", category: "", website: "", location: "", creatorEnabled: false });
+  const [videoType, setVideoType] = useState("video");
   const [query, setQuery] = useState("");
   const [selectedCreator, setSelectedCreator] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -88,7 +89,7 @@ export default function SocialCreatorStudio() {
     try {
       const asset = await uploadSocialMedia(videoFile, "video");
       const coverAsset = coverFile ? await uploadSocialMedia(coverFile, "image") : null;
-      const created = await publishShortVideo(asset.id, videoCaption.trim(), videoVisibility, trimStart, trimEnd || videoDuration, "published", coverAsset?.id);
+      const created = await publishShortVideo(asset.id, videoCaption.trim(), videoVisibility, trimStart, trimEnd || videoDuration, "published", coverAsset?.id, videoType);
       setLibrary((items) => [created, ...items]);
       setVideoFile(null); setPreviewUrl(""); setVideoCaption(""); setVideoDuration(0); setTrimStart(0); setTrimEnd(0); setCoverFile(null); setCoverPreview("");
       setMessage("Your video has been published.");
@@ -102,7 +103,7 @@ export default function SocialCreatorStudio() {
     try {
       const asset = await uploadSocialMedia(videoFile, "video");
       const coverAsset = coverFile ? await uploadSocialMedia(coverFile, "image") : null;
-      const created = await publishShortVideo(asset.id, videoCaption.trim(), videoVisibility, trimStart, trimEnd || videoDuration, "draft", coverAsset?.id);
+      const created = await publishShortVideo(asset.id, videoCaption.trim(), videoVisibility, trimStart, trimEnd || videoDuration, "draft", coverAsset?.id, videoType);
       setLibrary((items) => [created, ...items]);
       setVideoFile(null); setPreviewUrl(""); setVideoCaption(""); setVideoDuration(0); setTrimStart(0); setTrimEnd(0); setCoverFile(null); setCoverPreview("");
       setMessage("Your video has been saved as a draft. It is not visible in public feeds.");
@@ -111,8 +112,8 @@ export default function SocialCreatorStudio() {
   }
 
   function beginEdit(video) {
-    setEditingVideo({ id: video.id, caption: video.caption || "", visibility: video.visibility || "followers", status: video.status || "published", coverAssetId: video.coverAssetId || null, trimStart: Number(video.trimStart || 0), trimEnd: Number(video.trimEnd || video.media.duration || 0) });
-    setVideoFile(null); setPreviewUrl(video.media.sourceUrl || video.media.url); setCoverPreview(video.media.thumbnailUrl || ""); setCoverFile(null); setVideoDuration(Number(video.media.duration || 0)); setTrimStart(Number(video.trimStart || 0)); setTrimEnd(Number(video.trimEnd || video.media.duration || 0));
+    setEditingVideo({ id: video.id, caption: video.caption || "", visibility: video.visibility || "followers", status: video.status || "published", videoType: video.videoType || "video", coverAssetId: video.coverAssetId || null, trimStart: Number(video.trimStart || 0), trimEnd: Number(video.trimEnd || video.media.duration || 0) });
+    setVideoType(video.videoType || "video"); setVideoFile(null); setPreviewUrl(video.media.sourceUrl || video.media.url); setCoverPreview(video.media.thumbnailUrl || ""); setCoverFile(null); setVideoDuration(Number(video.media.duration || 0)); setTrimStart(Number(video.trimStart || 0)); setTrimEnd(Number(video.trimEnd || video.media.duration || 0));
   }
 
   async function saveVideoEdit(event) {
@@ -121,7 +122,7 @@ export default function SocialCreatorStudio() {
     setBusy(true); setError("");
     try {
       const coverAsset = coverFile ? await uploadSocialMedia(coverFile, "image") : null;
-      const updated = await updateShortVideo(editingVideo.id, { caption: editingVideo.caption, visibility: editingVideo.visibility, status: editingVideo.status, trimStart, trimEnd, ...(coverAsset ? { coverAssetId: coverAsset.id } : {}) });
+      const updated = await updateShortVideo(editingVideo.id, { caption: editingVideo.caption, visibility: editingVideo.visibility, status: editingVideo.status, videoType: editingVideo.videoType || "video", trimStart, trimEnd, ...(coverAsset ? { coverAssetId: coverAsset.id } : {}) });
       setLibrary((items) => items.map((item) => item.id === updated.id ? { ...item, ...updated } : item));
       setEditingVideo(null); setVideoFile(null); setPreviewUrl(""); setCoverFile(null); setCoverPreview(""); setMessage("Video changes saved.");
     } catch (err) { setError(err.message || "Video changes could not be saved."); }
@@ -164,10 +165,10 @@ export default function SocialCreatorStudio() {
   }
 
   return <section className="social-creator-studio">
-    <header className="social-media-section-heading"><span>THE CREATOR NETWORK</span><h2>Build your presence.</h2><p>Build your creator presence. Your uploaded avatar and cover are also used across your E-Socials member experience.</p></header>
+    <header className="social-media-section-heading"><h2>Creator Studio</h2></header>
     {error && <p className="social-media-error" role="alert">{error}</p>}{message && <p className="social-media-success" role="status">{message}</p>}
     <section className="social-video-studio">
-      <div className="social-video-studio-heading"><span>CREATOR WORKSPACE</span><h3>Create & edit</h3><p>Prepare the cut, audience and caption before your video goes live.</p></div>
+      <div className="social-video-studio-heading"><h3>Create or edit a video</h3></div>
       <div className="social-video-studio-grid">
         <div className="social-video-editor-preview">{previewUrl ? <video key={previewUrl} src={previewUrl} controls playsInline onLoadedMetadata={(event) => { if (!editingVideo) { const duration = Number(event.currentTarget.duration || 0); setVideoDuration(duration); setTrimEnd(duration); } }} /> : <div className="social-video-editor-empty"><span>✦</span><b>Your video preview</b><small>Select a video to begin creating.</small></div>}</div>
         <form className="social-video-editor-controls" onSubmit={editingVideo ? saveVideoEdit : publishVideo}>
@@ -175,6 +176,7 @@ export default function SocialCreatorStudio() {
           <label className="social-video-cover-picker">Choose cover image (optional)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => chooseCover(event.target.files?.[0])} disabled={busy} /></label>
           {coverPreview && <img className="social-video-cover-preview" src={coverPreview} alt="Selected video cover" />}
           <label>Caption<textarea value={editingVideo ? editingVideo.caption : videoCaption} onChange={(event) => editingVideo ? setEditingVideo({ ...editingVideo, caption: event.target.value }) : setVideoCaption(event.target.value)} maxLength={1800} placeholder="Tell the story behind your video…" /></label>
+          <label>Content type<select value={editingVideo ? editingVideo.videoType || "video" : videoType} onChange={(event) => editingVideo ? setEditingVideo({ ...editingVideo, videoType: event.target.value }) : setVideoType(event.target.value)}><option value="short">E-Shorts</option><option value="video">Video</option></select></label>
           <label>Audience<select value={editingVideo ? editingVideo.visibility : videoVisibility} onChange={(event) => editingVideo ? setEditingVideo({ ...editingVideo, visibility: event.target.value }) : setVideoVisibility(event.target.value)}><option value="followers">Followers</option><option value="public">Public</option></select></label>
           {editingVideo && <label>Publishing state<select value={editingVideo.status} onChange={(event) => setEditingVideo({ ...editingVideo, status: event.target.value })}><option value="draft">Draft — private</option><option value="published">Published</option></select></label>}
           {previewUrl && <div className="social-video-trim-panel"><div><b>Trim video</b><small>{videoDuration ? `${trimStart.toFixed(1)}s — ${trimEnd.toFixed(1)}s of ${videoDuration.toFixed(1)}s` : "Reading video duration…"}</small></div><label>Start <input type="range" min="0" max={Math.max(0, videoDuration)} step="0.1" value={trimStart} onChange={(event) => setTrimStart(Math.min(Number(event.target.value), Math.max(0, trimEnd - 0.5)))} disabled={!videoDuration} /></label><label>End <input type="range" min="0.5" max={Math.max(0.5, videoDuration)} step="0.1" value={trimEnd} onChange={(event) => setTrimEnd(Math.max(Number(event.target.value), trimStart + 0.5))} disabled={!videoDuration} /></label></div>}
@@ -183,7 +185,7 @@ export default function SocialCreatorStudio() {
         </form>
       </div>
     </section>
-    <section className="social-video-library"><div className="social-video-library-heading"><div><span>YOUR VIDEO WORKSPACE</span><h3>Video library</h3></div><b>{library.length} videos</b></div>{library.length ? <div className="social-video-library-grid">{library.map((video) => <article key={video.id}><video src={video.media.url} poster={video.media.thumbnailUrl || undefined} controls playsInline preload="metadata" /><div><b>{video.caption || "Untitled video"}</b><small>{video.status === "draft" ? "Draft · Private" : video.status === "processing" ? "Processing" : video.visibility === "public" ? "Published · Public" : "Published · Followers"} · {new Date(video.createdAt).toLocaleDateString()}</small><small>{video.reactionCount || 0} reactions · {video.commentCount || 0} comments</small><div><button type="button" onClick={() => beginEdit(video)}>Edit</button><button type="button" onClick={() => removeVideo(video)}>Delete</button></div></div></article>)}</div> : <p className="social-media-empty">Your published videos will appear here. This is your library, not an upload queue.</p>}{libraryCursor && <button type="button" className="social-media-load-more" onClick={loadMoreLibrary} disabled={libraryLoading}>{libraryLoading ? "Loading library…" : "Load more of your videos"}</button>}</section>
+    <section className="social-video-library"><div className="social-video-library-heading"><div><span>YOUR VIDEO WORKSPACE</span><h3>Video library</h3></div><b>{library.length} videos</b></div>{library.length ? <div className="social-video-library-grid">{library.map((video) => <article key={video.id}><video src={video.media.url} poster={video.media.thumbnailUrl || undefined} controls playsInline preload="metadata" /><div><b>{video.caption || "Untitled video"} · {video.videoType === "short" ? "E-Short" : "Video"}</b><small>{video.status === "draft" ? "Draft · Private" : video.status === "processing" ? "Processing" : video.visibility === "public" ? "Published · Public" : "Published · Followers"} · {new Date(video.createdAt).toLocaleDateString()}</small><small>{video.reactionCount || 0} reactions · {video.commentCount || 0} comments</small><div><button type="button" onClick={() => beginEdit(video)}>Edit</button><button type="button" onClick={() => removeVideo(video)}>Delete</button></div></div></article>)}</div> : <p className="social-media-empty">Your published videos will appear here. This is your library, not an upload queue.</p>}{libraryCursor && <button type="button" className="social-media-load-more" onClick={loadMoreLibrary} disabled={libraryLoading}>{libraryLoading ? "Loading library…" : "Load more of your videos"}</button>}</section>
     <article className="social-creator-card">
       <div className="social-creator-cover" style={profile?.coverUrl ? { backgroundImage: `linear-gradient(90deg,rgba(5,8,20,.25),rgba(5,8,20,.1)),url(${profile.coverUrl})` } : undefined}>
         <label className="social-media-upload-button">Change cover<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy} onChange={(event) => changeImage("coverAssetId", event.target.files?.[0])} /></label>

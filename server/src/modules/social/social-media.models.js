@@ -33,6 +33,7 @@ const videoSchema = new mongoose.Schema({
   mediaAssetId: { type: mongoose.Schema.Types.ObjectId, ref: "SocialMediaAsset", required: true, immutable: true },
   coverAssetId: { type: mongoose.Schema.Types.ObjectId, ref: "SocialMediaAsset", default: null },
   caption: { type: String, trim: true, maxlength: 1800, default: "" },
+  videoType: { type: String, enum: ["short", "video"], default: "video", required: true, index: true },
   trimStart: { type: Number, min: 0, default: 0 },
   trimEnd: { type: Number, min: 0, default: null },
   visibility: { type: String, enum: ["public", "followers"], default: "followers", required: true },

@@ -33,7 +33,7 @@ export async function publishShortVideo(req, res) {
   res.status(201).json({ success: true, message: "Short video published.", data: { video }, requestId: req.requestId });
 }
 export async function loadShortVideoFeed(req, res) {
-  const feed = await getShortVideoFeed(req.auth.userId, req.query.cursor, req.query.scope === "mine" ? "mine" : req.query.scope === "following" ? "following" : "discovery");
+  const feed = await getShortVideoFeed(req.auth.userId, req.query.cursor, req.query.scope === "mine" ? "mine" : req.query.scope === "following" ? "following" : req.query.scope === "for-you" ? "for-you" : "discovery", req.query.videoType === "short" ? "short" : req.query.videoType === "video" ? "video" : null);
   res.status(200).json({ success: true, data: feed, requestId: req.requestId });
 }
 export async function reactShortVideo(req, res) {

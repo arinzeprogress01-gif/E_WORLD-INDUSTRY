@@ -105,7 +105,12 @@ export async function getFeed(userId, cursor, scope = "all") {
   const publicAuthors = privateProfiles.length ? { $nin: privateProfiles } : { $exists: true };
   const visibilityFilter = scope === "following"
     ? { authorId: { $in: visibleAuthors } }
-    : { $or: [ { authorId: { $in: visibleAuthors } }, { visibility: "public", authorId: publicAuthors } ] };
+    : scope === "for-you"
+      ? { $or: [
+        { authorId: objectId(userId) },
+        { visibility: "public", authorId: { $nin: [...privateProfiles, ...followed, objectId(userId)] } },
+      ] }
+      : { $or: [ { authorId: { $in: visibleAuthors } }, { visibility: "public", authorId: publicAuthors } ] };
   const filter = { $and: [ visibilityFilter, { authorId: { $nin: safety.excludedAuthorIds } } ] };
   if (cursor) {
     const [datePart, idPart] = cursor.split("|");
