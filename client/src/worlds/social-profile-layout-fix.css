@@ -1,0 +1,55 @@
+/* E-Socials profile and navigation layout correction.
+   Restores the persistent desktop rail and gives profile content the full workspace.
+   No feed/API/profile data behaviour is changed. */
+.social-world-shell{min-height:100svh;height:auto;overflow:visible;padding:12px clamp(14px,2.2vw,32px) 32px}
+.social-world-shell .social-topbar{position:sticky;top:0;z-index:60;width:100%}
+.social-world-shell .social-menu-toggle,.social-world-shell .social-rail-backdrop{display:none!important}
+.social-world-shell .social-workspace{display:grid;grid-template-columns:238px minmax(0,1fr);align-items:start;gap:clamp(18px,2vw,30px);width:100%;max-width:none;margin:16px 0 0}
+.social-world-shell .social-rail{position:sticky;top:68px;left:auto;z-index:2;display:flex;width:100%;height:calc(100svh - 86px);min-height:560px;max-height:calc(100svh - 86px);padding:16px 12px;overflow-y:auto;overflow-x:hidden;border:1px solid #293543;border-radius:4px;background:#0c131d;box-shadow:none;transform:none!important;transition:none}
+.social-world-shell .social-rail.is-open{transform:none!important}
+.social-world-shell .social-main-stage{width:100%;min-width:0;min-height:calc(100svh - 82px);margin:0}
+.social-world-shell .social-profile-panel,.social-world-shell .social-public-member-profile,.social-world-shell .social-discover,.social-world-shell .social-safety-panel{width:100%;max-width:none!important;min-width:0;margin:0}
+.social-world-shell .social-profile-panel.social-member-profile{display:block;padding:0 0 36px;overflow:visible;border:0;background:transparent}
+.social-world-shell .social-member-profile .social-profile-cover{width:100%;height:clamp(230px,34vh,390px);min-height:230px;margin:0;border:1px solid #293543;border-radius:3px;background-color:#17212d;background-position:center 42%;background-size:cover}
+.social-world-shell .social-member-profile .social-member-identity{display:flex;align-items:flex-end;flex-wrap:wrap;gap:16px;margin:0;padding:0 22px 18px;border-bottom:1px solid #293543}
+.social-world-shell .social-member-profile .social-member-avatar-upload{flex:0 0 auto;margin-top:-54px;padding:4px;border:1px solid #39495a;border-radius:50%;background:#0b1118}
+.social-world-shell .social-member-profile .social-member-name{min-width:180px;padding:0 0 5px}
+.social-world-shell .social-member-profile .social-member-name h2{margin:0;color:#edf2f7;font-size:clamp(22px,2.2vw,30px);line-height:1.2;font-weight:650;letter-spacing:-.025em}
+.social-world-shell .social-member-profile .social-member-name span{color:#c0cad5;font-size:13px}
+.social-world-shell .social-member-profile .social-member-name small{color:#8795a4;font-size:11px}
+.social-world-shell .social-member-profile .social-profile-visibility{margin:0 0 8px auto;padding:6px 9px;border:1px solid #354352;color:#aebbc8;font-size:10px;letter-spacing:.06em}
+.social-world-shell .social-member-profile .social-member-stats{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:0;width:100%;margin:0;padding:20px 22px;border:0;border-bottom:1px solid #293543}
+.social-world-shell .social-member-profile .social-member-stats>button,.social-world-shell .social-member-profile .social-member-stats>div{display:grid;justify-items:start;gap:5px;min-width:0;padding:2px 18px;border:0;border-right:1px solid #293543;background:transparent;text-align:left}
+.social-world-shell .social-member-profile .social-member-stats>:first-child{padding-left:0}
+.social-world-shell .social-member-profile .social-member-stats>:last-child{border-right:0}
+.social-world-shell .social-member-profile .social-member-stats b{color:#edf2f7;font-size:22px;line-height:1.1;font-weight:650}
+.social-world-shell .social-member-profile .social-member-stats span{color:#98a6b5;font-size:12px}
+.social-world-shell .social-member-profile>form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:min(100%,860px);margin:0;padding:24px 22px 18px}
+.social-world-shell .social-member-profile>form label{color:#e0e7ee;font-size:14px;font-weight:600}
+.social-world-shell .social-member-profile>form textarea{width:100%;min-height:112px;padding:13px 14px;border:1px solid #303d4b;border-radius:3px;background:#0d1520;color:#edf2f7;font-size:14px;line-height:1.55;resize:vertical}
+.social-world-shell .social-member-profile>form>span{color:#8997a6;font-size:11px;text-align:right}
+.social-world-shell .social-member-profile>form button,.social-world-shell .social-member-profile>.social-profile-secondary{justify-self:start;min-height:38px;padding:9px 14px;border:1px solid #536477;border-radius:3px;background:#172331;color:#e3eaf1;font-size:12px;font-weight:600}
+.social-world-shell .social-member-profile>.social-profile-secondary{margin:0 22px 24px}
+.social-world-shell .social-public-member-profile{width:100%;max-width:none!important;padding:0 0 32px}
+.social-world-shell .social-public-cover{width:100%;min-height:clamp(220px,32vh,360px);border:1px solid #293543;border-radius:3px}
+.social-world-shell .social-public-identity,.social-world-shell .social-public-connections,.social-world-shell .social-public-posts{width:100%}
+.social-world-shell .social-public-connections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){
+ .social-world-shell .social-workspace{display:block;width:100%;margin-top:12px}
+ .social-world-shell .social-rail{display:none!important}
+ .social-world-shell .social-mobile-nav{position:sticky;top:52px;z-index:45;display:flex!important;width:100%;overflow-x:auto;border:0;border-bottom:1px solid #293543;border-radius:0;background:#080d15}
+ .social-world-shell .social-main-stage{width:100%;min-height:0}
+ .social-world-shell .social-member-profile .social-profile-cover{height:clamp(190px,30vh,300px)}
+}
+@media(max-width:620px){
+ .social-world-shell .social-member-profile .social-member-identity{padding:0 12px 14px;gap:10px}
+ .social-world-shell .social-member-profile .social-member-avatar-upload{margin-top:-40px}
+ .social-world-shell .social-member-profile .social-member-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 12px;row-gap:14px}
+ .social-world-shell .social-member-profile .social-member-stats>button,.social-world-shell .social-member-profile .social-member-stats>div{padding:4px 10px;border-right:0}
+ .social-world-shell .social-member-profile .social-member-stats>:nth-child(odd){border-right:1px solid #293543}
+ .social-world-shell .social-member-profile>form{padding:20px 12px 14px}
+ .social-world-shell .social-member-profile>.social-profile-secondary{margin-left:12px}
+ .social-world-shell .social-public-connections{grid-template-columns:1fr}
+ .social-world-shell .social-profile-visibility{display:block;margin:0 0 2px}
+}
+@media(prefers-reduced-motion:reduce){.social-world-shell .social-rail{transition:none!important}}
