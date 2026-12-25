@@ -1,0 +1,477 @@
+/* E-Socials complete layout correction: persistent desktop navigation,
+   full-width work areas, natural document scrolling and distinct video spaces. */
+.social-world-shell,
+.social-world-shell * { box-sizing: border-box; }
+
+.social-world-shell {
+  width: 100%;
+  min-height: 100svh;
+  height: auto;
+  overflow: visible;
+  padding: 10px clamp(14px, 2.2vw, 32px) 36px;
+  background: #0b1016;
+  color: #e9eef2;
+}
+
+.social-world-shell .social-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 0;
+  background: #0b1016;
+  border-bottom: 1px solid #29333d;
+}
+
+.social-world-shell .social-workspace {
+  display: grid !important;
+  grid-template-columns: 236px minmax(0, 1fr) !important;
+  align-items: start;
+  gap: clamp(22px, 2.5vw, 38px);
+  width: 100% !important;
+  max-width: none !important;
+  margin: 20px 0 0 !important;
+}
+
+.social-world-shell .social-rail {
+  position: sticky !important;
+  top: 78px !important;
+  left: auto !important;
+  z-index: 10;
+  display: flex !important;
+  flex-direction: column;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  padding: 16px 12px;
+  overflow: visible !important;
+  transform: none !important;
+  border: 1px solid #29343e;
+  border-radius: 5px;
+  background: #101820;
+  box-shadow: none;
+  transition: none !important;
+}
+
+.social-world-shell .social-rail-backdrop,
+.social-world-shell .social-menu-toggle { display: none !important; }
+
+.social-world-shell .social-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #bdc8d1;
+  text-align: left;
+  transform: none !important;
+}
+.social-world-shell .social-rail-link.active {
+  background: #1b2933;
+  color: #f1f5f7;
+}
+.social-world-shell .social-rail-link > i { display: none; }
+
+.social-world-shell .social-main-stage {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+.social-world-shell .social-mobile-nav { display: none !important; }
+
+.social-world-shell .social-feed-world,
+.social-world-shell .social-timeline,
+.social-world-shell .social-discover,
+.social-world-shell .social-profile-panel,
+.social-world-shell .social-safety-panel,
+.social-world-shell .social-public-member-profile,
+.social-world-shell .social-creator-studio,
+.social-world-shell .social-creator-discovery,
+.social-world-shell .social-short-video-world {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow: visible !important;
+}
+
+.social-world-shell .social-layout {
+  display: block !important;
+  width: 100%;
+}
+.social-world-shell .social-main-column {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.social-world-shell .social-feed-category-nav {
+  position: sticky;
+  top: 58px;
+  z-index: 20;
+  display: flex;
+  gap: 26px;
+  width: 100%;
+  overflow: visible;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid #29343e;
+  border-radius: 0;
+  background: #0b1016;
+}
+.social-world-shell .social-feed-category-nav button {
+  flex: 0 0 auto;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #aab6c0;
+  font-size: 14px;
+}
+.social-world-shell .social-feed-category-nav button.active {
+  color: #f3f6f8;
+  box-shadow: inset 0 -2px #8eb7c0;
+}
+
+.social-world-shell .social-discover,
+.social-world-shell .social-profile-panel,
+.social-world-shell .social-safety-panel,
+.social-world-shell .social-public-member-profile,
+.social-world-shell .social-creator-studio,
+.social-world-shell .social-creator-discovery {
+  padding: 22px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.social-world-shell .social-composer,
+.social-world-shell .social-post,
+.social-world-shell .social-empty,
+.social-world-shell .social-timeline-video,
+.social-world-shell .social-safety-list,
+.social-world-shell .social-video-library,
+.social-world-shell .social-video-studio {
+  border-color: #2a3540 !important;
+  border-radius: 4px !important;
+  background: #101820 !important;
+  box-shadow: none !important;
+}
+.social-world-shell .social-composer,
+.social-world-shell .social-post,
+.social-world-shell .social-timeline-video { margin-bottom: 16px; }
+.social-world-shell .social-post,
+.social-world-shell .social-timeline-video { padding: 18px; }
+.social-world-shell .social-post-actions button,
+.social-world-shell .social-short-video-actions button {
+  border-radius: 3px;
+}
+.social-world-shell .social-section-title h2,
+.social-world-shell .social-media-section-heading h2 { font-weight: 600; }
+
+.social-world-shell .social-profile-cover {
+  height: clamp(250px, 27vw, 360px) !important;
+  margin: 0 0 0 !important;
+  background-color: #1a2732;
+  background-image: none;
+}
+.social-world-shell .social-member-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 0;
+}
+.social-world-shell .social-member-name { min-width: 180px; }
+.social-world-shell .social-member-name h2,
+.social-world-shell .social-public-identity h2 {
+  color: #f1f4f6;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.2;
+}
+.social-world-shell .social-member-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 15px 0;
+  border-top: 1px solid #29343e;
+  border-bottom: 1px solid #29343e;
+}
+.social-world-shell .social-member-stats > * {
+  min-width: 105px;
+  padding: 8px 22px 8px 0;
+}
+.social-world-shell .social-public-cover { height: clamp(250px, 27vw, 360px); }
+
+.social-world-shell .social-short-video-world { padding: 0 0 30px; }
+.social-world-shell .social-short-video-world .social-media-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 8px 0 22px;
+}
+.social-world-shell .social-short-video-feed {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)) !important;
+  align-items: start;
+  gap: 22px;
+  margin: 0 !important;
+  padding: 0 0 24px !important;
+  overflow: visible !important;
+  scroll-snap-type: none !important;
+}
+.social-world-shell .social-short-video-card {
+  display: flex !important;
+  flex-direction: column;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #2a3540 !important;
+  border-radius: 4px !important;
+  background: #101820 !important;
+  box-shadow: none !important;
+}
+.social-world-shell .social-short-video-player {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden;
+  background: #05090d;
+}
+.social-world-shell .social-short-video-player video {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+.social-world-shell .social-short-video-world-short .social-short-video-feed {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 330px)) !important;
+  justify-content: start;
+}
+.social-world-shell .social-short-video-world-short .social-short-video-player {
+  aspect-ratio: 9 / 16;
+  max-height: 74svh !important;
+}
+.social-world-shell .social-short-video-world-short .social-short-video-player video {
+  width: 100%;
+  height: 100% !important;
+  max-height: 74svh !important;
+  object-fit: contain !important;
+}
+.social-world-shell .social-short-video-world-video .social-short-video-feed {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)) !important;
+}
+.social-world-shell .social-short-video-world-video .social-short-video-player {
+  aspect-ratio: 16 / 9;
+  max-height: none !important;
+}
+.social-world-shell .social-short-video-world-video .social-short-video-player video {
+  width: 100%;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.social-world-shell .social-short-video-details {
+  display: block !important;
+  min-width: 0;
+  padding: 14px 16px 16px !important;
+}
+.social-world-shell .social-short-video-details > p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.social-world-shell .social-video-player-overlay {
+  pointer-events: none;
+}
+.social-world-shell .social-video-player-overlay button,
+.social-world-shell .social-video-player-overlay a { pointer-events: auto; }
+
+.social-world-shell .social-video-studio {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 22px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.social-world-shell .social-video-studio-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr) !important;
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+}
+.social-world-shell .social-video-editor-preview {
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: clamp(300px, 48vw, 680px) !important;
+  max-height: 78svh !important;
+  border: 1px solid #2a3540 !important;
+  border-radius: 4px !important;
+  background: #05090d;
+  box-shadow: none !important;
+}
+.social-world-shell .social-video-editor-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.social-world-shell .social-video-editor-controls,
+.social-world-shell .social-video-editor-controls > * { min-width: 0; max-width: 100%; }
+.social-world-shell .social-video-library,
+.social-world-shell .social-video-library-grid {
+  width: 100% !important;
+  max-width: none !important;
+}
+.social-world-shell .social-video-library {
+  margin-top: 26px;
+  padding: 20px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #29343e !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.social-world-shell .social-creator-cover,
+.social-world-shell .social-creator-profile-cover { max-width: none; }
+
+@media (max-width: 900px) {
+  .social-world-shell .social-workspace {
+    grid-template-columns: 190px minmax(0, 1fr) !important;
+    gap: 18px;
+  }
+  .social-world-shell .social-video-studio-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 700px) {
+  .social-world-shell { padding: 8px 14px 28px; }
+  .social-world-shell .social-topbar { min-height: 50px; gap: 10px; }
+  .social-world-shell .social-workspace {
+    display: block !important;
+    margin-top: 12px !important;
+  }
+  .social-world-shell .social-rail { display: none !important; }
+  .social-world-shell .social-mobile-nav {
+    position: sticky;
+    top: 50px;
+    z-index: 25;
+    display: flex !important;
+    gap: 4px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 0;
+    border-bottom: 1px solid #29343e;
+    background: #0b1016;
+  }
+  .social-world-shell .social-mobile-nav button {
+    flex: 0 0 auto;
+    min-width: 72px;
+    padding: 8px 9px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: #aab6c0;
+  }
+  .social-world-shell .social-mobile-nav button.active {
+    background: #1b2933;
+    color: #f1f5f7;
+  }
+  .social-world-shell .social-main-stage { width: 100% !important; }
+  .social-world-shell .social-feed-category-nav { top: 102px; gap: 20px; }
+  .social-world-shell .social-profile-cover,
+  .social-world-shell .social-public-cover { height: 190px !important; }
+  .social-world-shell .social-member-identity { align-items: flex-start; }
+  .social-world-shell .social-short-video-world-short .social-short-video-feed {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .social-world-shell .social-short-video-world-short .social-short-video-card {
+    width: min(100%, 430px) !important;
+  }
+  .social-world-shell .social-short-video-world-video .social-short-video-feed {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .social-world-shell .social-video-studio-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .social-world-shell .social-video-editor-preview { height: min(78svh, 520px) !important; }
+}
+
+/* Consistent, restrained surfaces across creator and member areas. */
+.social-world-shell .social-creator-card,
+.social-world-shell .social-creator-featured,
+.social-world-shell .social-creator-grid > article,
+.social-world-shell .social-public-creator-page,
+.social-world-shell .social-video-trim-panel,
+.social-world-shell .social-video-editor-controls,
+.social-world-shell .social-video-library-grid > article {
+  border: 1px solid #2a3540 !important;
+  border-radius: 4px !important;
+  background: #101820 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.social-world-shell .social-creator-grid,
+.social-world-shell .social-creator-discovery,
+.social-world-shell .social-video-library-grid {
+  width: 100% !important;
+  max-width: none !important;
+}
+.social-world-shell .social-creator-featured,
+.social-world-shell .social-creator-card {
+  overflow: hidden;
+}
+.social-world-shell .social-video-studio-heading h3,
+.social-world-shell .social-video-library-heading h3 {
+  color: #edf2f5;
+  font-size: 20px;
+  font-weight: 600;
+}
+.social-world-shell .social-video-editor-controls {
+  padding: 18px !important;
+}
+.social-world-shell .social-creator-follow,
+.social-world-shell .social-profile-secondary,
+.social-world-shell .social-video-studio-link,
+.social-world-shell .social-cover-upload {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.social-world-shell .social-profile-cover,
+.social-world-shell .social-public-cover,
+.social-world-shell .social-creator-cover,
+.social-world-shell .social-public-creator-cover {
+  box-shadow: none !important;
+}
+.social-world-shell .social-member-avatar-upload {
+  box-shadow: none !important;
+}
+.social-world-shell .social-profile-panel,
+.social-world-shell .social-public-member-profile,
+.social-world-shell .social-creator-studio,
+.social-world-shell .social-creator-discovery {
+  background-image: none !important;
+}
