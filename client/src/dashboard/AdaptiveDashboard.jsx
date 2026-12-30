@@ -3,12 +3,14 @@ import { lazy, Suspense, useState } from "react";
 import { useAuth } from "../context/useAuth.js";
 import LanguageSwitcher from "./LanguageSwitcher.jsx";
 import InstallAppButton from "./InstallAppButton.jsx";
+import CosmicThemePicker from "../components/CosmicThemePicker.jsx";
 import { useWorldNavigation } from "../worlds/use-world-navigation.js";
 
 const WorldUniverseExperience = lazy(() => import("../worlds/WorldUniverseExperience.jsx"));
 const WorldExperience = lazy(() => import("../worlds/WorldExperience.jsx"));
 const SocialWorld = lazy(() => import("../worlds/SocialWorld.jsx"));
 const ChatWorld = lazy(() => import("../worlds/ChatWorld.jsx"));
+const SafeSignWorld = lazy(() => import("../worlds/SafeSignWorld.jsx"));
 
 function ExperienceLoading({ label = "Opening your world…" }) {
   return <div className="eworld-experience-loading" role="status" aria-live="polite">{label}</div>;
@@ -18,6 +20,7 @@ import "./adaptive-dashboard.css";
 import "./dashboard-tools.css";
 import "./universe-dashboard.css";
 import "../worlds/world-experience.css";
+import "../human-interface.css";
 
 export default function AdaptiveDashboard() {
   const { user, profile, logout, updateProfile } = useAuth();
@@ -58,6 +61,15 @@ export default function AdaptiveDashboard() {
     );
   }
 
+  // SafeSign connects its six live security operations to the separately deployed SafeSign API.
+  if (activeWorld?.id === "safesign") {
+    return (
+      <Suspense fallback={<ExperienceLoading label="Opening SafeSign…" />}>
+        <SafeSignWorld onBack={() => navigate(null)} onNavigate={(id) => navigate(id)} />
+      </Suspense>
+    );
+  }
+
   // Open the experience for other registered worlds.
   if (activeWorld) {
     return (
@@ -94,6 +106,10 @@ export default function AdaptiveDashboard() {
             <div className="eworld-universe-account-menu">
               <strong>{displayName}</strong>
               <span>{user?.email}</span>
+              <div className="eworld-account-settings">
+                <span className="eworld-account-settings-label">APPEARANCE</span>
+                <CosmicThemePicker />
+              </div>
 
               <button
                 type="button"

@@ -7,7 +7,9 @@ RUN npm ci
 
 COPY . .
 ARG VITE_API_BASE_URL=
+ARG VITE_SAFESIGN_API_URL=
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+ENV VITE_SAFESIGN_API_URL=${VITE_SAFESIGN_API_URL}
 RUN npm run build
 
 # Serve the static SPA from Nginx on Render's standard web-service port.
