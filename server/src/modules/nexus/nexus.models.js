@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { NEXUS_OBJECT_TYPES } from "./object-types.js";
 
 const accessSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
@@ -7,7 +8,7 @@ const accessSchema = new mongoose.Schema({
   grantedAt: { type: Date, default: Date.now },
 }, { _id: false });
 const ecosystemObjectSchema = new mongoose.Schema({
-  objectType: { type: String, enum: ["person", "business", "product", "transaction", "opportunity", "event", "credential", "project"], required: true },
+  objectType: { type: String, enum: NEXUS_OBJECT_TYPES, required: true },
   title: { type: String, trim: true, required: true, maxlength: 180 },
   summary: { type: String, trim: true, maxlength: 1000, default: "" },
   payload: { type: mongoose.Schema.Types.Mixed, default: {} },
