@@ -76,6 +76,8 @@ const environmentSchema = z.object({
     SANDBOX_PASSWORD: optionalEnvironmentString,
 
     EMAIL_FROM: optionalEnvironmentString,
+
+    TRUSTED_ISSUER_USER_IDS: optionalEnvironmentString,
 });
 
 const result = environmentSchema.safeParse(process.env);

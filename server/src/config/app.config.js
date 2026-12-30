@@ -42,4 +42,6 @@ export const config = {
     mailtrapPassword: environment.SANDBOX_PASSWORD,
 
     emailFrom: environment.EMAIL_FROM,
+
+    trustedIssuerUserIds: (environment.TRUSTED_ISSUER_USER_IDS || "").split(",").map(value => value.trim()).filter(Boolean),
 };

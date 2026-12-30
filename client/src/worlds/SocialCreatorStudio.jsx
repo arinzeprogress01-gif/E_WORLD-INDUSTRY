@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { toast } from "../components/notifications/notificationStore.js";
 import { discoverSocialCreators, getMyCreatorProfile, getSocialCreator, updateMyCreatorProfile, uploadSocialMedia, getShortVideoFeed, publishShortVideo, deleteShortVideo, updateShortVideo } from "../api/social-media.api.js";
 import { followSocialMember, unfollowSocialMember } from "../api/social.api.js";
 
@@ -10,7 +11,6 @@ export default function SocialCreatorStudio() {
   const [query, setQuery] = useState("");
   const [selectedCreator, setSelectedCreator] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [library, setLibrary] = useState([]);
   const [libraryCursor, setLibraryCursor] = useState(null);
@@ -51,19 +51,19 @@ export default function SocialCreatorStudio() {
   }, []);
 
   async function save(event) {
-    event.preventDefault(); setBusy(true); setError(""); setMessage("");
-    try { const next = await updateMyCreatorProfile(form); setProfile(next); setMessage("Your creator profile has been updated."); }
+    event.preventDefault(); setBusy(true); setError("");
+    try { const next = await updateMyCreatorProfile(form); setProfile(next); toast.success("Your creator profile has been updated."); }
     catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
 
   async function changeImage(field, file) {
     if (!file) return;
-    setBusy(true); setError(""); setMessage("");
+    setBusy(true); setError("");
     try {
       const asset = await uploadSocialMedia(file, "image");
       const next = await updateMyCreatorProfile({ [field]: asset.id });
-      setProfile(next); setMessage(field === "avatarAssetId" ? "Profile picture updated." : "Cover image updated.");
+      setProfile(next); toast.success(field === "avatarAssetId" ? "Profile picture updated." : "Cover image updated.");
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
@@ -85,28 +85,28 @@ export default function SocialCreatorStudio() {
   async function publishVideo(event) {
     event.preventDefault();
     if (!videoFile || busy) return;
-    setBusy(true); setError(""); setMessage("");
+    setBusy(true); setError("");
     try {
       const asset = await uploadSocialMedia(videoFile, "video");
       const coverAsset = coverFile ? await uploadSocialMedia(coverFile, "image") : null;
       const created = await publishShortVideo(asset.id, videoCaption.trim(), videoVisibility, trimStart, trimEnd || videoDuration, "published", coverAsset?.id, videoType);
       setLibrary((items) => [created, ...items]);
       setVideoFile(null); setPreviewUrl(""); setVideoCaption(""); setVideoDuration(0); setTrimStart(0); setTrimEnd(0); setCoverFile(null); setCoverPreview("");
-      setMessage("Your video has been published.");
+      toast.success("Your video has been published.");
     } catch (err) { setError(err.message || "The video could not be published."); }
     finally { setBusy(false); }
   }
 
   async function saveVideoDraft() {
     if (!videoFile || busy) return;
-    setBusy(true); setError(""); setMessage("");
+    setBusy(true); setError("");
     try {
       const asset = await uploadSocialMedia(videoFile, "video");
       const coverAsset = coverFile ? await uploadSocialMedia(coverFile, "image") : null;
       const created = await publishShortVideo(asset.id, videoCaption.trim(), videoVisibility, trimStart, trimEnd || videoDuration, "draft", coverAsset?.id, videoType);
       setLibrary((items) => [created, ...items]);
       setVideoFile(null); setPreviewUrl(""); setVideoCaption(""); setVideoDuration(0); setTrimStart(0); setTrimEnd(0); setCoverFile(null); setCoverPreview("");
-      setMessage("Your video has been saved as a draft. It is not visible in public feeds.");
+      toast.success("Your video has been saved as a draft. It is not visible in public feeds.");
     } catch (err) { setError(err.message || "The draft could not be saved."); }
     finally { setBusy(false); }
   }
@@ -124,7 +124,7 @@ export default function SocialCreatorStudio() {
       const coverAsset = coverFile ? await uploadSocialMedia(coverFile, "image") : null;
       const updated = await updateShortVideo(editingVideo.id, { caption: editingVideo.caption, visibility: editingVideo.visibility, status: editingVideo.status, videoType: editingVideo.videoType || "video", trimStart, trimEnd, ...(coverAsset ? { coverAssetId: coverAsset.id } : {}) });
       setLibrary((items) => items.map((item) => item.id === updated.id ? { ...item, ...updated } : item));
-      setEditingVideo(null); setVideoFile(null); setPreviewUrl(""); setCoverFile(null); setCoverPreview(""); setMessage("Video changes saved.");
+      setEditingVideo(null); setVideoFile(null); setPreviewUrl(""); setCoverFile(null); setCoverPreview(""); toast.success("Video changes saved.");
     } catch (err) { setError(err.message || "Video changes could not be saved."); }
     finally { setBusy(false); }
   }
@@ -139,7 +139,7 @@ export default function SocialCreatorStudio() {
 
   async function removeVideo(video) {
     if (!window.confirm("Delete this published video? This cannot be undone.")) return;
-    try { await deleteShortVideo(video.id); setLibrary((items) => items.filter((item) => item.id !== video.id)); setMessage("Video removed from your library."); }
+    try { await deleteShortVideo(video.id); setLibrary((items) => items.filter((item) => item.id !== video.id)); toast.success("Video removed from your library."); }
     catch (err) { setError(err.message); }
   }
 
@@ -166,7 +166,7 @@ export default function SocialCreatorStudio() {
 
   return <section className="social-creator-studio">
     <header className="social-media-section-heading"><h2>Creator Studio</h2></header>
-    {error && <p className="social-media-error" role="alert">{error}</p>}{message && <p className="social-media-success" role="status">{message}</p>}
+    {error && <p className="social-media-error" role="alert">{error}</p>}
     <section className="social-video-studio">
       <div className="social-video-studio-heading"><h3>Create or edit a video</h3></div>
       <div className="social-video-studio-grid">

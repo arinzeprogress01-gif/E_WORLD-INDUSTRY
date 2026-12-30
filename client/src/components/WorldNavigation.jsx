@@ -65,7 +65,7 @@ export default function WorldNavigation({
   const [historyStack, setHistoryStack] = useState(() => [readRoute()]);
   const [historyIndex, setHistoryIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const swipeStart = useRef(null);
 

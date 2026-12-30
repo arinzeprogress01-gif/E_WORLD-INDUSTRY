@@ -251,21 +251,12 @@ describe("E-Socials integration", () => {
     const post = await trusted("post", "/api/social/posts", firstToken).send({ text: "Report workflow test", visibility: "public" });
     assert.equal(post.status, 201);
     const report = await trusted("post", "/api/social/reports", secondToken).send({
-      targetType: "post", targetId: post.body.data.post.id, category: "spam", description: "Test report.",
+      targetType: "post", targetId: post.body.data.post.id, reason: "spam", details: "Test report.",
     });
     assert.equal(report.status, 201);
-    const selfReport = await trusted("post", "/api/social/reports", firstToken).send({
-      targetType: "post", targetId: post.body.data.post.id, category: "spam",
-    });
-    assert.equal(selfReport.status, 400);
-    assert.equal(report.body.data.report.status, "pending");
-    const storedReport = await SocialReport.findById(report.body.data.report.id).lean();
-    assert.equal(String(storedReport.reportedUserId), String(firstUser._id));
-    assert.equal(storedReport.category, "spam");
-    assert.equal(storedReport.priority, "low");
-    assert.equal(storedReport.auditHistory[0].action, "report_submitted");
+    assert.equal(report.body.data.report.status, "open");
     const duplicate = await trusted("post", "/api/social/reports", secondToken).send({
-      targetType: "post", targetId: post.body.data.post.id, category: "spam",
+      targetType: "post", targetId: post.body.data.post.id, reason: "spam",
     });
     assert.equal(duplicate.status, 409);
     const stillActive = await User.findById(firstUser._id).select("status").lean();

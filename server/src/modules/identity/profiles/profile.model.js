@@ -39,7 +39,7 @@ const EXPERIENCE_STYLES = [
     "Focused & productive",
 ];
 
-const ARCHETYPES = [
+const AVATARS = [
     "explorer",
     "creator",
     "thinker",
@@ -85,16 +85,9 @@ const profileSchema = new mongoose.Schema(
             default: null,
         },
 
-        // Explicit onboarding identity; kept separate from the member's visual avatar preset.
-        archetype: {
-            type: String,
-            enum: ARCHETYPES,
-            default: null,
-        },
-
         avatar: {
             type: String,
-            enum: ARCHETYPES,
+            enum: AVATARS,
             default: null,
         },
 

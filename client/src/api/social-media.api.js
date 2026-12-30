@@ -53,17 +53,17 @@ export async function getSocialCreator(username) {
   const result = await apiRequest(`/api/social/creators/${encodeURIComponent(username)}`, { authenticated: true });
   return result.data.profile;
 }
-export async function getShortVideoFeed(cursor, scope = "discovery", videoType) {
+export async function getShortVideoFeed(cursor, scope, videoType) {
   const params = new URLSearchParams();
   if (cursor) params.set("cursor", cursor);
-  if (scope !== "discovery") params.set("scope", scope);
+  if (scope) params.set("scope", scope);
   if (videoType) params.set("videoType", videoType);
   const query = params.size ? `?${params.toString()}` : "";
   const result = await apiRequest(`/api/social/videos/feed${query}`, { authenticated: true });
   return result.data;
 }
-export async function publishShortVideo(mediaAssetId, caption, visibility, trimStart = 0, trimEnd, status = "published", coverAssetId, videoType = "video") {
-  const result = await apiRequest("/api/social/videos", { method: "POST", authenticated: true, body: { mediaAssetId, caption, visibility, trimStart, status, videoType, ...(coverAssetId ? { coverAssetId } : {}), ...(trimEnd === undefined ? {} : { trimEnd }) } });
+export async function publishShortVideo(mediaAssetId, caption, visibility, trimStart = 0, trimEnd, status = "published", coverAssetId = null, videoType = "video") {
+  const result = await apiRequest("/api/social/videos", { method: "POST", authenticated: true, body: { mediaAssetId, caption, visibility, trimStart, ...(Number.isFinite(trimEnd) && trimEnd > 0 ? { trimEnd } : {}), status, coverAssetId, videoType } });
   return result.data.video;
 }
 export async function reactToShortVideo(videoId, type = "like") {
@@ -74,10 +74,6 @@ export async function commentOnShortVideo(videoId, text) {
   const result = await apiRequest(`/api/social/videos/${videoId}/comments`, { method: "POST", authenticated: true, body: { text } });
   return result.data.comment;
 }
-export async function updateShortVideo(videoId, updates) {
-  const result = await apiRequest(`/api/social/videos/${videoId}`, { method: "PATCH", authenticated: true, body: updates });
-  return result.data.video;
-}
 export async function deleteShortVideo(videoId) {
   const result = await apiRequest(`/api/social/videos/${videoId}`, { method: "DELETE", authenticated: true });
   return result.data;
@@ -86,4 +82,9 @@ export async function deleteShortVideo(videoId) {
 export async function getShortVideoComments(videoId) {
   const result = await apiRequest(`/api/social/videos/${videoId}/comments`, { authenticated: true });
   return result.data.comments;
+}
+
+export async function updateShortVideo(videoId, updates) {
+  const result = await apiRequest(`/api/social/videos/${videoId}`, { method: "PATCH", authenticated: true, body: updates });
+  return result.data.video;
 }

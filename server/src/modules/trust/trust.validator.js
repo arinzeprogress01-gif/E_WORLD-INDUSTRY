@@ -1,0 +1,7 @@
+import { z } from "zod";
+const objectId=z.string().regex(/^[a-f\d]{24}$/i);
+const claims=z.record(z.string(),z.unknown()).refine(value=>Buffer.byteLength(JSON.stringify(value),"utf8")<=32768);
+export const submitTrustClaimSchema=z.object({recordType:z.enum(["identity","qualification","business","transaction","contribution","project","other"]),title:z.string().trim().min(3).max(180),claims:claims.optional().default({}),evidence:z.array(z.string().url().max(2048).refine(value=>{try{return new URL(value).protocol==="https:"}catch{return false}})).max(10).optional().default([]),visibility:z.enum(["private","shared","public"]).optional().default("private")}).strict();
+export const issueTrustRecordSchema=z.object({subjectId:objectId,recordType:z.enum(["identity","qualification","business","transaction","contribution","project","other"]),title:z.string().trim().min(3).max(180),claims:claims.optional().default({}),evidence:z.array(z.string().url().max(2048).refine(value=>{try{return new URL(value).protocol==="https:"}catch{return false}})).max(10).optional().default([]),issuerReference:z.string().trim().max(160).optional().default(""),visibility:z.enum(["private","shared","public"]).optional().default("private")}).strict();
+
+export const reviewTrustClaimSchema=z.object({decision:z.enum(["verified","rejected"]),issuerReference:z.string().trim().max(160).optional().default("")}).strict();

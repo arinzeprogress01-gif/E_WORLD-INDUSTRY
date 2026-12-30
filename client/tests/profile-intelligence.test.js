@@ -35,15 +35,17 @@ test("different onboarding choices produce different personal-world configuratio
   assert.equal(creator.layout, "spiral");
 });
 
-test("keeps all thirteen worlds reachable while applying age-aware recommendation ranking", () => {
+test("keeps all fifteen worlds reachable while applying age-aware recommendation ranking", () => {
   const profile = buildMemberIntelligence({
     ageGroup: "Under 13", archetype: "explorer", experienceStyle: "Calm & minimal",
     interests: ["Business", "Technology", "Travel"], goals: ["Build a business"],
   });
-  assert.equal(profile.rankedWorldIds.length, 13);
+  assert.equal(profile.rankedWorldIds.length, 15);
   assert.ok(profile.rankedWorldIds.includes("chats"));
   assert.ok(profile.rankedWorldIds.includes("finance"));
   assert.ok(profile.rankedWorldIds.includes("safesign"));
+  assert.ok(profile.rankedWorldIds.includes("business"));
+  assert.ok(profile.rankedWorldIds.includes("agriculture"));
   assert.equal(profile.layout, "constellation");
 });
 

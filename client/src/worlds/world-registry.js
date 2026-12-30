@@ -138,6 +138,26 @@ export const WORLD_REGISTRY = [
     status: "foundation",
     connections: ["learning", "news", "finance", "discover"],
   },
+  {
+    id: "business",
+    title: "E-Business",
+    description: "Build and operate businesses, manage customers, orders, teams and growth.",
+    icon: "▦",
+    category: "Business",
+    path: "/world/business",
+    status: "foundation",
+    connections: ["marketplace", "finance", "opportunities", "chats", "community"],
+  },
+  {
+    id: "agriculture",
+    title: "E-Agriculture",
+    description: "Connect growers, agricultural knowledge, supply chains, markets and opportunities.",
+    icon: "♧",
+    category: "Agriculture",
+    path: "/world/agriculture",
+    status: "foundation",
+    connections: ["business", "marketplace", "learning", "opportunities", "community"],
+  },
 ];
 
 const worldById = new Map(WORLD_REGISTRY.map((world) => [world.id, world]));

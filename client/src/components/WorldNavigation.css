@@ -1301,3 +1301,6 @@
 .world-navigation .world-sidebar-toggle:hover,.world-navigation .world-sidebar-toggle:focus-visible{border-color:#8bdcf1;background:rgba(48,100,130,.55);transform:translateY(-1px)}
 .world-navigation .world-sidebar-toggle svg{width:20px;height:20px;pointer-events:none}
 @media(max-width:760px){.world-navigation .world-sidebar-toggle{flex-basis:44px;width:44px;height:44px;min-width:44px;min-height:44px}}
+
+/* Desktop navigation remains persistent and expanded; mobile retains its compact menu. */
+@media (min-width: 761px){.world-desktop-menu-button,.world-sidebar-toggle{display:none!important}.world-navigation.sidebar-collapsed .world-navigation-body{grid-template-columns:var(--world-sidebar-width,260px) minmax(0,1fr)}.world-navigation.sidebar-collapsed .world-district-sidebar{width:auto}.world-navigation.sidebar-collapsed .world-sidebar-heading,.world-navigation.sidebar-collapsed .world-nav-label,.world-navigation.sidebar-collapsed .world-sidebar-footer-label{display:initial}.world-navigation.sidebar-collapsed .world-nav-link,.world-navigation.sidebar-collapsed .world-district-sidebar a,.world-navigation.sidebar-collapsed .world-district-sidebar button{justify-content:flex-start}}

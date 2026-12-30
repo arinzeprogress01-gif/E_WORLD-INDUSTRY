@@ -1,10 +1,7 @@
 import { apiRequest } from "./api-client.js";
 
-export async function getSocialFeed(cursor, scope = "all") {
-  const params = new URLSearchParams();
-  if (cursor) params.set("cursor", cursor);
-  if (scope !== "all") params.set("scope", scope);
-  const query = params.size ? `?${params.toString()}` : "";
+export async function getSocialFeed(cursor) {
+  const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
   const result = await apiRequest(`/api/social/feed${query}`, { authenticated: true });
   return result.data;
 }
@@ -123,10 +120,10 @@ export async function respondToSocialFollowRequest(requestId, decision) {
   return result.data;
 }
 
-export async function reportSocialTarget(targetType, targetId, category, description = "", evidence = []) {
+export async function reportSocialTarget(targetType, targetId, reason, details = "") {
   const result = await apiRequest("/api/social/reports", {
     method: "POST", authenticated: true,
-    body: { targetType, targetId, category, description, evidence },
+    body: { targetType, targetId, reason, details },
   });
   return result.data.report;
 }

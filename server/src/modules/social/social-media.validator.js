@@ -24,24 +24,14 @@ export const creatorProfileUpdateSchema = z.object({
 
 export const createVideoSchema = z.object({
   mediaAssetId: objectId,
-  coverAssetId: objectId.optional(),
-  videoType: z.enum(["short", "video"]).default("video"),
   caption: z.string().trim().max(1800).default(""),
   visibility: z.enum(["public", "followers"]).default("followers"),
-  status: z.enum(["draft", "published"]).default("published"),
-  trimStart: z.number().min(0).max(180).default(0),
-  trimEnd: z.number().min(0).max(180).optional(),
-}).strict().refine((value) => value.trimEnd === undefined || value.trimEnd > value.trimStart, { message: "Trim end must be after trim start.", path: ["trimEnd"] });
-
-export const updateVideoSchema = z.object({
-  videoType: z.enum(["short", "video"]).optional(),
-  coverAssetId: objectId.nullable().optional(),
-  caption: z.string().trim().max(1800).optional(),
-  visibility: z.enum(["public", "followers"]).optional(),
-  status: z.enum(["draft", "published"]).optional(),
-  trimStart: z.number().min(0).max(180).optional(),
-  trimEnd: z.number().min(0).max(180).optional(),
-}).strict().refine((value) => Object.keys(value).length > 0).refine((value) => value.trimStart === undefined || value.trimEnd === undefined || value.trimEnd > value.trimStart, { message: "Trim end must be after trim start.", path: ["trimEnd"] });
+  videoType: z.enum(["short", "video"]).default("video"),
+  trimStart: z.number().min(0).max(180).optional().default(0),
+  trimEnd: z.number().min(0.5).max(180).optional(),
+  status: z.enum(["draft", "published"]).optional().default("published"),
+  coverAssetId: objectId.nullable().optional().default(null),
+}).strict().refine(value => value.trimEnd === undefined || value.trimEnd > value.trimStart, "Video end must be after its start.");
 
 export const videoCommentSchema = z.object({
   text: z.string().trim().min(1).max(800),
@@ -50,3 +40,13 @@ export const videoCommentSchema = z.object({
 export const videoReactionSchema = z.object({
   type: z.enum(["like", "love", "support"]).default("like"),
 }).strict();
+
+export const updateVideoSchema = z.object({
+  caption: z.string().trim().max(1800).optional(),
+  visibility: z.enum(["public", "followers"]).optional(),
+  videoType: z.enum(["short", "video"]).optional(),
+  trimStart: z.number().min(0).max(180).optional(),
+  trimEnd: z.number().min(0.5).max(180).optional(),
+  status: z.enum(["draft", "published"]).optional(),
+  coverAssetId: objectId.nullable().optional(),
+}).strict().refine(value => Object.keys(value).length > 0).refine(value => value.trimStart === undefined || value.trimEnd === undefined || value.trimEnd > value.trimStart, "Video end must be after its start.");

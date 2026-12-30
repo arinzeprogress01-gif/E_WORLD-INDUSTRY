@@ -12,11 +12,14 @@ const WORLD_META = {
   opportunities: { title: "Opportunities", subtitle: "Careers, gigs, projects and ways to progress.", icon: "↗", color: "orange", category: "MOMENTUM" },
   marketplace: { title: "Marketplace", subtitle: "Products, services, creators and commerce.", icon: "◇", color: "gold", category: "COMMERCE" },
   technology: { title: "Technology", subtitle: "Science and emerging ideas shaping tomorrow.", icon: "⌬", color: "cyan", category: "FRONTIER" },
+  business: { title: "E-Business", subtitle: "Business operations, customers, orders and growth.", icon: "▦", color: "gold", category: "BUSINESS" },
+  agriculture: { title: "E-Agriculture", subtitle: "Growers, agricultural knowledge and connected markets.", icon: "♧", color: "green", category: "AGRICULTURE" },
 };
 
 const INTEREST_WORLDS = {
   Technology: ["technology", "discover", "learning"], Science: ["learning", "technology", "discover"],
-  Business: ["opportunities", "marketplace", "finance"], "Art & Design": ["entertainment", "discover", "social"],
+  Business: ["business", "opportunities", "marketplace", "finance"],
+  Agriculture: ["agriculture", "business", "learning", "marketplace"], "Art & Design": ["entertainment", "discover", "social"],
   Music: ["entertainment", "social", "discover"], Gaming: ["entertainment", "social", "technology"],
   Sports: ["sports", "social", "news"], Learning: ["learning", "technology", "discover"],
   Entertainment: ["entertainment", "discover", "social"], Community: ["community", "social", "discover"],
@@ -29,12 +32,12 @@ const GOAL_WORLDS = {
   "Relax and explore": ["entertainment", "discover", "community"],
 };
 const ARCHETYPE_WORLDS = {
-  thinker: ["learning", "technology", "news", "discover", "chats", "finance"],
-  creator: ["entertainment", "social", "marketplace", "discover"],
-  explorer: ["discover", "news", "entertainment", "chats", "community"],
-  athlete: ["sports", "community", "social", "chats", "news"],
-  dreamer: ["discover", "learning", "entertainment", "chats", "community"],
-  robot: ["technology", "safesign", "finance", "learning", "chats"],
+  thinker: ["learning", "technology", "news", "discover", "chats", "finance", "business", "agriculture"],
+  creator: ["entertainment", "social", "marketplace", "business", "discover"],
+  explorer: ["discover", "news", "entertainment", "chats", "community", "agriculture"],
+  athlete: ["sports", "community", "social", "chats", "news", "business"],
+  dreamer: ["discover", "learning", "entertainment", "chats", "community", "agriculture"],
+  robot: ["technology", "safesign", "finance", "learning", "chats", "business"],
 };
 const ARCHETYPE_LABELS = { thinker: "Thinker", creator: "Creator", explorer: "Explorer", athlete: "Athlete", dreamer: "Dreamer", robot: "Robot" };
 const ARCHETYPE_LAYOUTS = { thinker: "observatory", creator: "spiral", explorer: "constellation", athlete: "kinetic", dreamer: "nebula", robot: "grid" };
@@ -44,7 +47,7 @@ const EXPERIENCE_META = {
   "Focused & productive": { id: "productive", label: "Focused & productive", description: "A purposeful environment that brings goals, learning and opportunities into clear view.", layout: "pathway", density: "structured", palette: ["#7ed8c1", "#83bdf4", "#a6a9ff", "#e8c77d"], motion: "measured", boosts: ["opportunities", "learning", "finance", "technology"] },
   "Calm & minimal": { id: "calm", label: "Calm & minimal", description: "A quieter universe with spacious composition, gentle movement and fewer competing signals.", layout: "orbit", density: "minimal", palette: ["#9ac9df", "#aeb9ed", "#9ed9c5", "#d8c7a0"], motion: "gentle", boosts: ["discover", "learning", "news", "community"] },
 };
-const DEFAULT_WORLD_ORDER = ["discover", "social", "chats", "learning", "news", "entertainment", "community", "opportunities", "technology", "sports", "marketplace", "finance", "safesign"];
+const DEFAULT_WORLD_ORDER = ["discover", "social", "chats", "learning", "news", "entertainment", "community", "opportunities", "technology", "sports", "marketplace", "business", "agriculture", "finance", "safesign"];
 const asArray = (value) => Array.isArray(value) ? value : value ? [value] : [];
 function addWorldScores(scores, ids, weight) { ids.forEach((id, index) => scores.set(id, (scores.get(id) || 0) + Math.max(1, weight - index))); }
 

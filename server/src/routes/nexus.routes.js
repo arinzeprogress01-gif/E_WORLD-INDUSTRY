@@ -1,0 +1,18 @@
+import express from "express";
+import { rateLimit } from "express-rate-limit";
+import { authenticate } from "../middleware/authenticate.js";
+import { requireTrustedOrigin } from "../middleware/requireTrustedOrigin.js";
+import { validateRequest } from "../middleware/validateRequest.js";
+import { createObjectSchema, updateObjectSchema, shareObjectSchema } from "../modules/nexus/nexus.validator.js";
+import { createObject, listObjects, getObject, updateObject, shareObject, getObjectEvents } from "../controllers/nexus.controller.js";
+const router=express.Router();
+const read=rateLimit({windowMs:60000,limit:100,standardHeaders:true,legacyHeaders:false});
+const write=rateLimit({windowMs:60000,limit:30,standardHeaders:true,legacyHeaders:false});
+router.use(authenticate);
+router.get("/objects",read,listObjects);
+router.post("/objects",write,requireTrustedOrigin,validateRequest(createObjectSchema),createObject);
+router.get("/objects/:objectId",read,getObject);
+router.patch("/objects/:objectId",write,requireTrustedOrigin,validateRequest(updateObjectSchema),updateObject);
+router.post("/objects/:objectId/share",write,requireTrustedOrigin,validateRequest(shareObjectSchema),shareObject);
+router.get("/objects/:objectId/activity",read,getObjectEvents);
+export default router;

@@ -1,0 +1,15 @@
+import express from "express";
+import { rateLimit } from "express-rate-limit";
+import { authenticate } from "../middleware/authenticate.js";
+import { requireTrustedOrigin } from "../middleware/requireTrustedOrigin.js";
+import { validateRequest } from "../middleware/validateRequest.js";
+import { submitTrustClaimSchema,issueTrustRecordSchema,reviewTrustClaimSchema } from "../modules/trust/trust.validator.js";
+import { listTrustRecords,submitTrustClaim,issueTrustRecord,revokeTrustRecord,reviewTrustClaim } from "../controllers/trust.controller.js";
+const router=express.Router();const write=rateLimit({windowMs:3600000,limit:20,standardHeaders:true,legacyHeaders:false});
+router.use(authenticate);
+router.get("/records",listTrustRecords);
+router.post("/claims",write,requireTrustedOrigin,validateRequest(submitTrustClaimSchema),submitTrustClaim);
+router.post("/records",write,requireTrustedOrigin,validateRequest(issueTrustRecordSchema),issueTrustRecord);
+router.post("/claims/:recordId/review",write,requireTrustedOrigin,validateRequest(reviewTrustClaimSchema),reviewTrustClaim);
+router.delete("/records/:recordId",write,requireTrustedOrigin,revokeTrustRecord);
+export default router;

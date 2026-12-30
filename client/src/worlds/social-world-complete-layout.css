@@ -475,3 +475,16 @@
 .social-world-shell .social-creator-discovery {
   background-image: none !important;
 }
+
+/* Separate portrait E-Shorts and landscape video destinations. */
+.social-world-shell .social-short-video-world-video .social-short-video-feed{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:18px}
+.social-world-shell .social-short-video-world-video .social-short-video-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);align-items:start;width:100%!important;max-width:none!important;min-height:0}
+.social-world-shell .social-short-video-world-video .social-short-video-player{height:auto;aspect-ratio:16/9;min-height:0;max-height:70vh}
+.social-world-shell .social-short-video-world-video .social-short-video-player video{width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#03070b}
+.social-world-shell .social-short-video-world-short .social-short-video-card{width:min(100%,460px)!important}
+.social-world-shell .social-landscape-video-post{width:100%;max-width:none}
+.social-world-shell .social-landscape-video{display:block;width:100%;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#03070b}
+.social-world-shell .social-landscape-comment{display:flex;gap:8px;margin-top:10px}
+.social-world-shell .social-landscape-comment input{flex:1;min-width:0;padding:10px;border:1px solid #303d4b;background:#0d1520;color:#edf2f7}
+.social-world-shell .social-landscape-comment button{padding:8px 12px;border:1px solid #3e5d72;background:#142a3a;color:#e8f6ff}
+@media(max-width:760px){.social-world-shell .social-short-video-world-video .social-short-video-card{grid-template-columns:minmax(0,1fr)}.social-world-shell .social-short-video-world-video .social-short-video-player{max-height:55vh}}

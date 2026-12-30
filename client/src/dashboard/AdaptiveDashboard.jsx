@@ -3,7 +3,6 @@ import { lazy, Suspense, useState } from "react";
 import { useAuth } from "../context/useAuth.js";
 import LanguageSwitcher from "./LanguageSwitcher.jsx";
 import InstallAppButton from "./InstallAppButton.jsx";
-import CosmicThemePicker from "../components/CosmicThemePicker.jsx";
 import { useWorldNavigation } from "../worlds/use-world-navigation.js";
 
 const WorldUniverseExperience = lazy(() => import("../worlds/WorldUniverseExperience.jsx"));
@@ -19,7 +18,6 @@ import "./adaptive-dashboard.css";
 import "./dashboard-tools.css";
 import "./universe-dashboard.css";
 import "../worlds/world-experience.css";
-import "../human-interface.css";
 
 export default function AdaptiveDashboard() {
   const { user, profile, logout, updateProfile } = useAuth();
@@ -96,10 +94,6 @@ export default function AdaptiveDashboard() {
             <div className="eworld-universe-account-menu">
               <strong>{displayName}</strong>
               <span>{user?.email}</span>
-              <div className="eworld-account-settings">
-                <span className="eworld-account-settings-label">APPEARANCE</span>
-                <CosmicThemePicker />
-              </div>
 
               <button
                 type="button"

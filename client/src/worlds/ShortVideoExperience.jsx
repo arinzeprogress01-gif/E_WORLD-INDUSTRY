@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "../components/notifications/notificationStore.js";
 import { useAuth } from "../context/useAuth.js";
 import { commentOnShortVideo, deleteShortVideo, getShortVideoComments, getShortVideoFeed, publishShortVideo, reactToShortVideo, uploadSocialMedia } from "../api/social-media.api.js";
 import { reportSocialTarget } from "../api/social.api.js";
-import SocialReportDialog from "./SocialReportDialog.jsx";
 
 function VideoAvatar({ src, name = "Member" }) {
   return <span className="social-video-avatar">{src ? <img src={src} alt="" loading="lazy" /> : (name || "E").slice(0, 1).toUpperCase()}</span>;
 }
 
-export default function ShortVideoExperience({ onOpenMember, showPublisher = true, showHeader = true, onOpenCreatorStudio, videoType = "short", scope = "discovery" }) {
+export default function ShortVideoExperience({ onOpenMember, videoType = "short" }) {
   const { user } = useAuth();
   const [videos, setVideos] = useState([]);
   const [cursor, setCursor] = useState(null);
@@ -21,34 +21,19 @@ export default function ShortVideoExperience({ onOpenMember, showPublisher = tru
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [reportTarget, setReportTarget] = useState(null);
   const videoNodes = useRef(new Map());
   const currentUserId = user?.id || user?._id;
 
-  useEffect(() => {
-    let active = true;
-
-    async function loadFeed() {
-      try {
-        const feed = await getShortVideoFeed(null, scope, videoType);
-        if (!active) return;
-        setVideos(feed.videos || []);
-        setCursor(feed.nextCursor || null);
-        setError("");
-      } catch (err) {
-        if (active) setError(err.message || "Short videos could not load.");
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-
-    void loadFeed();
-    return () => { active = false; };
-  }, [scope, videoType]);
+  const load = useCallback(async () => {
+    setLoading(true); setError("");
+    try { const feed = await getShortVideoFeed(null, undefined, videoType); setVideos(feed.videos); setCursor(feed.nextCursor); }
+    catch (err) { setError(err.message || "Short videos could not load."); }
+    finally { setLoading(false); }
+  }, [videoType]);
+  useEffect(() => { load(); }, [load]);
 
   useEffect(() => {
-    if (videoType !== "short" || !("IntersectionObserver" in window)) return undefined;
+    if (!("IntersectionObserver" in window)) return undefined;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const video = entry.target;
@@ -58,18 +43,18 @@ export default function ShortVideoExperience({ onOpenMember, showPublisher = tru
     }, { threshold: [0, 0.65, 1] });
     for (const node of videoNodes.current.values()) observer.observe(node);
     return () => observer.disconnect();
-  }, [videos, videoType]);
+  }, [videos]);
 
   async function publish(event) {
     event.preventDefault();
     if (!file || busy) return;
-    setBusy(true); setError(""); setNotice("");
+    setBusy(true); setError(""); 
     try {
       const asset = await uploadSocialMedia(file, "video");
-      const video = await publishShortVideo(asset.id, caption.trim(), visibility, 0, undefined, "published", undefined, videoType);
+      const video = await publishShortVideo(asset.id, caption.trim(), visibility, 0, undefined, "published", null, videoType);
       setVideos((items) => [video, ...items]); setFile(null); setCaption("");
       const picker = document.getElementById("social-short-video-file"); if (picker) picker.value = "";
-      setNotice("Your short video is now published.");
+      toast.success(videoType === "short" ? "Your E-Short is now published." : "Your video is now published.");
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
@@ -90,14 +75,9 @@ export default function ShortVideoExperience({ onOpenMember, showPublisher = tru
     }
   }
 
-  function reportVideo(video) {
-    if (video?.author?.id === currentUserId) return;
-    setReportTarget({ targetType: "video", targetId: video.id });
-  }
-
-  async function submitReport(report) {
-    await reportSocialTarget(report.targetType, report.targetId, report.category, report.description, report.evidence);
-    setNotice("Your private report has been submitted for review.");
+  async function reportVideo(videoId) {
+    try { await reportSocialTarget("video", videoId, "other", "Reported from the short-video feed."); toast.success("Video report submitted for review."); }
+    catch (err) { setError(err.message); }
   }
 
   async function comment(videoId, event) {
@@ -107,7 +87,7 @@ export default function ShortVideoExperience({ onOpenMember, showPublisher = tru
       setCommentsByVideo((items) => ({ ...items, [videoId]: [...(items[videoId] || []), created] }));
       setCommentDraft((items) => ({ ...items, [videoId]: "" }));
       setVideos((items) => items.map((item) => item.id === videoId ? { ...item, commentCount: item.commentCount + 1 } : item));
-      setNotice("Comment added.");
+      toast.success("Comment added.");
     } catch (err) { setError(err.message); }
   }
 
@@ -117,22 +97,19 @@ export default function ShortVideoExperience({ onOpenMember, showPublisher = tru
     catch (err) { setError(err.message); }
   }
 
-  const visibleVideos = videos;
-
   return <section className={`social-short-video-world social-short-video-world-${videoType}`}>
-    {showHeader && <header className="social-media-section-heading"><h2>{videoType === "short" ? "E-Shorts" : "Videos"}</h2>{!showPublisher && <button type="button" className="social-video-studio-link" onClick={onOpenCreatorStudio}>Create video</button>}</header>}
-    {showPublisher && <form className="social-video-publisher" onSubmit={publish}>
-      <b>Publish {videoType === "short" ? "an E-Short" : "a video"}</b><input id="social-short-video-file" type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(event) => setFile(event.target.files?.[0] || null)} disabled={busy} />
+    <header className="social-media-section-heading"><span>{videoType === "short" ? "THE E-SHORTS STAGE" : "THE LANDSCAPE VIDEO STAGE"}</span><h2>{videoType === "short" ? "Stories in motion." : "Watch and explore."}</h2><p>{videoType === "short" ? "Discover portrait videos from people and creators across your connected world." : "Discover landscape videos from people and creators across your connected world."}</p></header>
+    <form className="social-video-publisher" onSubmit={publish}>
+      <b>{videoType === "short" ? "Publish an E-Short" : "Publish a landscape video"}</b><input id="social-short-video-file" type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(event) => setFile(event.target.files?.[0] || null)} disabled={busy} />
       <textarea value={caption} onChange={(event) => setCaption(event.target.value)} maxLength={1800} placeholder="Add a caption…" />
       <div><label>Audience <select value={visibility} onChange={(event) => setVisibility(event.target.value)}><option value="followers">Followers</option><option value="public">Public</option></select></label><button type="submit" disabled={busy || !file}>{busy ? "Uploading and publishing…" : "Publish video"}</button></div>
       <small>MP4, WebM or MOV · up to 150 MB · up to 3 minutes per video. Duration is verified before publication.</small>
-    </form>}
-    {error && <p className="social-media-error" role="alert">{error}</p>}{notice && <p className="social-media-success" role="status">{notice}</p>}
-    {loading ? <p className="social-media-empty">Loading the video universe…</p> : visibleVideos.length === 0 ? <p className="social-media-empty">No {videoType === "short" ? "E-Shorts" : "videos"} to show yet.</p> : <div className="social-short-video-feed">{visibleVideos.map((video) => <article className={`social-short-video-card social-short-video-card-${videoType}`} key={video.id}>
-      <div className="social-short-video-player"><video ref={(node) => { if (node) videoNodes.current.set(video.id, node); else videoNodes.current.delete(video.id); }} src={video.media.url} poster={video.media.thumbnailUrl || undefined} controls playsInline muted loop preload="metadata" aria-label={`Video by ${video.author.displayName}`} /><div className="social-video-player-overlay"><button type="button" className="social-short-video-author social-video-member-link" onClick={() => onOpenMember?.(video.author.username)}><VideoAvatar src={video.author.avatarUrl} name={video.author.displayName} /><span><b>{video.author.displayName}</b><small>@{video.author.username}</small></span></button>{video.caption && <p>{video.caption}</p>}</div></div>
-      <div className="social-short-video-details"><button type="button" className="social-short-video-author social-video-member-link" onClick={() => onOpenMember?.(video.author.username)}><VideoAvatar src={video.author.avatarUrl} name={video.author.displayName} /><span><b>{video.author.displayName}</b><small>@{video.author.username}</small></span></button><p>{video.caption || " "}</p><div className="social-short-video-actions"><button type="button" className={video.viewerReaction ? "selected" : ""} onClick={() => like(video)}>♡ {video.reactionCount}</button><button type="button" onClick={() => toggleComments(video.id)}>◌ {video.commentCount} comments</button>{video.author.id !== currentUserId && <button type="button" onClick={() => reportVideo(video)}>Report</button>}{video.author.id === currentUserId && <button type="button" onClick={() => remove(video)}>Delete</button>}</div>{expandedComments[video.id] && <div className="social-video-comments">{(commentsByVideo[video.id] || []).map((item) => <p key={item.id}><VideoAvatar src={item.author.avatarUrl} name={item.author.displayName} /><span><button type="button" className="social-video-comment-member" onClick={() => onOpenMember?.(item.author.username)}>{item.author.displayName}</button> {item.text}</span>{item.author.id !== currentUserId && <button type="button" onClick={() => setReportTarget({ targetType: "comment", targetId: item.id })}>Report</button>}</p>)}</div>}<form onSubmit={(event) => comment(video.id, event)}><input value={commentDraft[video.id] || ""} onChange={(event) => setCommentDraft((items) => ({ ...items, [video.id]: event.target.value }))} maxLength={800} placeholder="Add a comment…" /><button type="submit">Send</button></form></div>
+    </form>
+    {error && <p className="social-media-error" role="alert">{error}</p>}
+    {loading ? <p className="social-media-empty">Loading the video universe…</p> : videos.length === 0 ? <p className="social-media-empty">No {videoType === "short" ? "E-Shorts" : "landscape videos"} yet. Publish the first story or follow creators to build your feed.</p> : <div className="social-short-video-feed">{videos.map((video) => <article className={`social-short-video-card ${videoType === "video" ? "is-landscape" : "is-portrait"}`} key={video.id}>
+      <div className="social-short-video-player"><video ref={(node) => { if (node) videoNodes.current.set(video.id, node); else videoNodes.current.delete(video.id); }} src={video.media.url} poster={video.media.thumbnailUrl || undefined} controls playsInline muted loop preload="metadata" aria-label={`Video by ${video.author.displayName}`} /></div>
+      <div className="social-short-video-details"><button type="button" className="social-short-video-author social-video-member-link" onClick={() => onOpenMember?.(video.author.username)}><VideoAvatar src={video.author.avatarUrl} name={video.author.displayName} /><span><b>{video.author.displayName}</b><small>@{video.author.username}</small></span></button><p>{video.caption || " "}</p><div className="social-short-video-actions"><button type="button" className={video.viewerReaction ? "selected" : ""} onClick={() => like(video)}>♡ {video.reactionCount}</button><button type="button" onClick={() => toggleComments(video.id)}>◌ {video.commentCount} comments</button><button type="button" onClick={() => reportVideo(video.id)}>Report</button>{video.author.id === currentUserId && <button type="button" onClick={() => remove(video)}>Delete</button>}</div>{expandedComments[video.id] && <div className="social-video-comments">{(commentsByVideo[video.id] || []).map((item) => <p key={item.id}><VideoAvatar src={item.author.avatarUrl} name={item.author.displayName} /><span><button type="button" className="social-video-comment-member" onClick={() => onOpenMember?.(item.author.username)}>{item.author.displayName}</button> {item.text}</span></p>)}</div>}<form onSubmit={(event) => comment(video.id, event)}><input value={commentDraft[video.id] || ""} onChange={(event) => setCommentDraft((items) => ({ ...items, [video.id]: event.target.value }))} maxLength={800} placeholder="Add a comment…" /><button type="submit">Send</button></form></div>
     </article>)}</div>}
-    {!loading && cursor && <button className="social-media-load-more" onClick={async () => { try { const next = await getShortVideoFeed(cursor, scope, videoType); setVideos((items) => [...items, ...next.videos]); setCursor(next.nextCursor); } catch (err) { setError(err.message); } }}>Load more</button>}
-    <SocialReportDialog target={reportTarget} onClose={() => setReportTarget(null)} onSubmit={submitReport} />
+    {!loading && cursor && <button className="social-media-load-more" onClick={async () => { try { const next = await getShortVideoFeed(cursor, undefined, videoType); setVideos((items) => [...items, ...next.videos]); setCursor(next.nextCursor); } catch (err) { setError(err.message); } }}>Load more videos</button>}
   </section>;
 }
