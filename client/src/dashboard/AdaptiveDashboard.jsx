@@ -5,6 +5,8 @@ import InstallAppButton from "./InstallAppButton.jsx";
 import CosmicThemePicker from "../components/CosmicThemePicker.jsx";
 import { useWorldNavigation } from "../worlds/use-world-navigation.js";
 
+
+
 const WorldUniverseExperience = lazy(() => import("../worlds/WorldUniverseExperience.jsx"));
 const DomainWorldWorkspace = lazy(() => import("../worlds/DomainWorldWorkspace.jsx"));
 const SocialWorld = lazy(() => import("../worlds/SocialWorld.jsx"));
